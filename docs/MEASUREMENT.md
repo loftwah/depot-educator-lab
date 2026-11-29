@@ -1,5 +1,7 @@
 # Measurement: result, lesson and production
 
+**TL;DR.** Use the [package definition](EDUCATIONAL_PACKAGE.md) to set the learner action, evidence, release state and observation window before production. Report completion by state and count one package ID once. A released lesson can still be awaiting evaluation.
+
 Keep three separate scorecards. Technical correctness answers whether the demonstrated behaviour is true. Lesson evidence answers whether someone understood and completed the intended task. Production evidence answers what the work cost. A compelling edit cannot compensate for a false result, and a faster build does not prove a better lesson.
 
 All sample counts and outcomes begin **unknown or zero observations**. The proposed pilot thresholds below are decisions to discuss, not Depot targets or measured baselines. Confidence percentages are judgement unless a specified statistical method and sample support them.

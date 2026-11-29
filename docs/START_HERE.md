@@ -20,7 +20,7 @@ If you only have a few minutes, watch whichever film interests you, inspect the 
 
 My experience is primarily hands-on engineering. Music production gives me instincts for sound and pacing, and my social-media experience informs how I package a useful idea. The two Depot films were my first two videos in this particular style. I bring engineering judgement to choosing and reproducing a problem, and I am developing my presenting, interviewing and technical-video craft. My creative shorthand is **Fireship pace × Monstercat craft × real developer infrastructure**: a strong opening, intentional sound and editing, and a real person showing a real result. This is my proposed direction, not a claim about Depot's preferred creators or a prompt to imitate an artist.
 
-The lesson should help someone do something. A short leads to a working example, explains its limits and offers one next step. The engineer-creator model is simple: an engineer supplies the problem, rough take and commit; I own the production and make review easy.
+The lesson should help someone do something. A short leads to a working example, explains its limits and offers one next step. The engineer-creator model is simple: an engineer supplies the problem, rough take and commit; I own the production outcome and make review easy. Approved tools and collaborators can handle repeatable production steps. The [package definition](EDUCATIONAL_PACKAGE.md) gives the deliverables, estimates, review criteria and editable checklist.
 
 My existing projects provide real material to teach from: App Composer's review and delivery workflows, Media Studio's export provenance, Prints' native and agent boundaries, and Foilbury's application checks. [How the existing work fits](EXISTING_WORK_FIT.md) connects those examples to Depot and their current GitHub owners. The first proposal is one scoped check, with the applications' Cloudflare or native runtime and release decisions kept explicit.
 
@@ -68,6 +68,7 @@ I have shared this Start Here link and invited feedback. I raised the Melbourne 
 | Expectations, schedule and decision rights | [Working agreement](WORKING_AGREEMENT.md) |
 | Public sources and how to use Sherlock | [Depot knowledge guide](DEPOT_ORACLE.md) |
 | Permissions, keys, feature flags and AI boundaries | [Access and security](ACCESS_AND_SECURITY.md) |
+| What I would deliver and how you would work with me | [Complete educational package](EDUCATIONAL_PACKAGE.md) · [My work operating system](EDUCATOR_STUDIO.md#my-work-operating-system) |
 | Studio, SEO, social, media and Decisions/API/MCP proposal | [Educator studio](EDUCATOR_STUDIO.md) · [System contract](SYSTEM.md) |
 | Creative experiment after the proof | [BEFORE THE MERGE](ALBUM.md) · [CACHE MISS brief](../briefs/cache-miss.md) |
 | What is complete and what comes next | [Preparation status](PREP_STATUS.md) · [Three active work definitions](NEXT_WORK.md) |
