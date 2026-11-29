@@ -4,7 +4,7 @@
 
 This is Dean Lofts's independent proposal. **No employment, company roadmap, budget, cadence or metric is represented as accepted by Depot.** The role clock starts on an agreed start date. Working days 1–10 are onboarding milestones; the 30/60/90 checkpoints are calendar days from that start. There is no invented hiring date. Confirm Australian eligibility and the [working agreement](WORKING_AGREEMENT.md) before treating these as commitments.
 
-The proposed quantities below are capacity hypotheses to agree in the first week. Complexity, access and review capacity may change them. Record the trade-off and revised acceptance criteria while the work is underway; never preserve a count by weakening the proof.
+The proposed quantities below are capacity hypotheses to agree in the first week. Complexity, access and review capacity may change them. Record the trade-off and revised acceptance criteria while the work is underway and keep the evidence bar intact. [Success horizons](SUCCESS_HORIZONS.md) covers the first week, year one and longer-term choices. This roadmap owns the operational sequence.
 
 ## Before employment — finish the interview proof
 
@@ -65,7 +65,7 @@ After P0 and the first independent lesson/handoff, the creative experiment can b
 
 ## Days 61–90 — maintain, evaluate and choose the next investment
 
-Keep published claims current. Use the official source/date/impact/next-test ledger to identify affected material when a product or CLI release changes something. Retest, correct or retire with an owner and receipt. Feed the existing Tuesday public watch; do not create a duplicate schedule.
+Keep published claims current. Use the official source/date/impact/next-test ledger to identify affected material when a product or CLI release changes something. Retest, correct or retire with an owner and receipt. Keep changes in the existing source-led ledger. The [knowledge guide](DEPOT_ORACLE.md) shows how to check freshness and conflicting sources.
 
 Assess the separate [technical, lesson and production scorecards](MEASUREMENT.md). Agree which patterns help viewers complete the intended action, which topics attract a returning audience and which contributor workflow is sustainable. Do not treat clicks as activation, small samples as certainty or a product event as proof that content caused it.
 
@@ -73,7 +73,7 @@ If the studio pilot is worthwhile, propose the smallest company-owned next slice
 
 Decide whether CACHE MISS earns the full **BEFORE THE MERGE** record. Musical replay, writing, hook, production and retained lesson matter; six tracks remain the plan and the seventh must replace something weaker or otherwise earn a place. The record is a creative investment decision, not a condition for succeeding in the educator role. Rights, employer/brand and release decisions remain explicit.
 
-**Day-90 review:** compare the original expectations with the actual six-package goal, learner evidence, review latency, contribution effort and upkeep. Record the next-quarter continue/change/stop decisions, including what not to build. Where dependencies or priorities changed, show the agreed changes and their effects.
+**Day-90 review:** compare the agreed capacity hypothesis and completed work with learner evidence, review latency, contribution effort and upkeep. Record the next-quarter continue/change/stop decisions, including what not to build. Where dependencies or priorities changed, show the agreed changes and their effects.
 
 ## A weekly rhythm that supports the plan
 

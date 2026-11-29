@@ -2,6 +2,8 @@
 
 **TL;DR:** I want to help developers and agents get evidence they can trust before they ship. My approach combines engaging technical video, a working example, honest limits and a useful next action. This lab shows the work I have made, a runnable proof, and how I would approach the Senior Developer Educator role at Depot.
 
+**Dean Lofts — Melbourne, Australia. Australia is not listed among the advertised hiring regions; eligibility and working overlap need confirmation.**
+
 This is my **independent interview and creative lab**. It is public so you can review it without an invitation. It is not an official Depot programme or an employment announcement. First-person interview drafts are AI-assisted preparation for me to review, not a transcript of an interview or a representation of Depot's answers.
 
 ## Three useful places to start
@@ -10,13 +12,13 @@ This is my **independent interview and creative lab**. It is public so you can r
 | --- | --- | --- |
 | My creative and technical direction | **[Watch the two-film index](https://composer.loftwah.com/articles/depot-agent-feedback-loop)** | The authoritative index for the two existing films and their fixtures. [Portfolio notes](PORTFOLIO.md) explain what is real, local or illustrative. |
 | Whether there is working substance behind the proposal | **[Run the proof](P0_PROOF.md)** | A small synthetic pass–fail–pass example, retained logs, exact inputs and a direct command path. No agent or paid account is needed for the local path. |
-| How I would work with the team | **[Read the 30/60/90 proposal](ROADMAP.md)** | Proposed deliverables, review points and measures, with the working arrangement and permissions still to agree. |
+| How I would work with the team | **[Read the success horizons](SUCCESS_HORIZONS.md)** | What success could look like from the first week to five years. See the [30/60/90 roadmap](ROADMAP.md) for the operating plan. |
 
 If you only have a few minutes, watch whichever film interests you, inspect the evidence boundary below, then read the four questions at the end. The rest is supporting material, not required homework for an interviewer.
 
 ## What I would bring
 
-I am an engineer and music producer who wants technical work to be useful, clear and worth watching. My creative shorthand is **Fireship pace × Monstercat craft × real developer infrastructure**: a strong opening, intentional sound and editing, and a real person showing a real result. This is my proposed direction, not a claim about Depot's preferred creators or a prompt to imitate an artist.
+My experience is primarily hands-on engineering. Music production gives me instincts for sound and pacing, and my social-media experience informs how I package a useful idea. The two Depot films were my first two videos in this particular style. I bring engineering judgement to choosing and reproducing a problem, and I am developing my presenting, interviewing and technical-video craft. My creative shorthand is **Fireship pace × Monstercat craft × real developer infrastructure**: a strong opening, intentional sound and editing, and a real person showing a real result. This is my proposed direction, not a claim about Depot's preferred creators or a prompt to imitate an artist.
 
 The lesson should help someone do something. A short leads to a working example, explains its limits and offers one next step. The engineer-creator model is simple: an engineer supplies the problem, rough take and commit; I own the production and make review easy.
 
@@ -37,9 +39,11 @@ Part One's fixture is local; official Depot footage is separate. Part Two contai
 
 I like clear outcomes, direct feedback and room to choose how to deliver. I would want an agreed first audience, a concrete customer action, a quality bar, review owners and measurable goals. A short weekly review would make progress and changing priorities visible, so a performance conversation does not contain feedback I should have heard weeks earlier.
 
-I have worked with a US team at SchoolStatus from Australia. Written handoffs and useful scheduled overlap suit me. I am a full-time single parent, and remote work makes that sustainable. I can attend in person when practical with notice. Australian hiring, meeting expectations and travel need an explicit conversation; the advertised regions do not include Australia. [Working agreement](WORKING_AGREEMENT.md) · [Official role](https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70)
+I have worked with a US team at SchoolStatus from Australia. Written handoffs and useful scheduled overlap suit me. I am a full-time single parent, and remote work makes that sustainable. I can attend in person when practical with notice. I propose written handoffs and planned Melbourne morning or evening overlap, with shifted hours when needed. Team locations, required meetings and travel are open questions. [Working agreement](WORKING_AGREEMENT.md) · [Official role](https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70)
 
-I expect to use approved AI assistance alongside real face, voice and terminal footage. I would agree the rules by format. I would also prefer an isolated demo organisation and ordinary customer permissions, with engineers handling account-scoped preview flags where appropriate, instead of broad production access. [Access and security proposal](ACCESS_AND_SECURITY.md)
+Hybrid real and AI-assisted production is part of the approach I want to discuss. Real face, voice and terminal footage carry the proof. I would agree acceptable uses, sources and human review by format. I would also prefer an isolated demo organisation and ordinary customer permissions, with engineers handling account-scoped preview flags where appropriate, instead of broad production access. [Access and security proposal](ACCESS_AND_SECURITY.md)
+
+I have shared this Start Here link and invited feedback. I raised the Melbourne eligibility question directly. The plan remains open for discussion, with private interview feedback handled in the agreed working location.
 
 ## Choose the next conversation
 
@@ -58,7 +62,8 @@ I expect to use approved AI assistance alongside real face, voice and terminal f
 | --- | --- |
 | What the public role and work suggest | [Employer fit](EMPLOYER_FIT.md) · [Research](RESEARCH.md) |
 | Questions and answer practice | [Questions for Depot](QUESTIONS_FOR_DEPOT.md) · [Mock interview](MOCK_INTERVIEW.md) · [A/B/C decisions](INTERVIEW_DECISIONS.md) |
-| Expectations, schedule and wishlist | [Working agreement](WORKING_AGREEMENT.md) |
+| Expectations, schedule and decision rights | [Working agreement](WORKING_AGREEMENT.md) |
+| Public sources and how to use Sherlock | [Depot knowledge guide](DEPOT_ORACLE.md) |
 | Permissions, keys, feature flags and AI boundaries | [Access and security](ACCESS_AND_SECURITY.md) |
 | Studio, SEO, social, media and Decisions/API/MCP proposal | [Educator studio](EDUCATOR_STUDIO.md) · [System contract](SYSTEM.md) |
 | Creative experiment after the proof | [BEFORE THE MERGE](ALBUM.md) · [CACHE MISS brief](../briefs/cache-miss.md) |

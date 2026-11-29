@@ -6,7 +6,7 @@ This is Dean's proposed interview agenda. It is not a list of demands or a claim
 
 **Confidence: 97%** that these topics materially affect the proposed plan; this is planning judgement. No confidence score is assigned to answers that Depot has not given.
 
-**Navigation:** [mock interview answers](MOCK_INTERVIEW.md) · [working agreement proposal](WORKING_AGREEMENT.md) · [30/60/90 roadmap](ROADMAP.md) · [quick Decisions](INTERVIEW_DECISIONS.md).
+**Navigation:** [mock interview answers](MOCK_INTERVIEW.md) · [working agreement proposal](WORKING_AGREEMENT.md) · [30/60/90 roadmap](ROADMAP.md) · [success horizons](SUCCESS_HORIZONS.md) · [quick Decisions](INTERVIEW_DECISIONS.md).
 
 ## The eight questions to prioritise
 
@@ -28,6 +28,16 @@ This is Dean's proposed interview agenda. It is not a list of demands or a claim
 > “I want to make sure we're aiming at the same thing. I work best when the expected result, the boundaries and the feedback are clear. I can be very self-directed inside that. I'd like to agree what success looks like, know who can unblock or review me, and make the trade-offs visible as we go.”
 
 That is a proposed speaking note for Dean to edit, not an agreed company arrangement.
+
+## Autonomy, resources and team trust
+
+The [advertised role](https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70) gives the educator creative autonomy and describes a future educational programme. Ask how routine decisions work within an agreed brief, where to consult, and which decisions a named owner approves. The [working agreement](WORKING_AGREEMENT.md#proposed-decision-rights) gives concrete examples.
+
+- What recording gear, editing and caption tools, AI services and media storage can I use? Who decides access, acceptable data and cost by format?
+- Who owns the demo organisation, credits, preview flags and analytics? How do I get useful Engineering and Support input while respecting their time?
+- What quality examples, training and craft coaching are available? Who reviews technical claims and editorial cuts, when can I expect a reply, and who is the backup?
+- Where is the team I would work with, and which recurring meetings require live overlap? Would shifted Melbourne morning **or** evening hours work?
+- What are the few rules I must understand immediately? What can I decide without checking? What would surprise or frustrate the team? If I make a mistake or disagree with a review, what is the preferred route?
 
 ## Deeper question bank
 
@@ -94,7 +104,7 @@ This is a **draft negotiating position**, not a statement that Dean has accepted
 
 ## Turn answers into an agreement
 
-Capture each material answer with a named owner, its status, any conditions and the document or message that confirms it. Distinguish **discussed**, **proposed**, **agreed** and **still unknown**. A positive interview reaction is not a published brand policy, a budget approval or a contract term.
+When actual feedback arrives, capture each material answer with a named owner, its status, any conditions and the document or message that confirms it. Keep interview answers and company-specific details in the agreed private location. Distinguish **discussed**, **proposed**, **agreed** and **still unknown**. A positive interview reaction is not a published brand policy, a budget approval or a contract term.
 
 For success measures, record the definition, baseline, proposed target, observation window, source, dependencies and review date. When a priority changes, state which commitment moves and why. For approval boundaries, identify the specific action, account, revision, destination, expiry and budget where relevant.
 
