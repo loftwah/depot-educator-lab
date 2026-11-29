@@ -6,15 +6,35 @@
 
 This is my **independent interview and creative lab**. It is public so you can review it without an invitation. It is not an official Depot programme or an employment announcement. First-person interview drafts are AI-assisted preparation for me to review, not a transcript of an interview or a representation of Depot's answers.
 
-## Three useful places to start
+## Choose where to start
 
-| What you want to assess | Open this | Why it is here |
-| --- | --- | --- |
-| My creative and technical direction | **[Watch the two-film index](https://composer.loftwah.com/articles/depot-agent-feedback-loop)** | The authoritative index for the two existing films and their fixtures. [Portfolio notes](PORTFOLIO.md) explain what is real, local or illustrative. |
-| Whether there is working substance behind the proposal | **[Run the proof](P0_PROOF.md)** | A small synthetic pass–fail–pass example, retained logs, exact inputs and a direct command path. No agent or paid account is needed for the local path. |
-| How I would work with the team | **[Read the success horizons](SUCCESS_HORIZONS.md)** | What success could look like from the first week to five years. See the [30/60/90 roadmap](ROADMAP.md) for the operating plan. |
+- **New to CI or short on time.** The films show why getting a check back sooner helps a developer fix a change. [Watch Part One](https://composer.loftwah.com/articles/depot-agent-feedback-loop#part-one).
+- **Here to try it.** Run a small local pass–fail–pass test with Python 3.11+ and Git, then inspect the receipt. [Run the lab proof](P0_PROOF.md#non-agent-quickstart).
+- **Reviewing the proposal.** See what a finished lesson includes and how the work would fit into a team. [Educational package](EDUCATIONAL_PACKAGE.md) · [How I would work with the team](EDUCATOR_STUDIO.md#my-work-operating-system).
 
-If you only have a few minutes, watch whichever film interests you, inspect the evidence boundary below, then read the four questions at the end. The rest is supporting material, not required homework for an interviewer.
+## Prompts to copy
+
+Open the prompt you need and use GitHub’s copy control on the code block.
+
+<details>
+<summary>Ask a coding agent to replay the local proof</summary>
+
+```text
+Replay the local working-tree proof in https://github.com/loftwah/depot-educator-lab. Read AGENTS.md and docs/P0_PROOF.md. Use a clean disposable checkout, confirm Python 3.11+ and Git, then run python3 scripts/proof.py run. Verify the receipt at the printed path with python3 scripts/proof.py verify.
+
+Report the three exit codes, the named failing assertion and whether the receipt verified. Describe this as a local synthetic replay. Use local commands, with changes confined to the disposable checkout and its fixture. Leave remote Depot, credentials and publication untouched.
+```
+
+</details>
+
+<details>
+<summary>Ask a reading assistant to prepare interview questions</summary>
+
+```text
+Read https://github.com/loftwah/depot-educator-lab/blob/main/docs/START_HERE.md and https://github.com/loftwah/depot-educator-lab/blob/main/docs/EDUCATIONAL_PACKAGE.md. Give me a short plain-English summary, one piece of work I can inspect, one claim that still needs evidence and one question I could ask about the first lesson. Link each source you relied on. Keep completed work, proposals and unknowns distinct. This is a reading task.
+```
+
+</details>
 
 ## What I would bring
 
@@ -66,6 +86,7 @@ I have shared this Start Here link and invited feedback. I raised the Melbourne 
 | How the existing portfolio fits the role and products | [Existing work map](EXISTING_WORK_FIT.md) · [Source transfer audit](TRANSFER_AUDIT.md) |
 | Questions and answer practice | [Questions for Depot](QUESTIONS_FOR_DEPOT.md) · [Mock interview](MOCK_INTERVIEW.md) · [A/B/C decisions](INTERVIEW_DECISIONS.md) |
 | Expectations, schedule and decision rights | [Working agreement](WORKING_AGREEMENT.md) |
+| Planning and milestones | [Success horizons](SUCCESS_HORIZONS.md) · [30/60/90 roadmap](ROADMAP.md) |
 | Public sources and how to use Sherlock | [Depot knowledge guide](DEPOT_ORACLE.md) |
 | Permissions, keys, feature flags and AI boundaries | [Access and security](ACCESS_AND_SECURITY.md) |
 | What I would deliver and how you would work with me | [Complete educational package](EDUCATIONAL_PACKAGE.md) · [My work operating system](EDUCATOR_STUDIO.md#my-work-operating-system) |

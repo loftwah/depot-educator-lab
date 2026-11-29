@@ -45,7 +45,7 @@ Use this Markdown as a human and agent handoff. The [episode manifest](episode-m
 Record reviewer, time, exact revision, result and evidence for each check. Record validation times in Melbourne and UTC.
 
 - [ ] Technical evidence and claim limits checked.
-- [ ] Editorial clarity, next action, sources and disclosures checked.
+- [ ] Editorial clarity, reader-specific next actions, sources and disclosures checked. Open each promised path and check any copyable prompt against its actual prerequisites and result.
 - [ ] Accessibility checked in the actual applicable format.
 - [ ] Security, assets, rights and permissions checked or routed to their owner.
 - [ ] **Ready for review** — candidate and review request linked.
