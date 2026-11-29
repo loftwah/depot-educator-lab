@@ -10,4 +10,6 @@ Only three work items are seeded. Their scope is sequential; at most two impleme
 
 The record commitment is a decision at the end of item 3, not another backlog of generation tasks. The admin view is deferred pending measured friction. No new watch, service, billing integration or public media release is seeded.
 
+The [existing-work map](EXISTING_WORK_FIT.md) supplies candidates for item 2. After the small P0, choose one current App Composer behaviour as the suggested first real-project lesson, or record why a Media Studio/Foilbury check is a better fit. Reuse the linked owning issues; keep project implementation and publication in their actual authorised lanes. The selected check has not yet been qualified or run in Depot.
+
 GitHub issue links are recorded in [the repository receipt](REPOSITORY_RECEIPT.md) after creation. These files retain the initial work-item definitions; issue discussion may refine them through an explicit Decision.

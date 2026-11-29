@@ -82,7 +82,7 @@ Use the relevant four or five follow-ups after the headline questions. There are
 
 21. **Which skills would you expect me to demonstrate immediately, and which could develop with coaching?** Ask for direct feedback on the actual two films and the runnable lesson, especially the production craft gap.
 22. **What production resources are available?** Clarify approved software, equipment, captions/accessibility, contractor help, compute and paid generation budgets before committing to a format or volume.
-23. **How should we distinguish pre-existing personal projects, company-created work and public portfolio material?** Ask for written terms on code/assets, outside projects, contributions, confidentiality and approved reuse before a transfer or release.
+23. **How should we distinguish pre-existing personal projects, company-created work and public portfolio material?** Would you welcome the public projects in [this fit map](EXISTING_WORK_FIT.md) as teaching workloads? Ask for written terms on code/assets, outside projects, contributions, confidentiality, funding and approved reuse before a transfer or release.
 24. **If the core education work is succeeding, how would you assess an experimental music/video project such as BEFORE THE MERGE?** Agree the audience purpose, owner, time and cost cap, rights checks and stop/continue decision; the album is optional, not a condition of delivering the role.
 
 ## Wishlist: fit requirements, preferences and experiments

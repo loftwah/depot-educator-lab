@@ -24,6 +24,8 @@ Run an engineer-creator programme: the engineer brings the problem, rough take a
 
 Dean's background is primarily hands-on engineering, alongside music production and social media. The two portfolio films were his first in this style. He has worked with a US team at SchoolStatus from Australia. Melbourne hiring eligibility and useful working overlap need confirmation. [Start here](docs/START_HERE.md)
 
+App Composer, Media Studio, Prints and Foilbury supply real teaching problems and review practices. [Existing work → Depot](docs/EXISTING_WORK_FIT.md) maps the source evidence, owning issues and first small experiment while preserving each project's purpose and ownership.
+
 ## Run the local proof
 
 Requirements: **Python 3.11+, Git and system IANA timezone data for `Australia/Melbourne`**. `make` is optional. No Python or Node dependency installation is required. Linux has been exercised; macOS and Windows have not yet been validated.
@@ -84,6 +86,7 @@ Exit **1** is the correct result while evidence, media, rights and approvals are
 | --- | --- |
 | A short page to send an interviewer | [START_HERE.md](docs/START_HERE.md) |
 | What the role says and what is a creative hypothesis | [EMPLOYER_FIT.md](docs/EMPLOYER_FIT.md) |
+| How existing projects and experience fit, with owning issues | [EXISTING_WORK_FIT.md](docs/EXISTING_WORK_FIT.md) |
 | What preparation is complete and what still needs evidence | [PREP_STATUS.md](docs/PREP_STATUS.md) |
 | Fifteen mock interview rounds, with draft answers inline | [MOCK_INTERVIEW.md](docs/MOCK_INTERVIEW.md) |
 | The eight priority questions and follow-ups | [QUESTIONS_FOR_DEPOT.md](docs/QUESTIONS_FOR_DEPOT.md) |

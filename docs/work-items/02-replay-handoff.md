@@ -12,6 +12,18 @@ Dean chooses an available human reviewer and, with their agreement, gives them [
 
 ## Acceptance
 
+### Existing-project application
+
+After the small P0 and its independent replay, use [the existing-work map](../EXISTING_WORK_FIT.md) to select one real project behaviour. Suggested first choice: App Composer's existing synthetic feedback test retains original notes, handles retries and rejects stale revisions. Media Studio's export-receipt tests or Foilbury's focused tooling check are alternatives if their setup better serves the lesson. Qualify the actual command and runtime first; this source review did not execute those tests.
+
+Keep [App Composer #1432](https://github.com/loftwah/app-composer/issues/1432) and [#1463](https://github.com/loftwah/app-composer/issues/1463) authoritative for feedback/Decisions changes. A current 35-second, single-film feedback limit must not force the P0 recording to be shortened. Ordinary review notes can support the pilot while a necessary adaptation is handled in its owning project.
+
+Personal `loftwah/*` repos are supported by Depot CI, while Depot's GitHub Actions runner product requires organisation-owned repos. Qualify one Linux Depot CI job only after the actual account/repo permissions and budget are approved. Preserve the current Cloudflare/native runtime and release lane; do not import deployment secrets or move repository ownership. [Official product comparison](https://depot.dev/resources/guides/depot-ci-vs-github-actions-runners)
+
+### Pilot acceptance
+
+- [ ] Name the selected current source revision, meaningful behaviour, existing owning issue and actual direct command. Record source-only, locally exercised and remotely exercised states separately.
+- [ ] Retain one real failure and smallest repair, exact input identity and the same assertion. Any authorised Depot execution needs actual run IDs, conditions and cost; otherwise retain remote unverified.
 - [ ] Record whether this is an independent human replay, separate-agent machine replay or self-pilot; never conflate them.
 - [ ] Bind replay to exact source, working-tree input and reviewed artifact revision, with observed environment and result.
 - [ ] Preserve one original timecoded concern, an addressed/unresolved decision and a corrected revision. Review approval binds only the corrected bytes.

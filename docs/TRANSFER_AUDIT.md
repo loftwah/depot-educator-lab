@@ -1,5 +1,7 @@
 # What earns a place in this lab
 
+**TL;DR:** Transfer the useful evidence and review practices through a bounded pilot. [How the existing work fits Depot](EXISTING_WORK_FIT.md) adds the role/customer mapping, current owning issues and product compatibility checks. The source observations below retain their original audit checkpoint.
+
 Read-only source review: **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**. Confidence in the source observations below: **96%**; confidence in their transfer value: **85%**, an editorial judgement pending the pilot. No source project's checks, live permissions, production data or release paths were executed during this review. A documented capability and passing test source are not a fresh runtime result.
 
 ## Decision

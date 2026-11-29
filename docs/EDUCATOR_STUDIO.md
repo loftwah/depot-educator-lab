@@ -4,6 +4,8 @@
 
 This is an independent proposal, not an approved company product, a deployed application or a requirement imposed on Depot. The working title is descriptive only. The core ambition is a company-owned education and production capability with an agreed scope, owner, budget and maintenance plan.
 
+The [existing-work map](EXISTING_WORK_FIT.md) shows which current projects supply a teaching workload, a production pattern or experience relevant to the role. It links their owning issues and distinguishes source observations, historical release receipts and proposed Depot experiments. Use that map when choosing the first concrete lesson.
+
 ## The outcome I want
 
 The viewer should understand a real problem, trust the demonstrated result and know what to do next. The contributor should be able to supply a problem, rough take and commit without becoming a full-time content producer. The editor should find the right source, cut, comment and decision without chasing several disconnected conversations. The team should be able to see which lessons help people start, return and succeed.

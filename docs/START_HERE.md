@@ -22,6 +22,8 @@ My experience is primarily hands-on engineering. Music production gives me insti
 
 The lesson should help someone do something. A short leads to a working example, explains its limits and offers one next step. The engineer-creator model is simple: an engineer supplies the problem, rough take and commit; I own the production and make review easy.
 
+My existing projects provide real material to teach from: App Composer's review and delivery workflows, Media Studio's export provenance, Prints' native and agent boundaries, and Foilbury's application checks. [How the existing work fits](EXISTING_WORK_FIT.md) connects those examples to Depot and their current GitHub owners. The first proposal is one scoped check, with the applications' Cloudflare or native runtime and release decisions kept explicit.
+
 I also want to develop the best version of the feedback, evidence and sharing workflow I have explored with App Composer, built for Depot's mission and ownership. That could connect video, articles, social graphics, searchable examples, media, decisions and measurement. I would start by producing useful work and then build the parts that repeatedly save time. [The proposed educator studio](EDUCATOR_STUDIO.md) explains that ambition and its first useful slice.
 
 ## The evidence boundary
@@ -61,6 +63,7 @@ I have shared this Start Here link and invited feedback. I raised the Melbourne 
 | Topic | Read |
 | --- | --- |
 | What the public role and work suggest | [Employer fit](EMPLOYER_FIT.md) · [Research](RESEARCH.md) |
+| How the existing portfolio fits the role and products | [Existing work map](EXISTING_WORK_FIT.md) · [Source transfer audit](TRANSFER_AUDIT.md) |
 | Questions and answer practice | [Questions for Depot](QUESTIONS_FOR_DEPOT.md) · [Mock interview](MOCK_INTERVIEW.md) · [A/B/C decisions](INTERVIEW_DECISIONS.md) |
 | Expectations, schedule and decision rights | [Working agreement](WORKING_AGREEMENT.md) |
 | Public sources and how to use Sherlock | [Depot knowledge guide](DEPOT_ORACLE.md) |

@@ -246,7 +246,7 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 **Useful follow-up line:** “I'd like to agree that boundary clearly: personal time, equipment, overlapping ideas, confidentiality and what can be shown publicly. I'd rather resolve it upfront than leave either side guessing.”
 
-**Evidence / unknown:** Dean's independent lab brief and [transfer audit](TRANSFER_AUDIT.md). Employment IP terms, approved reuse, brand permissions, outside-work policy and portfolio permissions remain unknown; this answer does not interpret a contract.
+**Evidence / unknown:** Dean's independent lab brief, [transfer audit](TRANSFER_AUDIT.md) and [existing-work map](EXISTING_WORK_FIT.md). App Composer can supply the first real developer story, Media Studio the production/provenance pattern, and Prints/Foilbury later focused lessons. Employment IP terms, approved reuse, brand permissions, outside-work policy and portfolio permissions remain unknown; this answer does not interpret a contract.
 
 ## After the rehearsal: make a decision, not a script
 
