@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "document_type": "editorial_decision",
+  "id": "replace-with-stable-decision-id",
+  "status": "draft",
+  "question": "Which cut best preserves the proof and gives the learner one useful next action?",
+  "options": {
+    "A": "Keep the complete proof, tighten only the introduction and ending.",
+    "B": "Keep the complete proof and add a separate labelled explanation cut.",
+    "C": "Return to the fixture because the current evidence does not support the lesson."
+  },
+  "suggested_pick": "A",
+  "suggested_why": "Proposed starting choice only; compare the actual cuts before deciding.",
+  "natural_answer": "I want the audience to see the failure and the fix themselves, then have a command they can run.",
+  "chosen_pick": null,
+  "actor_type": null,
+  "actor": null,
+  "artifact_revision_sha256": null,
+  "source_revision": null,
+  "idempotency_key": null,
+  "rationale": null,
+  "evidence": [],
+  "feedback_ids": [],
+  "accepted_parts": [],
+  "rejected_parts": [],
+  "unresolved": ["Review the real evidence and record the exact cut before choosing."],
+  "confidence_percent": null,
+  "confidence_kind": "human judgement, not a measured probability",
+  "decided_at_utc": null,
+  "decided_at_melbourne": null,
+  "publishing_gate": false
+}

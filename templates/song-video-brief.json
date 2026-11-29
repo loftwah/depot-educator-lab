@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "song_video_brief",
+  "id": "REPLACE_WITH_STABLE_ID",
+  "status": "draft",
+  "independent_lab": true,
+  "official_depot_programme": false,
+  "source_visibility_intent": "public",
+  "source_sharing_scope": "draft_plans_templates_and_lyrics_only",
+  "pre_release_media_visibility": "private",
+  "owner": "Dean Lofts",
+  "title": "REPLACE_WITH_TITLE",
+  "album": "BEFORE THE MERGE",
+  "created_at_utc": null,
+  "created_at_melbourne": null,
+  "human_story": "REPLACE_WITH_ONE_HUMAN_CONFLICT",
+  "single_true_lesson": "REPLACE_WITH_ONE_SCOPED_LESSON",
+  "claim_limitations": [],
+  "companion": {
+    "repo": null,
+    "revision": null,
+    "fixture_path": null,
+    "receipt_sha256": null,
+    "remote_status": "unverified",
+    "independent_replay": "pending"
+  },
+  "lyrics": {
+    "path": null,
+    "revision": null,
+    "sha256": null,
+    "origin": "ai_assisted_draft_pending_human_rewrite_and_review",
+    "human_reviewed": false,
+    "locked": false,
+    "clean_or_explicit": "undecided",
+    "reviewer": null
+  },
+  "beat_brief": {
+    "path": null,
+    "sha256": null,
+    "bpm_feel": null,
+    "key": null,
+    "performance_traits": [],
+    "artist_imitation": false,
+    "synthetic_celebrity_voice": false,
+    "fake_accent": false
+  },
+  "treatments": [
+    { "id": "A", "traits": "REPLACE", "lyric_sha256": null, "prompt": null, "clip_ids": [] },
+    { "id": "B", "traits": "REPLACE", "lyric_sha256": null, "prompt": null, "clip_ids": [] }
+  ],
+  "provider": {
+    "official_mcp_url": "https://api.suno.com/mcp",
+    "connection_verified": false,
+    "account_receipt_ref": null,
+    "plan_at_generation": "unknown",
+    "plan_at_download": "unknown",
+    "credits_before": null,
+    "download_allowance": null,
+    "tool_name": null,
+    "tool_schema_sha256": null,
+    "model_version": "unknown",
+    "private_destination_verified": false
+  },
+  "generation_approval": {
+    "approved": false,
+    "approved_by": null,
+    "exact_revision": null,
+    "lyric_sha256": null,
+    "beat_brief_sha256": null,
+    "max_credits": 0,
+    "max_currency_spend": 0,
+    "currency": "AUD",
+    "max_outputs": 0,
+    "max_retries": 0,
+    "allowed_actions": [],
+    "expires_at_utc": null,
+    "expires_at_melbourne": null,
+    "approval_receipt_ref": null
+  },
+  "execution": {
+    "operation_id": null,
+    "provider_idempotency_supported": "unknown",
+    "request_receipts": [],
+    "actual_credits": 0,
+    "download_credits": 0,
+    "failures": [],
+    "asset_refs": []
+  },
+  "rights": {
+    "lyrics_review": "pending",
+    "input_sample_voice_clearance": "pending",
+    "plan_and_download_evidence": "pending",
+    "terms_source": "https://suno.com/terms",
+    "terms_retrieved_at_utc": null,
+    "terms_retrieved_at_melbourne": null,
+    "free_draft_retroactivity_assumed": false,
+    "commercial_permission_is_copyright": false,
+    "brand_approval": "not_requested",
+    "employer_approval": "applicability_unconfirmed",
+    "release_eligibility": "unverified"
+  },
+  "blind_review": {
+    "human_listened": false,
+    "same_lyrics_verified": false,
+    "first_listen_without_captions": false,
+    "loudness_measurements": [],
+    "weights": { "replay_groove": 30, "writing_flow": 25, "hook": 20, "production": 15, "lesson_retained": 10 },
+    "reviews": [],
+    "gate_failures": [],
+    "decision_ref": null,
+    "winning_clip_id": null,
+    "why": null
+  },
+  "video": {
+    "storyboard_path": null,
+    "real_footage_refs": [],
+    "illustration_labels": [],
+    "hero_16_9": null,
+    "captioned_9_16": null,
+    "clean_master": null,
+    "srt": null,
+    "vtt": null,
+    "art_and_crop_specs": null
+  },
+  "audio_package": {
+    "master": null,
+    "instrumental": null,
+    "vocal_stem": null,
+    "drum_stem": null,
+    "bass_stem": null,
+    "lyric_sheet": null,
+    "credits": null,
+    "alternate_cuts": []
+  },
+  "release_approval": {
+    "approved": false,
+    "owner": null,
+    "exact_package_sha256": null,
+    "destination": null,
+    "receipt_ref": null
+  }
+}

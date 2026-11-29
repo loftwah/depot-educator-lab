@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "standardVersion": "0.2.0",
+  "status": "adopted-for-independent-public-source-lab",
+  "origin": {
+    "description": "Original adaptation retaining Dean's supplied starter policies",
+    "starterZipSha256": "a663eb3abe427a84b32f9a40d5c401b20c62857eda2bbb00eec4561b434c917b",
+    "inspirationRepository": "ImLunaHey/project-standards",
+    "inspirationRevision": "6f9428f67c62a76548507391ab16c86bfe6c97f2",
+    "companyPolicy": false
+  },
+  "repository": {
+    "owner": "loftwah",
+    "name": "depot-educator-lab",
+    "visibility": "public",
+    "visibilityMeaning": "Latest owner-requested target; verify actual GitHub state",
+    "visibilityAuthority": "Owner clarification supersedes original private-only request",
+    "verifyOwnerAndVisibilityBeforeWrite": true,
+    "prepareWhilePrivateAuthorised": true,
+    "initialPopulationAuthorised": true,
+    "publicSourceSharingAuthorised": true,
+    "publicMediaPublishingAuthorised": false,
+    "publicHistoryReviewRequired": true,
+    "privateSourceDetailExportAuthorised": false,
+    "invitesAuthorised": false,
+    "paidUsageAuthorised": false,
+    "generationAuthorised": false,
+    "companyOrCustomerDataImportAuthorised": false
+  },
+  "modes": {
+    "new": { "remoteOptIn": true, "workingVerticalSliceRequired": true },
+    "audit": { "readOnly": true },
+    "migrate": { "delivery": "pull-request-only", "mergeAuthorisedByDefault": false },
+    "release": {
+      "requiresDocumentedAuthority": true,
+      "runtimeDoneStates": ["merged", "deployed", "verified"],
+      "labStarterIsRuntimeRelease": false
+    }
+  },
+  "defaults": {
+    "primaryProfile": "content-lab",
+    "maxActiveImplementations": 2,
+    "routineReleaseTargetSeconds": 120,
+    "skipCriticalChecksToMeetTarget": false,
+    "preserveExisting": ["framework", "packageManager", "publicIdentity", "repoCheckCommands", "unrelatedUserChanges"],
+    "dependencyMajorMigration": "focused-explicit-change",
+    "pullRequestSections": ["Summary", "Validation", "Risks and follow-ups"],
+    "conventionalCommitTitles": true,
+    "uiEvidence": ["before", "after", "exact revisions", "same fixture and state", "affected viewports and themes", "verified attachment"],
+    "testStyle": "observable-behaviour-and-material-failure-modes",
+    "blanketCoverageThreshold": null,
+    "agentCapabilities": ["read", "propose"],
+    "separateCapabilities": ["review", "publish", "charge", "manageCredentials"],
+    "states": ["proposed", "locally-reproduced", "independently-replayed", "reviewed", "published", "stale"],
+    "createAdminBeforeFrictionEvidence": false,
+    "createDuplicateTuesdayWatch": false
+  },
+  "profiles": {
+    "content-lab": {
+      "runtime": "Python >=3.11 standard library",
+      "dependencies": "none required for local proof",
+      "commands": ["make check", "make proof", "make verify-receipt", "make manifest"],
+      "verify": ["exact sources and versions", "working-tree hashes", "local fail-fix replay", "independent replay separately", "caption and rights checks when media exists"]
+    },
+    "workers-app": {
+      "preserve": ["Astro or Vite/React", "Cloudflare Workers", "existing package manager"],
+      "verify": ["existing focused check", "build", "isolated runtime and persistence smoke", "affected browser flow"]
+    },
+    "workers-game": {
+      "preserve": ["Bun when used", "existing Vite/Vitest/Playwright", "Node-only tool boundaries"],
+      "verify": ["rules and worker checks", "room and interaction replay", "reconnect", "QA versus production boundary"]
+    },
+    "rust-native": {
+      "preserve": ["Cargo", "pinned Rune"],
+      "verify": ["format", "lint", "relevant Cargo tests", "packaged native replay", "artifact hash", "platform limitations"]
+    }
+  },
+  "benchmark": {
+    "separateMeasures": ["technical-result", "lesson-effectiveness", "production-cost"],
+    "comparisonRequires": ["hardware match", "workload match", "observable cache state", "same input revision", "failures retained"],
+    "cacheConditions": ["cold", "warm", "invalidated", "unknown"],
+    "timingStages": ["queue", "execution", "end-to-end"],
+    "costDenominator": "successful-run",
+    "unknownCostIsZero": false,
+    "modelRankValidatesFacts": false,
+    "p0UncutSeconds": { "minimum": 60, "maximum": 90 },
+    "remoteEvidenceDefault": "unverified"
+  },
+  "authority": {
+    "approvalBinds": ["actor", "capability", "scope", "exactRevision", "destination", "environment", "expiresAt", "budgetWhenRelevant"],
+    "sameServiceBehind": ["UI", "REST", "MCP"],
+    "idempotencyRequires": ["key", "requestDigest"],
+    "sameKeyDifferentRequest": "conflict",
+    "staleRevision": "conflict-without-write",
+    "revocationProof": "next-protected-action-denied",
+    "unknownBillableOutcome": "inspect-existing-operation-before-retry",
+    "policyManifestIsRuntimeEnforcement": false
+  },
+  "receiptFields": [
+    "owner", "pullRequestWhenApplicable", "sourceRevision", "workingTreeIdentity",
+    "artifactIdentity", "deployedIdentityWhenApplicable", "environment", "location",
+    "observedAtMelbourne", "observedAtUTC", "evidence", "timing", "costOrUnknown",
+    "unverified", "rollbackOrRecovery"
+  ],
+  "language": {
+    "locale": "en-AU",
+    "humanDateFormat": "YYYY/MM/DD",
+    "timezones": ["Australia/Melbourne", "UTC"],
+    "confidence": "percentage-labelled-as-judgement"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "review_id": "cache-miss-pilot-001",
+  "reviewer": {"type": "human", "name": null},
+  "locked_lyric_sha256": null,
+  "weights": {"replay_groove": 30, "writing_flow": 25, "hook": 20, "production": 15, "lesson_retained": 10},
+  "notes": "Use blind ids. Keep the treatment mapping separate until the first captionless human listen. null means unreviewed, never zero. true in human_checks means a defect was found.",
+  "variants": [
+    {
+      "id": "A",
+      "lyric_sha256": null,
+      "audio_sha256": null,
+      "loudness_matched": null,
+      "first_listen_without_captions": null,
+      "human_listen_completed": null,
+      "scores": {"replay_groove": null, "writing_flow": null, "hook": null, "production": null, "lesson_retained": null},
+      "human_checks": {"clipped_syllables": null, "repetitive_ai_phrasing": null, "weak_low_end": null, "vocals_masked": null, "technical_meaning_lost": null, "false_claim": null, "needs_slides": null},
+      "would_play_twice": null,
+      "lesson_recalled": null,
+      "notes": null
+    },
+    {
+      "id": "B",
+      "lyric_sha256": null,
+      "audio_sha256": null,
+      "loudness_matched": null,
+      "first_listen_without_captions": null,
+      "human_listen_completed": null,
+      "scores": {"replay_groove": null, "writing_flow": null, "hook": null, "production": null, "lesson_retained": null},
+      "human_checks": {"clipped_syllables": null, "repetitive_ai_phrasing": null, "weak_low_end": null, "vocals_masked": null, "technical_meaning_lost": null, "false_claim": null, "needs_slides": null},
+      "would_play_twice": null,
+      "lesson_recalled": null,
+      "notes": null
+    }
+  ],
+  "owner_decision": null,
+  "generation_approval": null,
+  "publication_approval": null
+}

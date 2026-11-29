@@ -1,0 +1,9 @@
+test_elapsed_includes_queue (test_app.TimelineTests.test_elapsed_includes_queue) ... ok
+test_execution_excludes_queue (test_app.TimelineTests.test_execution_excludes_queue) ... ok
+test_immediate_and_empty_jobs (test_app.TimelineTests.test_immediate_and_empty_jobs) ... ok
+test_impossible_timeline_is_rejected (test_app.TimelineTests.test_impossible_timeline_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

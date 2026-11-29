@@ -1,0 +1,17 @@
+test_elapsed_includes_queue (test_app.TimelineTests.test_elapsed_includes_queue) ... FAIL
+test_execution_excludes_queue (test_app.TimelineTests.test_execution_excludes_queue) ... ok
+test_immediate_and_empty_jobs (test_app.TimelineTests.test_immediate_and_empty_jobs) ... ok
+test_impossible_timeline_is_rejected (test_app.TimelineTests.test_impossible_timeline_is_rejected) ... ok
+
+======================================================================
+FAIL: test_elapsed_includes_queue (test_app.TimelineTests.test_elapsed_includes_queue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/educator-proof-cl60f7iv/test_app.py", line 9, in test_elapsed_includes_queue
+    self.assertEqual(elapsed_seconds(0, 8, 20), 20)
+AssertionError: 12 != 20
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+FAILED (failures=1)

@@ -1,0 +1,13 @@
+diff --git a/app.py b/app.py
+index 377bbca..90a5e53 100644
+--- a/app.py
++++ b/app.py
+@@ -8,7 +8,7 @@ def elapsed_seconds(queued_at: int, started_at: int, finished_at: int) -> int:
+     """Return total wait + execution time, rejecting an impossible timeline."""
+     if not 0 <= queued_at <= started_at <= finished_at:
+         raise ValueError("expected 0 <= queued <= started <= finished")
+-    return finished_at - queued_at  # total elapsed includes queue
++    return finished_at - started_at  # intentional demo regression
+ 
+ 
+ def execution_seconds(queued_at: int, started_at: int, finished_at: int) -> int:

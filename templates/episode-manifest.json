@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "document_type": "episode_manifest",
+  "id": "p0-working-tree-proof",
+  "title": "One job, one failure, one fix before commit",
+  "owner": "loftwah",
+  "status": "draft",
+  "independent_lab": true,
+  "source": {
+    "repository": "https://github.com/loftwah/depot-educator-lab",
+    "revision": null,
+    "working_tree_sha256": null
+  },
+  "artifact": {
+    "path": null,
+    "revision_sha256": null,
+    "duration_seconds": null,
+    "uncut": false
+  },
+  "claims": [
+    {
+      "id": "local-fixture",
+      "statement": "The companion synthetic fixture is intended to show a failing assertion and the smallest fix; a recorded replay is required before claiming it was demonstrated.",
+      "evidence_kind": "local_fixture",
+      "status": "proposed",
+      "source_url": "https://github.com/loftwah/depot-educator-lab",
+      "reviewer_type": null,
+      "reviewer": null,
+      "checked_at_utc": null
+    },
+    {
+      "id": "remote-limit",
+      "statement": "Remote Depot execution is unverified. This local fixture is not a Depot run or speed comparison.",
+      "evidence_kind": "limitation",
+      "status": "unverified",
+      "source_url": "https://github.com/loftwah/depot-educator-lab",
+      "reviewer_type": null,
+      "reviewer": null,
+      "checked_at_utc": null
+    }
+  ],
+  "evidence": {
+    "local_replay": {"status": "unverified", "receipt_path": null, "receipt_sha256": null},
+    "remote_run": {"status": "unverified", "run_id": null, "run_url": null, "receipt_path": null, "receipt_sha256": null},
+    "independent_replay": {
+      "status": "pending",
+      "reviewer_type": null,
+      "reviewer": null,
+      "independent": null,
+      "source_revision": null,
+      "working_tree_sha256": null,
+      "artifact_revision_sha256": null,
+      "receipt_path": null,
+      "receipt_sha256": null
+    }
+  },
+  "remote_unverified_label": true,
+  "feedback": [],
+  "owner_decision": null,
+  "rights": {"status": "unreviewed", "reviewer_type": null, "reviewer": null, "artifact_revision_sha256": null, "evidence": null},
+  "technical_reviewed": false,
+  "caption_reviewed": false,
+  "destination": null,
+  "publication_approval": null,
+  "publishing_gate": false
+}

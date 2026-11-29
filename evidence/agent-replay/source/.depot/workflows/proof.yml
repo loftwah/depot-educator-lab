@@ -1,0 +1,23 @@
+# Manual only. File presence is not authorisation to run paid compute.
+# Remote execution is UNVERIFIED. Complete docs/P0_PROOF.md approval first.
+name: Educator lab working-tree proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: depot-ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Same-repository checkout for working-tree patch application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Record actual runtime and source identity
+        run: |
+          python3 --version
+          git --version
+          python3 scripts/proof.py fingerprint
+      - name: Run the same assertion; propagate failure
+        run: python3 scripts/proof.py job

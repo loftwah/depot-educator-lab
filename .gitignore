@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.lab-runs/
+approvals.local.json
+*.pem
+*.key
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.zip

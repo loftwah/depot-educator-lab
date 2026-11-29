@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "document_type": "episode_manifest",
+  "id": "p0-working-tree-proof",
+  "title": "One job, one failure, one fix before commit",
+  "owner": "loftwah",
+  "status": "draft",
+  "independent_lab": true,
+  "source": {
+    "repository": "https://github.com/loftwah/depot-educator-lab",
+    "revision": null,
+    "working_tree_sha256": "dac6e9820af76f72cd56b2b2a567998cd54cee623c140f69ff263f72775b765f"
+  },
+  "artifact": {
+    "path": null,
+    "revision_sha256": null,
+    "duration_seconds": null,
+    "uncut": false
+  },
+  "claims": [
+    {
+      "id": "local-fixture",
+      "statement": "An automated local pass-fail-pass was executed and retained. Human review of the lesson and a filmed demonstration remain pending.",
+      "evidence_kind": "local_fixture",
+      "status": "proposed",
+      "source_url": "https://github.com/loftwah/depot-educator-lab",
+      "reviewer_type": null,
+      "reviewer": null,
+      "checked_at_utc": null
+    },
+    {
+      "id": "remote-limit",
+      "statement": "Remote Depot execution is unverified. This local fixture is not a Depot run or speed comparison.",
+      "evidence_kind": "limitation",
+      "status": "unverified",
+      "source_url": "https://github.com/loftwah/depot-educator-lab",
+      "reviewer_type": null,
+      "reviewer": null,
+      "checked_at_utc": null
+    }
+  ],
+  "evidence": {
+    "local_replay": {
+      "status": "verified",
+      "receipt_path": "../../evidence/local-starter/receipt.json",
+      "receipt_sha256": "3e4eeb34d815ac9020ec4373d67714a89fe1684fdc1dd90644db6fdddbfcb94e"
+    },
+    "remote_run": {
+      "status": "unverified",
+      "run_id": null,
+      "run_url": null,
+      "receipt_path": null,
+      "receipt_sha256": null
+    },
+    "independent_replay": {
+      "status": "pending",
+      "reviewer_type": null,
+      "reviewer": null,
+      "independent": null,
+      "source_revision": null,
+      "working_tree_sha256": null,
+      "artifact_revision_sha256": null,
+      "receipt_path": null,
+      "receipt_sha256": null
+    }
+  },
+  "remote_unverified_label": true,
+  "feedback": [],
+  "owner_decision": null,
+  "rights": {
+    "status": "unreviewed",
+    "reviewer_type": null,
+    "reviewer": null,
+    "artifact_revision_sha256": null,
+    "evidence": null
+  },
+  "technical_reviewed": false,
+  "caption_reviewed": false,
+  "destination": null,
+  "publication_approval": null,
+  "publishing_gate": false,
+  "notes": [
+    "Local machine evidence is retained; source claim review remains proposed until a human verifies the lesson.",
+    "Source Git commit will be added after the source bundle is committed; working-tree hash already binds the executed inputs.",
+    "The two prior portfolio films are separate artifacts. This is the new P0 capture, not a reclassification of those films."
+  ]
+}

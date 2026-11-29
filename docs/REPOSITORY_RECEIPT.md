@@ -1,0 +1,21 @@
+# Repository delivery receipt
+
+Repository: [loftwah/depot-educator-lab](https://github.com/loftwah/depot-educator-lab). Owner verified as **loftwah**, personal GitHub account type **User**.
+
+## Visibility
+
+The original request created this repository private. Dean then clarified that the lab should be shareable, superseding the private-only source requirement. The reviewed content is prepared for public sharing. **The last verified GitHub visibility is private: the public transition is waiting at GitHub's passkey re-authentication step.** Do not claim that another person can open it until the transition is completed and rechecked.
+
+Only the initial descriptive README existed remotely before this reviewed source bundle. Private Protocol 11 source details were removed before the first content commit. No invitation or collaborator change was made. GitHub automatically inherited the account's existing Slack + GitHub installation; no message or app-scope change was requested or sent.
+
+## Contents and verification
+
+The source bundle includes the actual local pass–fail–pass proof, retained logs/patches/version receipt, blank templates and populated P0 draft, validation/scoring scripts, researched docs, 30/60/90 plan, standards and CACHE MISS draft package. See [PROVENANCE.md](PROVENANCE.md) for the precise test scope and limitations.
+
+Local verification: **21 behaviour tests passed**, draft records validate, the incomplete P0 episode correctly fails media readiness, and blind review reports pending with no invented scores. Remote Depot execution, human recording/replay and musical quality remain unverified. No provider usage or generation occurred.
+
+## Next-work records
+
+The three owning GitHub issue links and the source commit will be recorded here after the source bundle is uploaded. [Initial definitions](NEXT_WORK.md).
+
+No media release, paid compute, purchases, invitations, third-party asset reuse or official Depot status follows from this source delivery.

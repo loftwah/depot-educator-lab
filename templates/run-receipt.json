@@ -1,0 +1,34 @@
+{
+  "status": "not-run",
+  "sourceRevision": null,
+  "workload": "Hello Depot public fixture or equivalent",
+  "workflow": null,
+  "job": "test",
+  "sourceUrl": "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
+  "providerRunUrl": null,
+  "runner": {
+    "provider": null,
+    "architecture": null,
+    "cpus": null,
+    "region": null
+  },
+  "cache": {
+    "intended": null,
+    "observed": null
+  },
+  "samples": [],
+  "measurements": {
+    "queueSeconds": null,
+    "executionSeconds": null,
+    "totalSeconds": null,
+    "actualCost": null,
+    "estimatedCost": null
+  },
+  "artifacts": [],
+  "claimScope": "template only; no new execution observed",
+  "replay": {
+    "by": null,
+    "result": null
+  },
+  "recordedAt": null
+}
