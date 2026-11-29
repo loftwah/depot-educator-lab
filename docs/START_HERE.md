@@ -86,6 +86,7 @@ I have shared this Start Here link and invited feedback. I raised the Melbourne 
 | How the existing portfolio fits the role and products | [Existing work map](EXISTING_WORK_FIT.md) · [Source transfer audit](TRANSFER_AUDIT.md) |
 | Questions and answer practice | [Questions for Depot](QUESTIONS_FOR_DEPOT.md) · [Mock interview](MOCK_INTERVIEW.md) · [A/B/C decisions](INTERVIEW_DECISIONS.md) |
 | Expectations, schedule and decision rights | [Working agreement](WORKING_AGREEMENT.md) |
+| Planning and milestones | [Success horizons](SUCCESS_HORIZONS.md) · [30/60/90 roadmap](ROADMAP.md) |
 | Public sources and how to use Sherlock | [Depot knowledge guide](DEPOT_ORACLE.md) |
 | Permissions, keys, feature flags and AI boundaries | [Access and security](ACCESS_AND_SECURITY.md) |
 | What I would deliver and how you would work with me | [Complete educational package](EDUCATIONAL_PACKAGE.md) · [My work operating system](EDUCATOR_STUDIO.md#my-work-operating-system) |
