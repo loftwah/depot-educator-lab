@@ -1,5 +1,7 @@
 # Interview Decisions
 
+**TL;DR:** These ten cards are the quick rehearsal: choose a direction, say the answer naturally and keep its evidence boundary intact. For a fuller interview, use the [15 mock rounds](MOCK_INTERVIEW.md); for the other side of the conversation, use [questions to ask Depot](QUESTIONS_FOR_DEPOT.md) and the proposed [working agreement](WORKING_AGREEMENT.md).
+
 Practice cards for Dean, not memorised company answers. Read the question, choose A/B/C, say the answer aloud, then compare with the recommendation. **Every recommendation remains proposed until Dean accepts it.**
 
 Prepared **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**. Confidence levels below express coaching judgement. Unknown hiring arrangements and unpublished business goals remain unknown.
@@ -126,13 +128,12 @@ Prepared **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**.
 
 ## Questions to ask Depot, in order
 
-1. **What first successful customer action matters most?** What does a developer do when the content has actually helped?
-2. **Who is the priority audience?** Which current customer or prospective user should the first lesson serve?
-3. **What do 30 and 90 days of success look like?** Which outcome would you prioritise if cadence and depth compete?
-4. **Who approves editorial and technical work?** Who clears performance claims, AI-assisted media and final publication?
-5. **Can you hire me in Australia?** Which meetings and overlap are genuinely required, and what arrangement supports that?
-6. **What already works in your production process?** Which part should I improve rather than rebuild?
+Use the [prioritised eight questions](QUESTIONS_FOR_DEPOT.md#the-eight-questions-to-prioritise) for the full agenda. Confirm Australian eligibility early. Then agree the priority learner and first-success action, 30/90-day expectations, editorial/technical/publication owners, AI boundaries, safe demo access, contributor workflow and the permitted scope for tooling.
+
+**Natural opening:** “I work best when the expected result, the boundaries and the feedback are clear. I'd like to agree what success looks like, then make the trade-offs visible as I work.”
 
 ## Practice review
 
 Keep each answer to one claim, one concrete example and one next action. After a rehearsal, score **0–2** for each: directly answered the question; accurate evidence boundary; natural voice; useful follow-up. Record the question, answer revision, reviewer feedback and next practice. The score is coaching, not a hiring prediction.
+
+**Next action:** rehearse three cards aloud, mark the sentence you would actually say, and record an accepted revision only after Dean reviews it. Bring one unresolved employer question into the interview instead of filling it with an assumption.

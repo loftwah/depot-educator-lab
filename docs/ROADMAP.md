@@ -1,75 +1,108 @@
-# Roadmap: evidence before expansion
+# Roadmap — the first useful lesson, then a repeatable programme
 
-This is Dean Lofts's independent proposal. **No employment, company roadmap, budget, cadence or metric is represented as accepted by Depot.** The 30/60/90 plan starts only if the role and scope are agreed. Candidate preparation can proceed with the public synthetic fixture while Australian hiring and meeting expectations remain unresolved.
+**TL;DR:** Finish the interview proof first. If the role is agreed, use the opening week to settle the audience, outcomes, access and working arrangement; put the first complete lesson into review by working day 10; propose two useful lesson packages by day 30, four by day 60 and six by day 90. Judge the work by usefulness, trustworthy proof and sustainable production. The studio and the record grow only through explicit decisions supported by real work.
 
-Keep at most two implementation units active. The order is **P0 proof → independent human replay and engineer handoff → one song prototype → decision on the record**. Existing tools plus manifests are sufficient for this stage.
+This is Dean Lofts's independent proposal. **No employment, company roadmap, budget, cadence or metric is represented as accepted by Depot.** The role clock starts on an agreed start date. Working days 1–10 are onboarding milestones; the 30/60/90 checkpoints are calendar days from that start. There is no invented hiring date. Confirm Australian eligibility and the [working agreement](WORKING_AGREEMENT.md) before treating these as commitments.
 
-## P0 — Make one more claim provable
+The proposed quantities below are capacity hypotheses to agree in the first week. Complexity, access and review capacity may change them. Record the trade-off and revised acceptance criteria while the work is underway; never preserve a count by weakening the proof.
+
+## Before employment — finish the interview proof
 
 **Outcome:** one small lesson a reviewer can inspect and rerun without an agent.
 
 | Work | Current state | Exit evidence |
 | --- | --- | --- |
 | Runnable local fail–fix fixture | Implemented and locally verified. | [Actual receipt](../evidence/local-starter/receipt.json), unchanged assertion, exact inputs, retained failure and recovery. |
-| Independent machine replay | Separate agent reproduced the paths on the same Linux machine. | Actual command/result report; no human or cross-platform claim. |
-| 60–90-second uncut working-tree recording | Pending. | Real face/voice/terminal as appropriate; exact versions, diff and same assertion; legible proof and limitations. |
-| Scoped Depot CI job before commit | Remote unverified; manual workflow prepared. | Authorised account/budget, actual job/run receipt and working-tree identity. If unavailable, ship the local fixture with a visible remote-unverified label. |
-| Non-agent instructions and human replay | Instructions available; human replay pending. | Independent person follows the documented checkout, records result, confusion and intervention. |
+| Separate-agent reproduction | Both paths reproduced in a fresh local clone on the same Linux machine. | Actual command/result report; this is not independent human or cross-platform evidence. |
+| 60–90-second uncut working-tree recording | Pending. | Real voice/terminal, exact versions, diff, same assertion, legible output and limitations. |
+| Scoped Depot CI job before commit | Manual workflow prepared; **remote unverified**. | Authorised account/budget, actual job/run receipt and working-tree identity. If unavailable, retain the runnable local version and its explicit limit. |
+| Non-agent human replay | Instructions available; human replay pending. | A person follows the documented checkout and records success, confusion and intervention. |
 
-Follow [P0_PROOF.md](P0_PROOF.md). If the true run does not fit inside 90 seconds, retain its actual uncut duration and make a separately labelled short linked to the proof. Never speed up or conceal a wait while calling the sequence uncut.
+Follow [P0_PROOF.md](P0_PROOF.md). If the actual run exceeds 90 seconds, preserve its uncut duration and create a separately labelled edited short linked to it. Do not hide a wait while calling the result uncut. The new proof is distinct from the two existing portfolio films.
 
-**P0 exit:** a replayable example, the actual evidence boundary, an uncut recording, transcript/captions and a reviewer report — or the exact remaining blocker. A local result does not close the remote criterion. Publication remains a separate decision for exact approved media bytes.
+**Next action:** complete [issue #1](https://github.com/loftwah/depot-educator-lab/issues/1), then the independent replay in [issue #2](https://github.com/loftwah/depot-educator-lab/issues/2). The current public lab uses synthetic material and public sources. It does not create a company work programme before employment.
 
-## First 30 days — Agree the brief and complete one useful loop
+## The proposed 90-day delivery plan
 
-**Proposed outcome:** establish what first success means and complete one reviewed lesson plus one engineer handoff.
+A **lesson package** means a reproducible example, a true takeaway, a reviewed main explanation, a companion resource, a useful CTA, the selected channel derivatives and an exact decision/receipt record. It does not require a long video, every social format or a song. A blocked publication is reported as reviewed/ready or awaiting review, not published.
 
-- Confirm Australian employment feasibility and sustainable meeting/overlap expectations. Use Dean's SchoolStatus experience as background, not proof of Depot's arrangement.
-- Ask the four questions that change the plan: first successful customer action, priority audience, 30/90-day success and editorial/technical approval owners.
-- With permission, choose one recurring Engineering, Support or Solutions problem. Reproduce it with approved synthetic inputs and the team's current tools.
-- Complete the P0 lesson and one independent human replay. Record errors and fixes rather than merely collecting approval.
-- Pilot the engineer-creator handoff: problem, rough take and commit from the engineer; production by Dean. Target 15 engineer minutes as an experiment and record actual effort.
-- Agree a small cadence and baseline using the separate [technical, lesson and production measures](MEASUREMENT.md). Where analytics are unavailable, use direct replay evidence and mark public metrics unknown.
+| Checkpoint | Proposed result | Concrete evidence and decision |
+| --- | --- | --- |
+| Working days 1–2 | Agree the brief and the conditions for doing good work. | Priority audience and first-success action; 30/90-day criteria; editor/technical reviewer; Australia/overlap, AI, access and IP answers. Open questions have owners. |
+| Working days 3–5 | Choose and reproduce the first customer problem. | Synthetic or approved fixture; ordinary-user path; exact result; approved demo access/budget; draft lesson brief; measurement source and denominator. |
+| By working day 10 | First complete lesson package in review. | Runnable proof, real recording, companion explanation, chosen social graphic/cut, captions, owner review request and next action. Release only through the established lane. |
+| By day 30 | Two useful lesson packages; at least one engineer handoff. | Independent replay, exact reviews/receipts, actual contributor/producer effort, baseline scorecard and a decision on the sustainable cadence. |
+| By day 60 | Four packages cumulatively, if the agreed cadence holds; a repeated contributor workflow. | A second engineer handoff; one controlled truthful edit/packaging comparison; cohort/retention observations; measured friction and a small tooling decision. |
+| By day 90 | Six packages cumulatively, if still useful; a maintained, repeatable programme. | Continue/change/stop review against outcomes, a freshness/correction example, adoption/repeat-use observations with limits, maintenance ownership and the next-quarter plan. |
 
-**Exit evidence:** agreed audience/task; one exact reviewed lesson revision; replay report; contributor time/feedback; approval lane; a recorded decision about the next lesson. A useful no-win benchmark is acceptable when its conditions and lesson are clear.
+**Suggested operating cadence:** one substantial lesson approximately each fortnight, with selected short or graphic derivatives in between when they add value. Reuse the underlying proof rather than inventing a new claim for every post. Agree this against actual production complexity and reviewer capacity; a release film and a small troubleshooting lesson have different costs.
 
-## Days 31–60 — Repeat the useful formats and test one creative extension
+## Days 1–30 — learn, produce and agree what good means
 
-**Proposed outcome:** make the handoff repeatable without lowering the evidence bar.
+The first week should resolve the questions that change the work: who we help first, what they should successfully do, what the role owns, who approves the result and which conditions make Australia-based work viable. See [Questions for Depot](QUESTIONS_FOR_DEPOT.md). Clear expectations include scope, evidence, decision rights, dependencies and review turnaround; they are not just an output quota.
 
-- Repeat one diagnosis format, such as “Where did the build time go?”, and one engineer feature, such as “One engineer, one fix”. Choose topics from verified friction, not an obligation to cover every product.
-- Test two truthful edit variants against a defined viewer task. Clef can rank eligible edits; a human verifies facts and decides whether the lesson works.
-- Measure retention through the actual proof, independent completion and the agreed activation step with denominators and observation windows. Keep repeat-use cohorts complete before interpreting them.
-- Improve the largest observed contributor or production bottleneck. Preserve original feedback, timecodes, exact revision and the resulting owner decision.
-- After P0 and the first handoff, lock original human-reviewed CACHE MISS lyrics and beat brief. Discover the actual official Suno tools, plan, credits and model. Obtain a small exact credit cap before generating the two treatments.
-- If authorised, conduct the human blind listen, retain the losing treatment and decide which cut, if either, earns a storyboard and video package. No album-scale generation follows automatically.
+Learn from the team through bounded, useful conversations. Ask Andrea about the editorial bar and AI boundaries, Kyle about the CI/customer thesis, Jacob about infrastructure evidence, Luna about standards and runnable tooling, Rob about the Sandboxes/Managed Agents story, and Support/Solutions about recurring friction. These are proposed learning topics based on public work, not assertions about private views or availability. Respect actual ownership and invite the person the team identifies as best placed to help. Do not turn onboarding into a ranking of employees.
 
-**Exit evidence:** repeatable lesson/handoff records, an honest comparison of what improved or failed, actual production costs and a CACHE MISS decision. If no generation approval exists, the completed brief and storyboard plan remain the deliverable; audio stays pending.
+Select one audience from the [customer map](CUSTOMER_MAP.md). Reproduce one real pain using authorised synthetic inputs and the team's existing tools. Record conditions, failures and what the result cannot establish. If a comparison has no speed win, a useful diagnosis can still make a strong lesson.
 
-## Days 61–90 — Maintain the work and choose what deserves scale
+The engineer-creator pilot asks for the problem, rough take and commit; Dean owns script, recording support, editing, packaging and the review request. **Fifteen engineer minutes** is an experimental target, not an entitlement to their time or an established result. Record the actual time and any missed context. A strong pilot makes contributing easier while preserving technical review.
 
-**Proposed outcome:** keep useful lessons current and scale only the work that shows value.
+Use an approved isolated demo environment, normal customer capabilities and a defined spend limit. Request account-scoped preview flags through their owner if needed; disclose the difference from ordinary availability. Keep company credentials and private review material in the company's systems. The [access proposal](ACCESS_AND_SECURITY.md) is a starting point for that discussion.
 
-- Link official changes in the intel ledger to affected claims and exact published revisions. Retest, correct or retire stale material with a named owner and receipt.
-- Assess independent replay, agreed activation/repeat use, engineer contribution and production effort separately. Choose what to continue, change or stop.
-- Decide whether CACHE MISS earns the full BEFORE THE MERGE record. Six tracks remain the plan; the seventh must beat a weaker cut. Rights, employer/brand and release approvals remain separate gates.
-- Consider an admin decision view only after **at least three completed handoffs**, the same problem on **at least two occasions**, and **15 minutes of avoidable aggregate effort**. These are suggested thresholds, not company targets. A better template may be the right response.
-- If a service is then justified and approved, specify one domain service behind UI/REST/MCP, read/propose agents, owner review/publish, exact revision checks, idempotency and scoped expiring access. Prove revocation and denial before claiming those controls work. No such service is implemented by this roadmap.
+**Day-30 review:** compare two lesson packages, the replay and the handoff with the agreed bar. Inspect what was blocked by production, review, access or the lesson itself. Agree what to change, stop or repeat. Confirm a sustainable overlap and feedback routine before it becomes an unspoken expectation.
 
-**Exit evidence:** owner-approved continuation decisions, a freshness/correction example, measured contributor and lesson outcomes, and a justified choice to expand or remain small. No new platform is required to call this phase successful.
+## Days 31–60 — repeat the useful work and test one improvement
 
-## Decisions to preserve
+Repeat a practical diagnosis format and an engineer feature. Pair each with a canonical companion page and selected social derivatives. Use the audience's actual question for the title/search intent, show the proof clearly and link to the next useful action. Human-authored blog work must follow Depot's confirmed editorial policy; AI/video/image rules are agreed by format.
 
-| Question | A | B | C | Suggested pick and why |
-| --- | --- | --- | --- | --- |
-| What comes first? | Another overview | Actual working-tree proof | Admin tooling | **B:** adds evidence the existing films do not claim. |
-| Which tools? | Existing tools + manifest | Full Composer port | No shared record | **A:** keeps provenance without delaying production. |
-| What signals progress? | Views alone | Independent success + repeat audience/use | Output count alone | **B:** connects the lesson to useful behaviour; agree Depot's actual activation event. |
-| What does approval cover? | Exact revision and destination | Any later edit of the asset | Automatic agent release | **A:** changed bytes require a new decision. |
-| When does music scale? | Once the album has a title | After a human-reviewed prototype earns it | Generate all tracks first | **B:** quality and rights must lead the spending decision. |
+Test one meaningful variation at a time, such as where the proof appears or which truthful thumbnail best sets expectations. Keep the claim and intended learner task constant. Clef can rank eligible edits against criteria; a human still validates facts and the owner chooses. Native retention, replay and activation observations inform the next decision, with sample sizes and limitations visible.
 
-These are recommendations, with **95% confidence as planning judgement**, not evidence that Depot has accepted them. Keep Dean's accepted/rejected parts and reasons in Decisions. The small operational backlog is [NEXT_WORK.md](NEXT_WORK.md); it should not expand into a speculative issue catalogue.
+Use the [studio proposal](EDUCATOR_STUDIO.md) to identify the repeated production step that warrants improvement. First use existing tools plus the manifest. After three completed handoffs, the same friction on two occasions and 15 minutes of avoidable aggregate effort, discuss a small admin view or export improvement. This threshold starts an investment conversation; it does not justify a large platform automatically. Estimate build/upkeep cost and compare the next comparable handoffs.
 
-## Boundaries throughout
+After P0 and the first independent lesson/handoff, the creative experiment can be **CACHE MISS**, if the editor agrees it serves the programme and approves a time/credit budget. Lock original human-reviewed lyrics and the beat brief, create the separate truthful cache demonstration, discover the official Suno tools/account/plan, and obtain an exact small cap before two treatments. Blind human listening and an owner decision determine whether either cut deserves a video. If that work is not a team priority, keep it as an independently governed creative proposal and preserve the core lesson cadence.
 
-Public repository sharing does not authorise contacting employees, inviting reviewers, buying tools, paid compute, generating media or releasing a record. Do not copy company/customer data. Audit existing projects read-only; migration work is PR-only; merge/deploy requires its actual authorised lane. The 120-second routine release goal measures delivery and never waives critical checks.
+**Day-60 review:** assess repeatability, real contributor effort, useful audience action and one tested production improvement. Decide whether a focused studio prototype or creative extension has earned further work. No account connection, generation or release is implied by reaching a calendar checkpoint.
+
+## Days 61–90 — maintain, evaluate and choose the next investment
+
+Keep published claims current. Use the official source/date/impact/next-test ledger to identify affected material when a product or CLI release changes something. Retest, correct or retire with an owner and receipt. Feed the existing Tuesday public watch; do not create a duplicate schedule.
+
+Assess the separate [technical, lesson and production scorecards](MEASUREMENT.md). Agree which patterns help viewers complete the intended action, which topics attract a returning audience and which contributor workflow is sustainable. Do not treat clicks as activation, small samples as certainty or a product event as proof that content caused it.
+
+If the studio pilot is worthwhile, propose the smallest company-owned next slice with its maintenance owner: exact-revision evidence and review, image/video decisions, original feedback, asset references and one useful admin view. Any UI/REST/MCP interface uses one service and permission model. Implement and verify scoped access, stale-revision rejection, idempotency and revocation before claiming those controls exist. See [SYSTEM.md](SYSTEM.md).
+
+Decide whether CACHE MISS earns the full **BEFORE THE MERGE** record. Musical replay, writing, hook, production and retained lesson matter; six tracks remain the plan and the seventh must replace something weaker or otherwise earn a place. The record is a creative investment decision, not a condition for succeeding in the educator role. Rights, employer/brand and release decisions remain explicit.
+
+**Day-90 review:** compare the original expectations with the actual six-package goal, learner evidence, review latency, contribution effort and upkeep. Record the next-quarter continue/change/stop decisions, including what not to build. Where dependencies or priorities changed, show the agreed changes and their effects.
+
+## A weekly rhythm that supports the plan
+
+| Part of the cycle | Purpose |
+| --- | --- |
+| Weekly priority note | Name the one or two outcomes, dependencies and decisions needed. |
+| Protected proof/production blocks | Reproduce, record, edit and create the companion material with enough uninterrupted attention. |
+| One or two scheduled overlap blocks, if agreed | Resolve a real ambiguity, record with an engineer or make an editorial decision. Written preparation keeps the conversation useful. |
+| Review and packaging | Verify the exact result, collect human feedback, prepare selected assets and record the decision. |
+| Weekly evidence update | Completed, learned, blocked, changed and next; direct feedback against the agreed criteria. |
+| Maintenance allocation | Retest changed claims, correct material and improve the one repeated bottleneck. |
+
+The [working agreement](WORKING_AGREEMENT.md) includes complete Melbourne/UTC summer and winter day examples and an evening alternative that replaces daytime hours. Morning and evening overlap should not both become a routine extra shift. Travel, caring responsibilities, launch exceptions and any operational duties are separate expectations to agree.
+
+## What can be a target, and what first needs a baseline
+
+| Measure | Proposed treatment |
+| --- | --- |
+| Lesson output and review cadence | Negotiate the two/four/six plan in week one, including reviewer dependencies. |
+| Independent replay | Require observed completion evidence for the defined path; preserve help and confusion. |
+| Engineer time | Test the 15-minute handoff aspiration and report actual time. |
+| Retention through proof | Observe the native platform measure and define the proof interval before setting an improvement target. |
+| Activation and repeat use | Depot defines the product event, eligible cohort, privacy boundary and observation window; collect baseline before committing to a lift. |
+| Production cost | Track human time, tool/compute costs and review waits separately; unknown costs stay unknown. |
+| Claim freshness | Name the owner and review trigger; count stale claims and correction time without hiding inconvenient results. |
+| Routine release time | Measure the 120-second goal in an authorised lane; retain critical checks and report a miss honestly. |
+
+## CTA: agree the first brief, then make it real
+
+Pick the audience, first successful action, exact lesson and review owners. Confirm the conditions in the [working agreement](WORKING_AGREEMENT.md). Then use the existing three work definitions in [NEXT_WORK.md](NEXT_WORK.md); do not turn this roadmap into a speculative issue catalogue.
+
+Confidence: **90% as planning judgement** in this sequence. The numerical cadence is a negotiable capacity hypothesis, not an employer commitment or a claim of measured performance.

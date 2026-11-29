@@ -1,5 +1,7 @@
 # The smallest useful evidence and review system
 
+**TL;DR:** Keep the exact revision, proof, original feedback, owner decision and published receipt together. Existing tools and a manifest handle the first lessons. The [educator studio proposal](EDUCATOR_STUDIO.md) describes the broader media, SEO, social and Decisions ambition; this page defines the evidence and future service contract it must preserve.
+
 **Status: manifest-first, public-shareable independent interview workflow.** The repository contains editable records, a local synthetic proof and validation commands. It does not implement a hosted admin panel, REST service, MCP server, authentication system, publication service or scheduled watch. Policy fields are not runtime enforcement.
 
 ## What we need to preserve
@@ -80,3 +82,5 @@ Use [intel/seed.jsonl](intel/seed.jsonl) to record an official source, publicati
 On a source change, identify affected episodes and ask whether to retest, add a correction, replace an example or retire the claim. The source may have changed without invalidating the lesson. Preserve the earlier claim and decision so the correction is understandable.
 
 Public-source context and current uncertainties are in [RESEARCH.md](RESEARCH.md). Measurement definitions are in [MEASUREMENT.md](MEASUREMENT.md). The next work remains the P0 proof, an independently replayed lesson and one engineer handoff.
+
+**Call to action:** complete one real episode record with existing tools, measure the repeated review or retrieval cost, and then choose the smallest justified improvement with its owner. The API shapes above are design proposals, not live endpoints.

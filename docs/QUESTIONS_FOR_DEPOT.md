@@ -1,0 +1,101 @@
+# Questions for Depot
+
+**TL;DR:** Confirm Australia eligibility and a sustainable working rhythm, then agree the priority learner, first useful customer action, success measures and decision owners. Clarify the AI, security and publication boundaries before designing the workflow around assumptions. The aim is a shared definition of a good job, with useful feedback while the work is happening.
+
+This is Dean's proposed interview agenda. It is not a list of demands or a claim about unpublished Depot policy. Ask the most relevant questions in the appropriate conversation; do not read the entire bank to one person. The [public research](RESEARCH.md) gives context, while the answers below must come from the actual owners.
+
+**Confidence: 97%** that these topics materially affect the proposed plan; this is planning judgement. No confidence score is assigned to answers that Depot has not given.
+
+**Navigation:** [mock interview answers](MOCK_INTERVIEW.md) · [working agreement proposal](WORKING_AGREEMENT.md) · [30/60/90 roadmap](ROADMAP.md) · [quick Decisions](INTERVIEW_DECISIONS.md).
+
+## The eight questions to prioritise
+
+| Priority | A natural question to ask | Why it matters | How the answer changes the plan |
+| --- | --- | --- | --- |
+| **1 — Location and working fit** | **“Can this role be based in Australia, and what regular overlap or meetings would you need from me?”** | The advertised regions in the researched listing do not include Australia. A remote role does not settle hiring arrangements or daily availability. | Confirm an available arrangement first. Use the actual team locations and meeting pattern to agree sustainable Melbourne overlap, response expectations and travel notice. |
+| **2 — Customer action** | **“Who do you most want me to help first, and what is the first successful thing they should be able to do after the lesson?”** | GitHub Actions users, build teams, platform teams and agent builders have different barriers. | Select one audience, customer task and product entry point. That decision chooses the first example, proof and CTA. |
+| **3 — Measurable expectations** | **“What would make you say the first 30 and 90 days had gone well? Can we agree a few measures and review them as I go?”** | Cadence, craft, adoption and contributor support compete for time. Neither side should discover a different scorecard at the end. | Set outcomes, controllable commitments, dependencies and a review rhythm. Establish unknown baselines before choosing numerical targets. |
+| **4 — Quality and ownership** | **“Could you show me work that meets your bar, and who makes the editorial, technical and final publication decisions?”** | A shared quality reference and named decision owners reduce avoidable recuts. | Write the brief and review gates around real owners. Agree how disagreements, urgent changes and corrections are resolved. |
+| **5 — AI as part of the work** | **“I intend to use a mix of real footage and AI-assisted production. Which uses are welcome, restricted or need approval in each format?”** | Dean expects useful AI assistance; Depot's public human-written blog position needs to be understood alongside the role's production remit. | Agree rules for scripts, human authorship, captions, graphics, alternate edits, pickups, voice and likeness, plus approved tools and data. Record a fit issue if the expectations differ materially. |
+| **6 — Safe access** | **“Can I make most demonstrations with normal user permissions in isolated demo accounts? Who enables account-specific flags, and how should keys and automation be managed?”** | Authentic examples should not require unnecessary production or destructive access. | Establish approved demo identities, synthetic data, secret storage, scope/expiry, budgets and the escalation route. Let the owning team enable flags or privileged changes. |
+| **7 — Production and contributors** | **“What already works in the production process, where does it get stuck, and how much engineer time is realistic for a pilot?”** | The role should improve delivery and contributor experience using what is already effective. | Choose the first handoff, preserve useful tools and establish actual producer/reviewer time. Solve the demonstrated bottleneck before building new tooling. |
+| **8 — Scope of the system ambition** | **“Would you want me to develop the content operation as well as the content, and what evidence would justify time on tooling?”** | Dean wants a Depot-native system for evidence, media, decisions, distribution and learning; that must fit the role and priorities. | Agree a tooling time budget, stop rule and ownership. Begin with existing tools and manifests; add a decision view or integration only when repeat friction or a clear business need warrants it. |
+
+**Public context:** [job listing](https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70) · [careers](https://depot.dev/careers) · [editorial perspective](https://depot.dev/blog/what-technical-writers-do-at-startups). These sources frame the questions; they do not supply internal targets, private views or an employment agreement.
+
+## A useful way to introduce the questions
+
+> “I want to make sure we're aiming at the same thing. I work best when the expected result, the boundaries and the feedback are clear. I can be very self-directed inside that. I'd like to agree what success looks like, know who can unblock or review me, and make the trade-offs visible as we go.”
+
+That is a proposed speaking note for Dean to edit, not an agreed company arrangement.
+
+## Deeper question bank
+
+Use the relevant four or five follow-ups after the headline questions. There are **24 prompts** here to cover later conversations, rather than expand every interview into an audit.
+
+### Customer learning and useful outcomes
+
+1. **Which question repeatedly reaches Support or Solutions even after someone has read the docs?** Can we work from an approved synthetic version and learn what the customer already tried?
+2. **Where does a trial most often lose momentum: understanding, setup, permissions, first run or repeated use?** What evidence distinguishes those possibilities today?
+3. **Which audience should we deliberately postpone?** If one lesson cannot serve both a platform engineer and a first-time agent builder well, who wins the first brief?
+4. **What can content reasonably be held accountable for, and what depends on product or acquisition work?** What analytics or direct replay sessions can establish that without claiming causation from a click?
+
+### Editorial craft and AI boundaries
+
+5. **Which three existing pieces best represent your taste, and what would you change about them now?** Ask about structure, pace, voice, technical density and evidence placement rather than guessing preferences from branding.
+6. **Where must the work be human-authored, and where is approved AI assistance useful?** Clarify written arguments, script options, captions, diagrams, thumbnails, pickups, translation and accessibility separately.
+7. **How should generated or altered media be labelled, and whose consent is required for a person's voice or likeness?** Can we document examples of acceptable and unacceptable treatments?
+8. **What is the publication and correction path for a disputed technical claim?** Who can pause a release, how quickly can a reviewer respond, and how do we update cuts already published elsewhere?
+
+### Access, security and operations
+
+9. **What permissions does a normal demo creator need, and which actions must stay with an administrator or product owner?** Separate reading logs, running bounded jobs, changing flags, billing changes, deletion and deployment.
+10. **Can preview features be enabled only for named demo accounts or organisations?** Who approves the scope and expiry, and how is removal verified afterwards?
+11. **Which secret manager and identity patterns should I use for local tools, CI and approved integrations?** Ask about short-lived credentials where supported, token scopes, rotation, revocation, secure capture and the exposure response.
+12. **What sandbox, data and spend boundaries apply to demos and agents?** Agree synthetic fixtures, external provider access, budget caps, cleanup, audit records and who handles a resource left running.
+
+### Content system, distribution and measurement
+
+13. **Where should original footage, project files, transcripts, masters, stems and social crops live?** Ask who owns storage, access, retention, search and recovery rather than assuming the Git repo is the media store.
+14. **Which CMS, analytics, social accounts and scheduling tools are already approved?** What can be automated as a draft, what needs owner approval and what receipt proves the final destination received the right revision?
+15. **Would a shared content ID linking sources, proof, media, review and publication solve a current problem?** If yes, can the first version be a manifest before a new service?
+16. **What would justify image-based blind edit review, a Decisions API or an admin panel?** Who would own a later UI/REST/MCP service, its support and its operating cost? Clef would rank eligible variants, not verify technical claims.
+
+### Team rhythm and Australia
+
+17. **What does a normal week actually look like for this role?** Ask about recurring meetings, recording windows, reviews, launch weeks and expected response times, rather than relying on “async” as a complete definition.
+18. **Which decisions work well in writing, and when does a live call save time?** Can reviews use timecoded feedback and a clear decision deadline so work can move between time zones?
+19. **How much notice is typical for offsites, conferences or customer visits?** What attendance is essential, what is optional and how flexible are arrangements for a full-time parent?
+20. **Who helps resolve competing requests or a blocked review?** What is the escalation route, and how do priorities change without silently leaving the original commitments in place?
+
+### Role scope, resources and ownership
+
+21. **Which skills would you expect me to demonstrate immediately, and which could develop with coaching?** Ask for direct feedback on the actual two films and the runnable lesson, especially the production craft gap.
+22. **What production resources are available?** Clarify approved software, equipment, captions/accessibility, contractor help, compute and paid generation budgets before committing to a format or volume.
+23. **How should we distinguish pre-existing personal projects, company-created work and public portfolio material?** Ask for written terms on code/assets, outside projects, contributions, confidentiality and approved reuse before a transfer or release.
+24. **If the core education work is succeeding, how would you assess an experimental music/video project such as BEFORE THE MERGE?** Agree the audience purpose, owner, time and cost cap, rights checks and stop/continue decision; the album is optional, not a condition of delivering the role.
+
+## Wishlist: fit requirements, preferences and experiments
+
+This is a **draft negotiating position**, not a statement that Dean has accepted every condition below. The practical need can be firm while the implementation remains flexible. Use the [working agreement proposal](WORKING_AGREEMENT.md) for discussion, then copy the [blank agreement](../templates/working-agreement.md) into an approved private working location to record actual terms. Company-private answers do not belong in this public lab.
+
+| Category | Proposed need or preference | What can be negotiated |
+| --- | --- | --- |
+| **Confirm before accepting** | A viable Australian employment or other expressly agreed engagement arrangement. | The available arrangement and process, subject to both sides' requirements; do not assume a contractor workaround is offered or appropriate. |
+| **Confirm before accepting** | A remote routine compatible with full-time parenting and reliable delivery, with clear response and overlap expectations. | Specific planned meetings, occasional shifted hours and travel with sufficient notice. Unbounded availability is not the proposed commitment. |
+| **Agree explicitly** | A small set of success criteria, a prioritisation owner and frequent enough feedback to avoid performance surprises. | Exact targets after baselines, review format and cadence; priorities can change with visible trade-offs. |
+| **Agree explicitly** | A meaningful place for approved AI assistance in production, with clear human ownership and rights boundaries. | Tools, formats and individual techniques. Dean can respect a human-authored format while discussing whether the overall working model fits. |
+| **Agree explicitly** | Safe demo access, approved credential handling and a clear route for privileged changes. | The account structure and tooling. Broad production privileges are neither a perk nor a prerequisite. |
+| **Agree explicitly** | Clear IP, confidentiality, personal-project and portfolio terms. | Specific approved reuse and release arrangements; assess actual written terms rather than an informal assumption. |
+| **Preferred** | Protected production time, useful async reviews, access to subject experts and a manageable contributor handoff. | Calendar pattern, reviewer availability and the mix of written and live work. |
+| **Preferred** | Approved media storage, editable sources, useful search, consistent exports and social graphics linked to the right lesson. | Existing tools first; build only the missing capability that earns its maintenance cost. |
+| **Experiment after proof** | A Depot-native content system with evidence, feedback, image Decisions, admin views, distribution and measurement. | Sequence, scope, time budget, operating owner and whether any new service is needed. |
+| **Experiment after proof** | CACHE MISS as one original music/video prototype, with a record only if it earns its place. | Whether to do it at all; creative treatment, human review, rights, brand approval and a separately approved credit cap. |
+
+## Turn answers into an agreement
+
+Capture each material answer with a named owner, its status, any conditions and the document or message that confirms it. Distinguish **discussed**, **proposed**, **agreed** and **still unknown**. A positive interview reaction is not a published brand policy, a budget approval or a contract term.
+
+For success measures, record the definition, baseline, proposed target, observation window, source, dependencies and review date. When a priority changes, state which commitment moves and why. For approval boundaries, identify the specific action, account, revision, destination, expiry and budget where relevant.
+
+**Next action for Dean:** ask the first eight questions across the appropriate conversations and record the answers using the [blank agreement](../templates/working-agreement.md) in an approved private working location. **Next action for Depot, if reviewing this lab:** nominate the first learner/action, describe a good first month, and identify the editorial and technical reviewers. Those answers are enough to make the proposed roadmap much more concrete.

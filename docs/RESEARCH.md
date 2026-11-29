@@ -1,5 +1,7 @@
 # Research: the company, the role and the bets to test
 
+**TL;DR:** The public role centres on useful technical video, runnable resources and engineer-creators. Dean's thesis is to shorten the path from a written change to trusted evidence. Confirm the audience, first customer action, 30/90-day outcomes, Australia eligibility and format-specific AI rules with Depot. [Employer fit](EMPLOYER_FIT.md) turns the sources into a practical proposal; [Start here](START_HERE.md) is the short review path.
+
 **Independent preparation for Dean Lofts.** These are public-source findings and proposed experiments, not Depot policy, employment confirmation or access to its internal strategy.
 
 Research checkpoint: **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**. Source publication dates below are dates reported by the publisher; where a time zone was not supplied, no UTC conversion is inferred. Confidence percentages are research judgements, not statistical probabilities.
@@ -80,6 +82,8 @@ Use [Depot's official brand assets][brand] as the reference. The page gives the 
 7. Which analytics are available, and what can be attributed to content without overstating causality?
 
 No contact has been made by creating this research. Dean's SchoolStatus experience is his stated background; the proposed async routine must still be agreed with Depot.
+
+**Call to action:** use the [priority question shortlist](QUESTIONS_FOR_DEPOT.md), record actual answers and owners in the [blank working agreement](../templates/working-agreement.md), and choose the first lesson from those decisions. Refresh the relevant official source before recording a product-specific claim.
 
 [job]: https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70
 [careers]: https://depot.dev/careers

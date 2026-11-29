@@ -2,6 +2,16 @@
 
 Dean Lofts's **independent, public-shareable interview and creative lab**. This is a proposal and working example, not Depot's official programme, an employment announcement or a claim that Dean has been hired.
 
+## TL;DR — reviewing this for Depot?
+
+**[Start here: the work, the proof and the proposed role](docs/START_HERE.md).** Watch the existing films, inspect a runnable example, then discuss the audience, useful customer action and what success would look like. The local proof works; the new human recording, independent human replay and remote Depot run remain pending.
+
+- **Watch:** [the authoritative two-film index](https://composer.loftwah.com/articles/depot-agent-feedback-loop), with [portfolio limits](docs/PORTFOLIO.md).
+- **Try:** [the local proof](docs/P0_PROOF.md), with a direct command path and retained failure/fix evidence.
+- **Discuss:** [the 30/60/90 proposal](docs/ROADMAP.md), [working expectations](docs/WORKING_AGREEMENT.md) and [questions for Depot](docs/QUESTIONS_FOR_DEPOT.md).
+
+**Suggested next action:** choose one developer problem and the first successful action the lesson should enable. The longer documents support that conversation; there is no need to read the entire lab first.
+
 The starter includes a runnable local failure-and-fix demonstration, retained evidence, editable review records, researched interview preparation and a focused creative plan. It uses synthetic data and public sources. A licence has not been selected: public visibility alone does not make the code or media open source. See [RIGHTS.md](RIGHTS.md).
 
 ## The vision
@@ -10,7 +20,7 @@ The starter includes a runnable local failure-and-fix demonstration, retained ev
 
 The show is **Fireship pace × Monstercat craft × real developer infrastructure**. Use real face, voice and terminal for the proof; AI can assist with drafts, alternate cuts, captions, diagrams and approved pickups. A short should lead to a working example, clear limits and an actionable next step. The work should still be useful to someone who chooses a different tool.
 
-Run an engineer-creator programme: the engineer brings the problem, rough take and commit; Dean owns production. Borrow Composer's feedback, evidence and share pattern while using the team's existing tools. Begin with one lesson and a manifest. Build an admin view only if repeated, measured friction justifies it.
+Run an engineer-creator programme: the engineer brings the problem, rough take and commit; Dean owns production. The longer-term ambition is a company-owned evolution of Composer's feedback, evidence and share pattern for Depot: connected examples, media, SEO, social graphics, decisions, distribution and measurement. Begin with one lesson and a manifest; build the useful admin/API/MCP capabilities against observed production needs. [Educator studio proposal](docs/EDUCATOR_STUDIO.md)
 
 Dean has worked with a US team at SchoolStatus from Australia. The proposed routine is written handoffs first, with scheduled Melbourne morning or evening overlap when useful. Australian hiring eligibility and actual meeting expectations remain questions for Depot; neither is assumed. [Research and interview context](docs/RESEARCH.md)
 
@@ -72,6 +82,14 @@ Exit **1** is the correct result while evidence, media, rights and approvals are
 
 | Need | Start here |
 | --- | --- |
+| A short page to send an interviewer | [START_HERE.md](docs/START_HERE.md) |
+| What the role says and what is a creative hypothesis | [EMPLOYER_FIT.md](docs/EMPLOYER_FIT.md) |
+| What preparation is complete and what still needs evidence | [PREP_STATUS.md](docs/PREP_STATUS.md) |
+| Fifteen mock interview rounds, with draft answers inline | [MOCK_INTERVIEW.md](docs/MOCK_INTERVIEW.md) |
+| The eight priority questions and follow-ups | [QUESTIONS_FOR_DEPOT.md](docs/QUESTIONS_FOR_DEPOT.md) |
+| Measurable expectations, wishlist and Melbourne/UTC schedules | [WORKING_AGREEMENT.md](docs/WORKING_AGREEMENT.md) |
+| Product access, keys, account flags, AI and publishing authority | [ACCESS_AND_SECURITY.md](docs/ACCESS_AND_SECURITY.md) |
+| The Depot-native content, media, social and decisions ambition | [EDUCATOR_STUDIO.md](docs/EDUCATOR_STUDIO.md) |
 | The next few real work items | [NEXT_WORK.md](docs/NEXT_WORK.md) |
 | P0 commands, capture and proof acceptance | [P0_PROOF.md](docs/P0_PROOF.md) |
 | Proposed 30/60/90 plan | [ROADMAP.md](docs/ROADMAP.md) |
@@ -97,6 +115,7 @@ Exit **1** is the correct result while evidence, media, rights and approvals are
 | [Editorial decision](templates/editorial-decision.json) · [Markdown decision](templates/decision.md) | Compare A/B/C, recommend an option, preserve the owner's decision and why. |
 | [Benchmark run](templates/benchmark-run.json) · [Run receipt](templates/run-receipt.json) | Plan a matched experiment, retain every attempt and report unknowns honestly. |
 | [Engineer handoff](templates/engineer-handoff.md) · [Replay report](templates/replay-report.md) | Reduce contributor effort and record whether another person can follow the example. |
+| [Working agreement](templates/working-agreement.md) | Capture actual outcomes, measures, review owners, access, hours and decisions in an approved working location. |
 | [Song/video brief](templates/song-video-brief.json) · [Blind review](templates/blind-review.json) | Lock the human story, true takeaway, lyrics/treatment, listening criteria and approval gates. |
 
 Copy a template into the relevant work item, fill it with observed evidence and keep the original blank for the next use. Use existing tools and records first; no hosted admin/API/MCP service or new automation is implemented here.
@@ -115,3 +134,5 @@ Dean's two Depot videos are the two X posts recorded in [PORTFOLIO.md](docs/PORT
 4. Decide whether the evidence warrants committing to the full record or any additional tooling.
 
 The routine two-minute release goal is a measured target in an authorised lane, never permission to skip critical checks. No invitations, purchases, private company/customer data import, media generation or media release are implied by sharing this repository.
+
+**For the interview:** use [Start here](docs/START_HERE.md), choose the [priority questions](docs/QUESTIONS_FOR_DEPOT.md) and agree the first useful lesson. **For the next work session:** close the P0 recording and human replay gaps before adding more tooling. Confidence: **95%** in the usefulness of this review structure; employer fit and the proposed arrangements remain to be discussed.
