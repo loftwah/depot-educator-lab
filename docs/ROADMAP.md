@@ -1,6 +1,6 @@
 # Roadmap — the first useful lesson, then a repeatable programme
 
-**TL;DR:** Finish the interview proof first. If the role is agreed, use the opening week to settle the audience, outcomes, access and working arrangement; put the first complete lesson into review by working day 10; propose two useful lesson packages by day 30, four by day 60 and six by day 90. Judge the work by usefulness, trustworthy proof and sustainable production. The studio and the record grow only through explicit decisions supported by real work.
+**TL;DR:** Finish the interview proof first. If the role is agreed, use the opening week to settle the audience, outcomes, access and working arrangement; aim to have the first package ready for review by working day 10; propose two useful lesson packages by day 30, four by day 60 and six by day 90. Judge the work by usefulness, trustworthy proof and sustainable production. The studio and the record grow only through explicit decisions supported by real work.
 
 This is Dean Lofts's independent proposal. **No employment, company roadmap, budget, cadence or metric is represented as accepted by Depot.** The role clock starts on an agreed start date. Working days 1–10 are onboarding milestones; the 30/60/90 checkpoints are calendar days from that start. There is no invented hiring date. Confirm Australian eligibility and the [working agreement](WORKING_AGREEMENT.md) before treating these as commitments.
 
@@ -24,18 +24,18 @@ Follow [P0_PROOF.md](P0_PROOF.md). If the actual run exceeds 90 seconds, preserv
 
 ## The proposed 90-day delivery plan
 
-A **lesson package** means a reproducible example, a true takeaway, a reviewed main explanation, a companion resource, a useful CTA, the selected channel derivatives and an exact decision/receipt record. It does not require a long video, every social format or a song. A blocked publication is reported as reviewed/ready or awaiting review, not published.
+Use the [canonical package definition](EDUCATIONAL_PACKAGE.md) to agree the format, size, deliverables, owners and acceptance evidence. At each checkpoint agree the intended state and report ready for review, approved, published, verified and evaluated separately.
 
 | Checkpoint | Proposed result | Concrete evidence and decision |
 | --- | --- | --- |
 | Working days 1–2 | Agree the brief and the conditions for doing good work. | Priority audience and first-success action; 30/90-day criteria; editor/technical reviewer; Australia/overlap, AI, access and IP answers. Open questions have owners. |
 | Working days 3–5 | Choose and reproduce the first customer problem. | Synthetic or approved fixture; ordinary-user path; exact result; approved demo access/budget; draft lesson brief; measurement source and denominator. |
-| By working day 10 | First complete lesson package in review. | Runnable proof, real recording, companion explanation, chosen social graphic/cut, captions, owner review request and next action. Release only through the established lane. |
+| By working day 10 | First lesson package ready for review. | Replayable proof, canonical learner resource, next action, applicable format and channel assets, and a review request tied to the exact candidate. |
 | By day 30 | Two useful lesson packages; at least one engineer handoff. | Independent replay, exact reviews/receipts, actual contributor/producer effort, baseline scorecard and a decision on the sustainable cadence. |
 | By day 60 | Four packages cumulatively, if the agreed cadence holds; a repeated contributor workflow. | A second engineer handoff; one controlled truthful edit/packaging comparison; cohort/retention observations; measured friction and a small tooling decision. |
 | By day 90 | Six packages cumulatively, if still useful; a maintained, repeatable programme. | Continue/change/stop review against outcomes, a freshness/correction example, adoption/repeat-use observations with limits, maintenance ownership and the next-quarter plan. |
 
-**Suggested operating cadence:** one substantial lesson approximately each fortnight, with selected short or graphic derivatives in between when they add value. Reuse the underlying proof rather than inventing a new claim for every post. Agree this against actual production complexity and reviewer capacity; a release film and a small troubleshooting lesson have different costs.
+**Starting mix:** four small packages and two medium packages if scope and capacity support six. A flagship would replace planned work by agreement. Reuse proof for selected derivatives and count them with the parent package. See the [proposed mix and effort ranges](EDUCATIONAL_PACKAGE.md#proposed-first-quarter-mix).
 
 ## Days 1–30 — learn, produce and agree what good means
 

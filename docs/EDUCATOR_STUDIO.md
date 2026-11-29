@@ -1,6 +1,6 @@
 # The Depot educator studio — a proposed direction
 
-**TL;DR:** I want to build the best version of the feedback, evidence and sharing workflow I have explored with App Composer, for Depot's mission. One useful technical idea should become a runnable example, a clear video, a searchable article and a suitable social package, with its evidence and approvals intact. Start by delivering that loop with existing tools. Build a focused admin view and shared API/MCP service when the repeated work makes the investment worthwhile.
+**TL;DR:** I would use a small work operating system to make my goals, evidence, reviews and blockers easy to find, while delivering useful education in Depot’s existing tools. Approved AI and automation can do repeatable production work under my ownership. Broader studio adoption earns a separate investment decision from observed time saved and better delivery.
 
 This is an independent proposal, not an approved company product, a deployed application or a requirement imposed on Depot. The working title is descriptive only. The core ambition is a company-owned education and production capability with an agreed scope, owner, budget and maintenance plan.
 
@@ -28,19 +28,48 @@ The [read-only transfer audit](TRANSFER_AUDIT.md) records what was actually insp
 
 ## One useful lesson package
 
-Give each lesson a durable ID. Its source revision, uncommitted inputs where relevant, evidence, editorial revision and output hashes identify what is actually being reviewed. Produce only the derivatives useful for the chosen audience and channels.
+The [canonical package definition](EDUCATIONAL_PACKAGE.md) owns what teams receive, which conditions add artifacts, who accepts them and how completion is recorded. Use the [editable checklist](../templates/educational-package.md) in the existing workflow. Agree the primary format and selected derivatives with the editor and destination owner.
 
-| Part | Contents | Done when |
+## My work operating system
+
+I would use approved AI and lightweight tooling to manage my own commitments and deliverables. The aim is to make it easier to manage me, collaborate, review work and contribute a technical example. I own keeping the information current and delivering the accepted package. Others should be able to participate through the issue tracker, docs, chat, media and analytics tools they already use.
+
+### Proposed interface
+
+Start with a linked view in Depot’s existing tools. Each row identifies the canonical record and the next responsible person. A dedicated interface is an option if the pilot shows that finding or updating those records takes too much time.
+
+| View | What it shows | Who owns the next action |
 | --- | --- | --- |
-| Brief | Audience, real pain, one takeaway, factual claim, clear limits, first action, source and reviewer. | The owner agrees what the lesson is meant to change. |
-| Proof | Working example, direct and agent paths where applicable, versions, logs, failures, conditions and receipt. | A reviewer can reproduce the intended behaviour or see the precise remaining limit. |
-| Main lesson | Real voice/face/terminal as useful, purposeful diagrams, legible proof, original or cleared audio. | Technical and editorial reviewers approve the exact cut. |
-| Companion page | Human-authored explanation within the current editorial policy, transcript, steps, prerequisites, troubleshooting, source links and next action. | A reader can complete the task without depending on the video. |
-| Selected derivatives | Captioned vertical cut, relevant social graphics, thumbnail/title options and accessible text. | Each preserves the original claim's scope and points to the canonical lesson. |
-| Review and release record | Original feedback, timecodes, chosen variant, rights, owner approval, platform receipt and correction owner. | The authorised publisher can identify the approved bytes and verify the result. |
-| Observation | Independent replay, retention through proof, useful clicks/actions, repeat use and effort. | The window, denominator, data gaps and next decision are recorded. |
+| Manager summary | Agreed expectations, milestone and measure, what shipped, what is in review, what changed and why, risks and blockers, next decision with deadline. Link to each deliverable and its evidence. | Dean updates weekly and flags material risks early. Manager confirms changed goals or priorities. |
+| Content pipeline | Brief, proof, exact resource and cut revisions, ready/approved/published/verified/evaluated states, due dates, owners, dependencies and maintenance. | Dean runs production. Reviewer, channel owner or maintainer owns their own transition. |
+| Review and experiments | Source-linked A/B/C images and cuts, scoped Clef judgement, human Decision, original feedback, exact timecode and revision, response and corrected revision. | Dean prepares review; reviewer comments in context; editorial and technical owners decide within their remit. |
+| Search and distribution | Searchable metadata for approved media, research, skills and knowledge, with source/date/version and access checked before returning results. Canonical page, SEO metadata, approved social drafts, destination receipts and analytics links. | Dean curates the index and draft packaging. Channel, data and publication owners retain access and release decisions. |
 
-An approved video package can include a 16:9 hero, 9:16 cut, clean master, SRT/VTT, transcript/lyric sheet, art and crop specifications, and companion proof. A social image may need 1:1 or 4:5 variants and an article preview image; choose and verify the destination's current specifications at export time. These are packaging options, not a requirement to publish every format for every lesson.
+### Workflow example: one Depot CI lesson
+
+1. Agree a small package for a developer who needs to read one failed working-tree job and repair the same assertion. Dean links the brief, fixture, exact source and expected result. The engineer leaves a problem, rough take and commit in the existing tracker.
+2. In Melbourne, Dean captures the real evidence and uses approved tools to draft captions, format proof, and propose two truthful thumbnails. Record the criteria and human Decision. Clef can help compare the thumbnails. Source review and accessibility still need people.
+3. Before the US workday, Dean leaves an async handoff in the team’s tool. Include context, exact cut, proof receipt, requested decision, owner and due time in Melbourne and UTC. The technical reviewer can open one link, leave a contextual note at the failed assertion and return to their work. Dean retains the original note and links the corrected revision.
+4. The authorised channel owner reviews the approved title, copy and destination; Dean links the receipt and checks the live path. An approved social tool can prepare a draft or a scheduled entry. The weekly summary shows the outcome, pending learner evaluation and any decision or risk. The agreed milestone review decides what to repeat or change.
+
+### Access, ownership and continuity
+
+Use Depot-approved infrastructure, company accounts and tools for company work. Depot owns the company records, repository, release accounts and artifacts created within the agreed remit. Record pre-existing personal IP and any permitted reuse separately. Personal accounts, storage and credentials are unsuitable as dependencies for company work. Store secrets in the approved secret manager, with access, rotation and revocation owned by Depot.
+
+For any approved UI, API or MCP integration, reuse the company identity and enforce the same resource/action scopes at the service boundary. A colleague sees only their authorised workspace and artifacts. An agent gets read or propose access within its grant. Reviewer and publication authority stays explicit. Link account, scope, expiry and revocation to the owning system. Keep manager-only details and private research out of public or wider shared views. The existing [system](SYSTEM.md) and [access](ACCESS_AND_SECURITY.md) proposals cover the controls to verify before any implementation.
+
+Agree an owner and backup for maintenance, documentation, correction and offboarding. Keep source, decision records, recovery instructions and usable exports in managed company locations. Test that a colleague can find the latest brief, evidence, master, approval and correction owner using their own account. On handover, transfer responsibilities, revoke individual grants, and leave an export or ordinary company-tool path for continuing the work if the helper is retired or Dean leaves.
+
+### Acceptance and limits
+
+- A manager can find an agreed goal, its evidence and the next blocker or decision in a proposed two-minute lookup without asking Dean to reconstruct the status. A contributor can find the scoped request and current revision in their existing tool.
+- One complete package shows an async handoff, exact revision, retained feedback and a decision. Verify publication receipts and learner access when releasing. Record the time and rework caused by a wrong revision or missing handoff.
+- Compare an initial manual baseline and the next comparable packages. Log manager minutes spent assembling status or chasing decisions, engineer minutes on contribution and review, elapsed review time with its wait, and producer rework minutes and reasons. Count whether the sampled manager lookups succeeded and track packages by delivery state. Report sample size, actual effort and tools’ upkeep separately. Use the [measurement guide](MEASUREMENT.md).
+- Agree a cap for AI and tooling work, and review it with the manager. Pause or simplify if maintenance consumes the savings, the workflow increases rework, or lessons slip. This is Dean’s work-management practice. A shared interface, wider access or company adoption needs its own sponsor, evidence and maintenance owner. It is outside the unconditional first-quarter deliverables.
+
+Reuse [lab issue #2](https://github.com/loftwah/depot-educator-lab/issues/2) for the lesson and handoff. [App Composer feedback and Decisions evidence](EXISTING_WORK_FIT.md#existing-github-work-to-reuse) links the owning issues for review, social and scoped agent access. Use their observed results and limits when choosing an experiment.
+
+**CTA.** Agree one package, one source of manager visibility and one measure of coordination effort. Run it through the existing tools, review the evidence and decide whether a small approved automation would help.
 
 ## SEO and topic selection
 
@@ -65,7 +94,7 @@ I would like a Share-style view where the approved lesson produces suitable card
 
 Prepare a draft distribution package for the selected channel: approved title/copy, exact asset hash, captions/alt text, canonical destination, tracking convention, intended account and proposed schedule. An authorised owner approves the destination and revision. The publication adapter verifies the receipt and stores the final URL and platform ID.
 
-Begin with one channel and a manual reviewed export. Add an approved scheduling integration only after the workflow is useful and the account owner agrees its scopes. Separate draft, approve, publish and analyse capabilities. An agent should be able to prepare a complete package without holding a general social-account credential. No automatic replies or outreach are part of this plan.
+Begin with one channel and a manual reviewed export. Add an approved scheduling integration only after the workflow is useful and the account owner agrees its scopes. Separate draft, approve, publish and analyse capabilities. An agent should be able to prepare a review-ready distribution draft without holding a general social-account credential. No automatic replies or outreach are part of this plan.
 
 Retries must not duplicate a post or charge. Use stable operation IDs and idempotency where the provider supports it; where it does not, retain an internal operation record and inspect the provider's actual state before retrying an uncertain result. Stop the queue when access is revoked. Editing a title, claim or asset after approval creates a new revision to review.
 

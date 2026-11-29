@@ -31,9 +31,9 @@ Creative autonomy is an advertised expectation. The limits, approval owners and 
 | --- | --- | --- |
 | Audience and lesson | Turn a real developer problem into a clear takeaway, runnable example and useful next action. | Priority audience, first-success action and product scope. |
 | Technical proof | Reproduce the behaviour, keep failures and limitations, and make the evidence inspectable. | Technical reviewer and access to an approved demonstration environment. Engineering owns product changes. |
-| Production | Script, record, edit, caption, package and maintain the work. Real face/voice/terminal provide the proof; approved AI tools assist production. | Which AI uses and services are acceptable, rights requirements and exact editorial review lane. |
+| Production | Own the finished lesson, including the quality of delegated scripting, editing, captions, packaging and upkeep. Use collaborators, approved AI and automation for mechanical work where they improve the result. | Agree the format, rights, AI uses, resourcing and editorial review lane. |
 | Engineer participation | Make contribution easy: the engineer supplies the problem, rough take and commit; I own production. | A willing pilot contributor and a protected, bounded review commitment. |
-| Distribution and SEO | Prepare the article, companion repo, search intent, metadata, social cuts, graphics and a consistent CTA. | Channel owner, publishing authority, brand requirements, canonical destination and analytics access. |
+| Distribution and SEO | Prepare the agreed canonical resource, accessibility and discovery metadata, and selected channel derivatives with one consistent CTA. | Channel owner, publishing authority, brand requirements, canonical destination and analytics access. |
 | Measurement and upkeep | Report what viewers could do, what remains unknown, contributor effort and stale claims. | Product event definitions, privacy requirements and who can verify the data. |
 | Workflow improvement | Remove repeated production friction with templates and existing tools; propose focused tooling when the evidence supports it. | A time budget, maintenance owner and explicit decision before the remit expands into a platform. |
 
@@ -69,7 +69,7 @@ Use one short record at the start of each agreed period. Both Dean and the manag
 | Field | Proposed starting agreement |
 | --- | --- |
 | Outcome | A named developer can complete a named task and understand its relevant limit. Select one priority audience first. |
-| Deliverable | One coherent lesson package: evidence, working example, understandable explanation and the next action. Agree channel variants individually. |
+| Deliverable | Agree the format, size, triggered deliverables and checkpoint state using the [canonical package definition](EDUCATIONAL_PACKAGE.md). |
 | Acceptance | The example passes its stated checks; an independent person can replay it; the reviewer accepts the exact claims and media revision. |
 | Measurement | Select a small set from the table below. Name the denominator, observation window and source before interpreting a result. |
 | Capacity | Keep at most two implementation units active. Include research, engineer review, maintenance and production in capacity planning. |
@@ -95,6 +95,8 @@ Output count is useful for planning capacity. It is insufficient as the whole pe
 The proposed checkpoints follow the [success horizons](SUCCESS_HORIZONS.md). Put the first package in review by working day 10, then aim for two, four and six cumulative packages by calendar days 30, 60 and 90. Use human replay, an engineer handoff, effort and freshness evidence to decide whether to continue or adjust. These quantities are capacity hypotheses to agree in week one. **Dates move when agreed dependencies move; evidence does not become optional to protect a date.**
 
 ## A week with visible progress
+
+I would maintain a [work operating system](EDUCATOR_STUDIO.md#my-work-operating-system) around my own work, with AI assistance where approved. My manager gets the agreed goals, latest evidence, next owner action and blockers through Depot’s existing tools. I own upkeep within an agreed time and cost cap. We review manager and engineer time, review turnaround, rework, visibility and delivery before expanding any tooling. A wider rollout requires its own owner and decision.
 
 | Moment | What I would share | What I need in return |
 | --- | --- | --- |

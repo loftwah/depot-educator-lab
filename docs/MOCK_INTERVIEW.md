@@ -128,7 +128,7 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 **Draft answer:**
 
-> I do have a bigger ambition: a Depot-native version of the useful ideas I've been exploring with App Composer, built around your education mission. I'd want one place to connect a lesson, its proof, media, feedback, approvals and published results. But I wouldn't make a platform build the entrance fee for shipping. I'd start with your existing tools and a small manifest, deliver the first lessons, and record where the process actually hurts. If review repeatedly gets stuck, an image-aware Decisions view might be the next useful slice. If it doesn't, I'd keep making the work. I'd agree a time budget and a stop rule for tooling.
+> I'd make the lessons first. I also want to make my own work easy to manage. My manager should be able to see what's agreed, what's ready to review and where I need a decision in the tools you already use. An engineer should be able to leave me a problem, rough take and commit, and get an exact cut back to review. I'd own the finished work and use approved AI and automation for repetitive tasks. I'd agree a small time budget for tooling and only propose a wider rollout if we can show it saves people time or reduces rework.
 
 **Likely follow-up:** “What would the eventual system do?”
 
@@ -247,6 +247,8 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 **Useful follow-up line:** “I'd like to agree that boundary clearly: personal time, equipment, overlapping ideas, confidentiality and what can be shown publicly. I'd rather resolve it upfront than leave either side guessing.”
 
 **Evidence / unknown:** Dean's independent lab brief, [transfer audit](TRANSFER_AUDIT.md) and [existing-work map](EXISTING_WORK_FIT.md). App Composer can supply the first real developer story, Media Studio the production/provenance pattern, and Prints/Foilbury later focused lessons. Employment IP terms, approved reuse, brand permissions, outside-work policy and portfolio permissions remain unknown; this answer does not interpret a contract.
+
+Use the [package definition](EDUCATIONAL_PACKAGE.md) for the deliverable discussion and the [work operating system example](EDUCATOR_STUDIO.md#workflow-example-one-depot-ci-lesson) to walk through an async handoff.
 
 ## After the rehearsal: make a decision, not a script
 
