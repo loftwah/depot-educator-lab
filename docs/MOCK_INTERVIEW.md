@@ -6,7 +6,7 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 **Start a rehearsal:** choose five rounds, answer aloud before reading the draft, then replace any sentence that does not sound like you. Aim for roughly 30–60 seconds per opening answer; use the follow-up to go deeper. Do not recite every implementation detail in one response.
 
-**Navigation:** [questions to ask Depot](QUESTIONS_FOR_DEPOT.md) · [working agreement proposal](WORKING_AGREEMENT.md) · [ten quick Decisions](INTERVIEW_DECISIONS.md) · [portfolio boundaries](PORTFOLIO.md) · [30/60/90 plan](ROADMAP.md).
+**Navigation:** [questions to ask Depot](QUESTIONS_FOR_DEPOT.md) · [working agreement proposal](WORKING_AGREEMENT.md) · [ten quick Decisions](INTERVIEW_DECISIONS.md) · [portfolio boundaries](PORTFOLIO.md) · [30/60/90 plan](ROADMAP.md) · [longer-term choices](SUCCESS_HORIZONS.md).
 
 ## 1. “Tell me about yourself.”
 
@@ -16,13 +16,13 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 **Draft answer — say it in your own words:**
 
-> I'm Dean, a senior DevOps engineer based in Australia. I've worked with a US team at SchoolStatus, so written handoffs and working across time zones are familiar to me. I also make music, and I'm interested in making technical work something people actually want to watch and remember. I've made two independent Depot films to explore that combination. What I want to get better at is connecting the creative piece to a small, trustworthy result: here's the problem, here's the actual terminal output, and here's the example you can run yourself. That combination is why this role interests me.
+> I'm Dean, an engineer based in Melbourne. Most of my experience is hands-on engineering, including working with a US team at SchoolStatus. I also have experience in music production and social media. Those have taught me to listen for pace and sound, and think about what gets someone from a short piece to something useful. The two Depot films were my first two videos in this particular style. I want to get better at making the technical story easy to follow and giving someone an example they can run themselves.
 
 **Likely follow-up:** “Why move from engineering into education?”
 
 **Useful follow-up line:** “I'd still be using engineering judgement every day: choosing a real problem, reproducing it and explaining the trade-offs. The output changes, but the need to be technically accountable stays.”
 
-**Evidence / unknown:** Dean's stated SchoolStatus experience and music background; [two-film index](PORTFOLIO.md). No measured audience or adoption outcome is claimed.
+**Evidence / unknown:** Dean's stated SchoolStatus, music-production and social-media experience; [two-film index](PORTFOLIO.md). No measured audience or adoption outcome is claimed.
 
 ## 2. “Why Depot, and what do you think we want?”
 
@@ -48,7 +48,7 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 **Draft answer:**
 
-> I'd agree the audience, the first successful action and who reviews the work. Then I'd reproduce one small problem in an approved demo environment and make a complete lesson: real proof, a runnable example, clear limits and a useful next step. I'd ask another developer to replay it independently. My proposal is the first package in review by working day ten and two by day thirty, including an engineer handoff. They bring the problem, rough take and commit; I own production. We'd agree those targets against access and review capacity, record actual effort and adjust the cadence together.
+> I'd agree the audience, the first successful action and who reviews the work. Then I'd reproduce one small problem in an approved demo environment and make a complete lesson: real proof, a runnable example, clear limits and a useful next step. I'd ask another developer to replay it independently. My proposal is the first package in review by working day ten and two by day thirty, including an engineer handoff. They bring the problem, rough take and commit; I own production. That's the starting hypothesis. By days 60 and 90 I'd test whether four and six cumulative packages are useful and realistic. We'd agree scope and evidence against actual access and reviewer capacity, record effort and adjust commitments together.
 
 **Likely follow-up:** “Why not promise a higher publishing volume?”
 
@@ -96,7 +96,7 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 **Draft answer:**
 
-> That's a fair distinction. I can bring engineering judgement and a feel for why developers care about a broken check, a slow loop or an unclear handoff. I'm still developing the video craft, and I wouldn't present two films as years of production experience. What I can show is the direction and a practical improvement loop. I'd like feedback on the opening, pacing, sound and whether the proof is easy to follow, then make a focused revision and compare it. My next proof is deliberately small and uncut. If the lesson doesn't survive that, more effects won't solve the underlying problem.
+> That's a fair distinction. I bring engineering judgement about what makes a check, diagnosis or handoff useful, plus production instincts from music and experience packaging work for social media. These were my first two videos in this style. Presenting, interviewing, editing and technical-video judgement are skills I want to improve through practice and direct feedback. I'd like feedback on the opening, pacing, sound and whether the proof is easy to follow, then make a focused revision and compare it. My next proof is deliberately small and uncut. If the lesson doesn't survive that, more effects won't solve the underlying problem.
 
 **Likely follow-up:** “What feedback would you most want from us?”
 
@@ -160,11 +160,11 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 **Draft answer:**
 
-> Yes, I've worked with a US team at SchoolStatus from Australia. Written handoffs first, then a morning or evening catch-up when it actually helps, is a familiar way of working for me. I'm also a full-time single parent, and remote work is what makes a reliable routine possible. I'd like us to agree the meetings that matter, the response expectations and the overlap, rather than leave availability vague. I can attend things in person where I'm able to, with enough notice. The first thing to confirm is whether you can hire someone based in Australia, because I know that's separate from being a remote team.
+> Yes, I've worked with a US team at SchoolStatus from Australia. Written handoffs first, then a morning or evening catch-up when it actually helps, is a familiar way of working for me. I'm also a full-time single parent, and remote work is what makes a reliable routine possible. I'd like us to agree the meetings that matter, the response expectations and the overlap, rather than leave availability vague. I can attend things in person where I'm able to, with enough notice. I already raised this with you because Australia is outside the advertised regions. I'd like to confirm whether I can be based in Melbourne, where the people I'd work with are, and what live meetings you need.
 
 **Likely follow-up:** “Would you attend US-time meetings or an offsite?”
 
-**Useful follow-up line:** “I'd work through the actual schedule and dates with you. Planned morning or evening overlap and travel with notice are things I can discuss; I'd be clear about what I can commit to.”
+**Useful follow-up line:** “I'd work through the actual schedule and dates with you. I can discuss planned morning or evening overlap on shifted hours, and travel when practical with notice. I'd be clear about what I can commit to.”
 
 **Evidence / unknown:** Dean's stated experience and circumstances; [careers](https://depot.dev/careers). Australia is absent from the advertised regions in the researched listing. Employment arrangements, travel frequency and recurring meeting requirements are unresolved. See the proposed [working agreement](WORKING_AGREEMENT.md).
 
@@ -252,6 +252,6 @@ These are **proposed first-person answers for Dean to edit and rehearse**, based
 
 Score each opening answer **0–2** for directly answering, truthful evidence, natural delivery and a useful next step. This is coaching, not a hiring score. Keep the best plain sentence and remove anything Dean would never actually say.
 
-Record the round, answer revision, original feedback, accepted change and one missing piece of evidence in the [decision template](../templates/decision.md). Practise the follow-up without reading the draft. If an answer depends on an unresolved employer question, ask it rather than strengthening the claim.
+Use real feedback when it arrives. Record the round, answer revision, original feedback, accepted change and one missing piece of evidence in the [decision template](../templates/decision.md) in the agreed private location. Practise the follow-up without reading the draft. If an answer depends on an unresolved employer question, ask it rather than strengthening the claim.
 
 **Next action for Dean:** choose the five rounds that feel least comfortable, edit their draft answers, and bring the [top eight questions](QUESTIONS_FOR_DEPOT.md#the-eight-questions-to-prioritise) to the conversation. **Next action for a reviewer:** identify one answer that sounds convincing, one that sounds over-prepared, and one claim that needs better evidence.

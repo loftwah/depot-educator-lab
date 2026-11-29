@@ -2,6 +2,8 @@
 
 **TL;DR:** Agree the audience, the first useful customer action, the evidence bar and the approval owner. Give me clear outcomes and room to own production. I will make progress visible, raise trade-offs early and improve the work against measures we chose together. Melbourne remote work and a small number of planned overlap blocks are the proposed arrangement; Australian hiring eligibility needs an explicit answer.
 
+**Dean Lofts — Melbourne, Australia. Australia is not listed among the advertised hiring regions; eligibility and working overlap need confirmation.**
+
 This is Dean Lofts's **independent proposal for discussion**, conditional on getting the role. It is not an employment agreement, accepted target, Depot policy or a promise of availability. The delivery sequence is in [ROADMAP.md](ROADMAP.md); the access proposal is in [ACCESS_AND_SECURITY.md](ACCESS_AND_SECURITY.md).
 
 ## The conversation I want to have
@@ -10,7 +12,18 @@ This is Dean Lofts's **independent proposal for discussion**, conditional on get
 >
 > I have worked with a US team at SchoolStatus from Australia. Written handoffs work well for me, with planned overlap when a conversation will make the work better. I am also a full-time single parent; remote work makes that sustainable. I can attend things in person where practical, with notice and a conversation about travel and caring arrangements.
 
-Depot's public careers page describes a distributed team, ownership, balance and decisions informed by customers and data. Its advertised Senior Developer Educator locations currently list the US, Canada, UK and EU. Those are useful signals about fit; they do **not establish that employment from Australia is available**. Ask about the hiring arrangement before treating the proposed schedule as feasible. [Source: Depot careers](https://depot.dev/careers).
+## What is public and what we need to agree
+
+Verified against Depot's public sources on **2026/11/29 AEDT (Melbourne) / 2026/11/29 UTC**.
+
+| Status | Detail |
+| --- | --- |
+| Advertised | Technical video ownership from idea through publication, hands-on production, support for engineer-creators, and collaboration with Engineering, Support and Marketing. The role expects proven developer-video experience and describes reporting to the Editorial Director with “full autonomy to explore and create”. Future growth includes a full educational programme, useful formats and possible talks or workshops. The careers index lists the US, Canada, UK and EU. [Role listing](https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70) · [Careers](https://depot.dev/careers) |
+| My working proposal | Clear outcomes and review rights, room to choose the creative approach, direct feedback, written handoffs and sustainable Melbourne overlap. I want to discuss hybrid real and AI-assisted production explicitly as part of role fit. |
+| Public resources available now | Official docs, public Sherlock, the source index and bundle, public skills, releases, changelog, blog and customer cases. The [knowledge guide](DEPOT_ORACLE.md) records their scope. |
+| Company resources to confirm | Recording kit, editing and caption tools, approved AI services, storage, demo accounts and credits, analytics, Engineering and Support access, craft coaching, review turnaround and backup reviewers. Confirm owners, availability and the relevant permissions. |
+
+Creative autonomy is an advertised expectation. The limits, approval owners and available resources are decisions to agree with Depot.
 
 ## What I would own, and where I need a partner
 
@@ -25,6 +38,29 @@ Depot's public careers page describes a distributed team, ownership, balance and
 | Workflow improvement | Remove repeated production friction with templates and existing tools; propose focused tooling when the evidence supports it. | A time budget, maintenance owner and explicit decision before the remit expands into a platform. |
 
 I would not assume responsibility for production infrastructure, customer support coverage, security incident response or an on-call rota just because I have DevOps experience. If the job includes any of those, define the responsibility, training, authority, time allocation and compensation explicitly. The role can include useful engineering work without quietly becoming several full-time jobs.
+
+## Proposed decision rights
+
+Agree the named people and their backups at kickoff. The examples below describe the proposed lane.
+
+| Decision | I can decide within the brief | Consult | Named owner approval | Outside the proposed remit |
+| --- | --- | --- | --- | --- |
+| Topic and treatment | Choose the scoped lesson, pacing, format and edit within the agreed audience, outcome and quality bar. | Editorial or Product for priority and Messaging for campaign conflicts. | Manager or editorial lead for a changed brief, major campaign or new brand direction. | Commit another team to a roadmap. |
+| AI tools and technical claims | Use approved tools and inputs for the agreed format. Reproduce and document the claim and its limitations. | Editorial, Security or Privacy for a new use. Ask the subject expert about uncertainty. | Tool/data owner for a new service, data class or likeness use. Named technical reviewer accepts material claims on the exact revision. | Connect private data or give tools access on my own. |
+| Publishing, corrections and social scheduling | Prepare posts, schedule proposals and corrections. Act directly where the verified role and approved lane already allow it. | Editorial for factual or material changes and Marketing for timing, channel or distribution. | Channel owner for the exact release and destination under the agreed lane. Editorial or technical owner for material corrections and coordinate urgent action through the agreed route. | Post on an unapproved account, expose private material or expand a campaign without authority. |
+| Account flags, compute spend and access | Use ordinary permissions and approved demo resources within the documented cap. | Engineering for a preview, platform team for an access need, and budget owner for forecast cost. | Flag owner enables an account-specific flag. Budget owner approves a cap and exceptions. Access owner approves any scoped grant. | Grant flags or broad production access, raise spend or use production customer resources for demos. |
+| Repository changes | Prepare focused changes within approved ownership and checks. | Repository owner for cross-project changes or dependencies. | Maintainer reviews or merges where the repository lane requires it. Production release belongs to the authorised owner. | Change protections, customer infrastructure or unrelated production systems. |
+
+## How I avoid surprises and earn trust
+
+These are proposed professional principles. I would ask which policies and norms govern them at Depot.
+
+- Demonstrate real behaviour, keep the failure and preserve material limitations. Use ordinary customer paths and isolated demo resources. Route account-specific flags through their owner and disclose preview conditions.
+- Keep credentials and confidential material in approved systems. Agree rights, consent, brand use and AI boundaries by format before using real assets or data.
+- Respect the technical and editorial owners, contributor time and original feedback. Publish through the agreed lane against the reviewed revision and keep the receipt.
+- Raise mistakes, blockers and scope changes early. Own the correction and ask about unwritten team norms.
+
+**Ask:** “What are the few rules I must understand immediately?” · “What can I decide without checking?” · “What would surprise or frustrate the team?” · “If I make a mistake or disagree with a review, what is the preferred route?”
 
 ## A measurable expectation agreement
 
@@ -56,7 +92,7 @@ These are proposed measures, **not promised improvements or accepted Depot KPIs*
 
 Output count is useful for planning capacity. It is insufficient as the whole performance contract. A careful lesson that exposes a limitation can be valuable; a large content count with weak evidence is not an adequate outcome.
 
-The proposed checkpoints follow the roadmap: by day 30, two useful lesson packages, independent human replay and an engineer handoff; by day 60, four packages cumulatively, a repeatable contributor workflow and a bounded creative experiment if approved; by day 90, six packages cumulatively and continuation decisions supported by lesson outcomes, effort and freshness. These quantities are capacity hypotheses to agree in week one. **Dates move when agreed dependencies move; evidence does not become optional to protect a date.**
+The proposed checkpoints follow the [success horizons](SUCCESS_HORIZONS.md). Put the first package in review by working day 10, then aim for two, four and six cumulative packages by calendar days 30, 60 and 90. Use human replay, an engineer handoff, effort and freshness evidence to decide whether to continue or adjust. These quantities are capacity hypotheses to agree in week one. **Dates move when agreed dependencies move; evidence does not become optional to protect a date.**
 
 ## A week with visible progress
 

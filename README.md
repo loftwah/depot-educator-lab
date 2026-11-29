@@ -8,7 +8,7 @@ Dean Lofts's **independent, public-shareable interview and creative lab**. This 
 
 - **Watch:** [the authoritative two-film index](https://composer.loftwah.com/articles/depot-agent-feedback-loop), with [portfolio limits](docs/PORTFOLIO.md).
 - **Try:** [the local proof](docs/P0_PROOF.md), with a direct command path and retained failure/fix evidence.
-- **Discuss:** [the 30/60/90 proposal](docs/ROADMAP.md), [working expectations](docs/WORKING_AGREEMENT.md) and [questions for Depot](docs/QUESTIONS_FOR_DEPOT.md).
+- **Discuss:** [success from week one to five years](docs/SUCCESS_HORIZONS.md), [the 30/60/90 plan](docs/ROADMAP.md) and [working expectations](docs/WORKING_AGREEMENT.md).
 
 **Suggested next action:** choose one developer problem and the first successful action the lesson should enable. The longer documents support that conversation; there is no need to read the entire lab first.
 
@@ -22,7 +22,7 @@ The show is **Fireship pace × Monstercat craft × real developer infrastructure
 
 Run an engineer-creator programme: the engineer brings the problem, rough take and commit; Dean owns production. The longer-term ambition is a company-owned evolution of Composer's feedback, evidence and share pattern for Depot: connected examples, media, SEO, social graphics, decisions, distribution and measurement. Begin with one lesson and a manifest; build the useful admin/API/MCP capabilities against observed production needs. [Educator studio proposal](docs/EDUCATOR_STUDIO.md)
 
-Dean has worked with a US team at SchoolStatus from Australia. The proposed routine is written handoffs first, with scheduled Melbourne morning or evening overlap when useful. Australian hiring eligibility and actual meeting expectations remain questions for Depot; neither is assumed. [Research and interview context](docs/RESEARCH.md)
+Dean's background is primarily hands-on engineering, alongside music production and social media. The two portfolio films were his first in this style. He has worked with a US team at SchoolStatus from Australia. Melbourne hiring eligibility and useful working overlap need confirmation. [Start here](docs/START_HERE.md)
 
 ## Run the local proof
 
@@ -93,6 +93,8 @@ Exit **1** is the correct result while evidence, media, rights and approvals are
 | The next few real work items | [NEXT_WORK.md](docs/NEXT_WORK.md) |
 | P0 commands, capture and proof acceptance | [P0_PROOF.md](docs/P0_PROOF.md) |
 | Proposed 30/60/90 plan | [ROADMAP.md](docs/ROADMAP.md) |
+| Success from the first week to five years | [SUCCESS_HORIZONS.md](docs/SUCCESS_HORIZONS.md) |
+| Official knowledge sources, Sherlock and query playbook | [DEPOT_ORACLE.md](docs/DEPOT_ORACLE.md) |
 | Stated facts, plausible bets, unknowns and source links | [RESEARCH.md](docs/RESEARCH.md) · [intel ledger](docs/intel/seed.jsonl) |
 | Existing two films and their evidence boundaries | [PORTFOLIO.md](docs/PORTFOLIO.md) |
 | Customer pain, objections, proof and pitches | [CUSTOMER_MAP.md](docs/CUSTOMER_MAP.md) |
