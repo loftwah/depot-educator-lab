@@ -8,7 +8,7 @@
   "independent_lab": true,
   "source": {
     "repository": "https://github.com/loftwah/depot-educator-lab",
-    "revision": null,
+    "revision": "f666d0f5c0b8bf2cdc59700d6098f96b7d6b96f0",
     "working_tree_sha256": "dac6e9820af76f72cd56b2b2a567998cd54cee623c140f69ff263f72775b765f"
   },
   "artifact": {
@@ -81,7 +81,7 @@
   "publishing_gate": false,
   "notes": [
     "Local machine evidence is retained; source claim review remains proposed until a human verifies the lesson.",
-    "Source Git commit will be added after the source bundle is committed; working-tree hash already binds the executed inputs.",
+    "The source bundle commit and working-tree hash bind the executed inputs; subsequent documentation changes do not rewrite the original receipt.",
     "The two prior portfolio films are separate artifacts. This is the new P0 capture, not a reclassification of those films."
   ]
 }

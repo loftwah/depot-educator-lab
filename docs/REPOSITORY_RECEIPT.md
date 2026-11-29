@@ -16,6 +16,12 @@ Local verification: **21 behaviour tests passed**, draft records validate, the i
 
 ## Next-work records
 
-The three owning GitHub issue links and the source commit will be recorded here after the source bundle is uploaded. [Initial definitions](NEXT_WORK.md).
+Source bundle: [f666d0f5c0b8bf2cdc59700d6098f96b7d6b96f0](https://github.com/loftwah/depot-educator-lab/commit/f666d0f5c0b8bf2cdc59700d6098f96b7d6b96f0).
+
+- [#1 — P0: capture the working-tree proof and its honest receipt](https://github.com/loftwah/depot-educator-lab/issues/1)
+- [#2 — Replay one lesson and pilot the engineer handoff](https://github.com/loftwah/depot-educator-lab/issues/2)
+- [#3 — CACHE MISS: human lyric lock, two treatments and a blind decision](https://github.com/loftwah/depot-educator-lab/issues/3)
+
+[Initial definitions](NEXT_WORK.md).
 
 No media release, paid compute, purchases, invitations, third-party asset reuse or official Depot status follows from this source delivery.
