@@ -9,6 +9,7 @@ Dean Lofts's **independent, public-shareable interview and creative lab**. This 
 - **Watch:** [the authoritative two-film index](https://composer.loftwah.com/articles/depot-agent-feedback-loop), with [portfolio limits](docs/PORTFOLIO.md).
 - **Try:** [the local proof](docs/P0_PROOF.md), with a direct command path and retained failure/fix evidence.
 - **Discuss:** [success from week one to five years](docs/SUCCESS_HORIZONS.md), [the 30/60/90 plan](docs/ROADMAP.md) and [working expectations](docs/WORKING_AGREEMENT.md).
+- **Understand the business:** [what Depot operates, who buys and how it could win](docs/BUSINESS_STRATEGY.md), with [customer evidence](docs/CUSTOMER_MAP.md) and a [copyable agent continuation](docs/AGENT_RESEARCH_HANDOFF.md).
 
 **Suggested next action:** choose one developer problem and the first successful action the lesson should enable. The longer documents support that conversation; there is no need to read the entire lab first.
 
@@ -99,6 +100,7 @@ Exit **1** is the correct result while evidence, media, rights and approvals are
 | Success from the first week to five years | [SUCCESS_HORIZONS.md](docs/SUCCESS_HORIZONS.md) |
 | Official knowledge sources, Sherlock and query playbook | [DEPOT_ORACLE.md](docs/DEPOT_ORACLE.md) |
 | Stated facts, plausible bets, unknowns and source links | [RESEARCH.md](docs/RESEARCH.md) · [intel ledger](docs/intel/seed.jsonl) |
+| Architecture, DIY alternatives, business model and strategy questions | [BUSINESS_STRATEGY.md](docs/BUSINESS_STRATEGY.md) · [reviewed source manifest](docs/intel/business-sources.json) |
 | Existing two films and their evidence boundaries | [PORTFOLIO.md](docs/PORTFOLIO.md) |
 | Customer pain, objections, proof and pitches | [CUSTOMER_MAP.md](docs/CUSTOMER_MAP.md) |
 | A/B/C practice with recommendations and natural answers | [INTERVIEW_DECISIONS.md](docs/INTERVIEW_DECISIONS.md) |
@@ -109,6 +111,7 @@ Exit **1** is the correct result while evidence, media, rights and approvals are
 | Official Suno discovery, rights and spending gates | [SUNO_WORKFLOW.md](docs/SUNO_WORKFLOW.md) |
 | Blind listening and edit comparison | [BLIND_REVIEW.md](docs/BLIND_REVIEW.md) |
 | Bounded prompt for the App Composer agent | [APP_COMPOSER_HANDOFF.md](docs/APP_COMPOSER_HANDOFF.md) |
+| Continue the researched Depot education work | [AGENT_RESEARCH_HANDOFF.md](docs/AGENT_RESEARCH_HANDOFF.md) |
 | Starter provenance, verification and reuse boundaries | [PROVENANCE.md](docs/PROVENANCE.md) · [RIGHTS.md](RIGHTS.md) |
 | Working rules and actual-stack profiles | [AGENTS.md](AGENTS.md) · [standards.json](standards.json) |
 

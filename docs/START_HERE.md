@@ -11,6 +11,7 @@ This is my **independent interview and creative lab**. It is public so you can r
 - **New to CI or short on time.** The films show why getting a check back sooner helps a developer fix a change. [Watch Part One](https://composer.loftwah.com/articles/depot-agent-feedback-loop#part-one).
 - **Here to try it.** Run a small local pass–fail–pass test with Python 3.11+ and Git, then inspect the receipt. [Run the lab proof](P0_PROOF.md#non-agent-quickstart).
 - **Reviewing the proposal.** See what a finished lesson includes and how the work would fit into a team. [Educational package](EDUCATIONAL_PACKAGE.md) · [How I would work with the team](EDUCATOR_STUDIO.md#my-work-operating-system).
+- **Understanding the business.** Read [what Depot operates, who buys and how it could win](BUSINESS_STRATEGY.md). The key interview question is which useful customer workload education should help people adopt first; internal priorities remain open.
 
 ## Prompts to copy
 
@@ -37,6 +38,8 @@ Read https://github.com/loftwah/depot-educator-lab/blob/main/docs/START_HERE.md 
 </details>
 
 ## What I would bring
+
+For the researched business update and a concrete follow-on task, use the [Depot agent handoff](AGENT_RESEARCH_HANDOFF.md). It points to the current sources and existing issue owners without making a new programme.
 
 My experience is primarily hands-on engineering. Music production gives me instincts for sound and pacing, and my social-media experience informs how I package a useful idea. The two Depot films were my first two videos in this particular style. I bring engineering judgement to choosing and reproducing a problem, and I am developing my presenting, interviewing and technical-video craft. My creative shorthand is **Fireship pace × Monstercat craft × real developer infrastructure**: a strong opening, intentional sound and editing, and a real person showing a real result. This is my proposed direction, not a claim about Depot's preferred creators or a prompt to imitate an artist.
 
@@ -83,6 +86,7 @@ I have shared this Start Here link and invited feedback. I raised the Melbourne 
 | Topic | Read |
 | --- | --- |
 | What the public role and work suggest | [Employer fit](EMPLOYER_FIT.md) · [Research](RESEARCH.md) |
+| What Depot operates, who buys and how it could win | [Business and architecture](BUSINESS_STRATEGY.md) · [Customer map](CUSTOMER_MAP.md) |
 | How the existing portfolio fits the role and products | [Existing work map](EXISTING_WORK_FIT.md) · [Source transfer audit](TRANSFER_AUDIT.md) |
 | Questions and answer practice | [Questions for Depot](QUESTIONS_FOR_DEPOT.md) · [Mock interview](MOCK_INTERVIEW.md) · [A/B/C decisions](INTERVIEW_DECISIONS.md) |
 | Expectations, schedule and decision rights | [Working agreement](WORKING_AGREEMENT.md) |
