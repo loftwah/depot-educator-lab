@@ -8,10 +8,8 @@ I want to think of some way more realistic use cases and what their actual custo
 
 ## What happened
 
-One line took eight seconds out of the example. Depot came back with `12 != 20`. Put that line back and the same test passed on the same commit. [Try it yourself](docs/P0_PROOF.md).
+Depot came back with `12 != 20`. Put the line back. Same commit, same test, passed.
 
-The Maestro build took 84 seconds on Depot. The little Media Studio check took 0.48 seconds on the Mac. I'd leave that one local. [Maestro trial](docs/DEPOT_AND_MAESTRO.md) · [Media Studio run](docs/MEDIA_STUDIO_RELEASE_CHECK.md)
-
-[Start here](docs/START_HERE.md) · [Watch the two videos](https://composer.loftwah.com/articles/depot-agent-feedback-loop) · [Choose a product](docs/PRODUCT_FIELD_GUIDE.md) · [Lab reference](docs/LAB_REFERENCE.md)
+[Run it yourself](docs/P0_PROOF.md#non-agent-quickstart) · [Trial receipt](evidence/depot-trial-20261204.json) · [Start here](docs/START_HERE.md) · [Videos](https://composer.loftwah.com/articles/depot-agent-feedback-loop) · [Lab reference](docs/LAB_REFERENCE.md)
 
 This is Dean Lofts's independent lab. AI helped edit this page.

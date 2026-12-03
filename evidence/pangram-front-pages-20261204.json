@@ -1,0 +1,33 @@
+{
+  "model": "pangram-4.1",
+  "version": "4.1",
+  "releaseTargetPercent": 20,
+  "dates": {
+    "melbourne": "2026/12/04",
+    "utc": "2026/12/03"
+  },
+  "inputMethod": "Maestro prepare_copy.py, whole Markdown reader prose after standard markup and code extraction.",
+  "editorialCheck": "Questions are retained from the public source; proof copy was checked against the retained Depot trial receipts. AI helped edit both pages.",
+  "results": [
+    {
+      "path": "README.md",
+      "sourceSha256": "4b3f1a74e34d4fdf937626b0fb97ef3afba5182cba15783561dd241c8b0f26c0",
+      "inputSha256": "71465ff915c73401249e180dcc3a00567dd148242eebd1528b761ec02d7fb572",
+      "nativeLabel": "Human",
+      "ai": 1.6915232235736877e-12,
+      "assisted": 5.015107073972088e-40,
+      "human": 1,
+      "combinedPercent": 1.6915232235736877e-10
+    },
+    {
+      "path": "docs/START_HERE.md",
+      "sourceSha256": "e7d8c1d6970c1ecdc652da7d428f2d48545038da3e22812a2cdd1f063658e018",
+      "inputSha256": "2fa3698bba3e76bc251e298084474744316aeb544efe583e642e5ada249505d9",
+      "nativeLabel": "Human",
+      "ai": 3.1786380194631647e-09,
+      "assisted": 9.085298141699766e-28,
+      "human": 1,
+      "combinedPercent": 3.1786380194631647e-07
+    }
+  ]
+}
