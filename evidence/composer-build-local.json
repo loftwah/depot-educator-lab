@@ -208,16 +208,17 @@
     }
   ],
   "summary": {
-    "local_attempts": 4,
-    "successful_builds": 4,
+    "local_attempts": 8,
+    "successful_builds": 7,
     "status_of_depot": "unrun",
     "status_of_remote_diy": "unrun",
     "independently_replayed": false,
-    "invalidated_condition": "unrun",
+    "invalidated_condition": "locally rehearsed as a store-key rollover; hosted attempts pending",
     "cost_per_verified_change": null,
     "hardware_match_established": false,
     "byte_identical_outputs": false,
-    "external_billable_jobs": 0
+    "external_billable_jobs": 0,
+    "expected_local_failures": 1
   },
   "limitations": [
     "One sample per cache condition per environment. This qualifies the workload and package reuse.",
@@ -227,5 +228,141 @@
     "No provider queue, billing, artifact transfer, remote job, deployment or preview was exercised. Local operating cost is unknown.",
     "Receipt summarises owned local logs. Log hashes identify the raw files and do not attest their authenticity."
   ],
-  "recovery": "Use the pinned public Composer revision and rerun the existing local build."
+  "recovery": "Use the pinned public Composer revision and rerun the existing local build.",
+  "cache_key_rehearsal": {
+    "variant": "existing-macos-arm",
+    "description": "Seed the original store and demonstrate a key rollover by selecting a separate missing store. Separately force an explicit offline failure with an empty store and recover online using that same store.",
+    "method_note": "The environment-only offline setting did not take effect on the rollover attempt, which completed online. The failure drill used the explicit pnpm install --offline flag instead.",
+    "source_or_lockfile_change": false,
+    "attempts": [
+      {
+        "phase": "seed-original-store",
+        "namespace": "old-store",
+        "explicit_offline_flag": false,
+        "attempted_at_utc": "2026/12/03 15:50:44 UTC",
+        "attempted_at_melbourne": "2026/12/04 02:50:44 AEDT",
+        "platform": "Darwin 25.6.0 arm64",
+        "store_at_start": "empty or absent",
+        "exit_codes": {
+          "checkout": 0,
+          "install": 0,
+          "build": 0,
+          "verify": 0
+        },
+        "duration_seconds": {
+          "checkout": 3.04,
+          "install": 20.1,
+          "build": 30.0,
+          "verify": 10.19,
+          "elapsed": 64.21
+        },
+        "retained_log_sha256": {
+          "build.log": "73094e3e7b9889e22d718e0ca1a5323526c3f1e63d82215f5fd07d7526c00e15",
+          "checkout.log": "116caf24a76f8943f4fea96c35c2d4ebf46b78ca41fc4f52dc9ad17c3df56fd7",
+          "install.log": "b37936229178c7af8d5d2806f3b71a9bb63d0f9b0ef133e16cee057b8224230e",
+          "verify.log": "159aae4461531ddaed7f05a0f6d028fb2b6907c55a2a06d13c46ad4ef7f712f0"
+        },
+        "pnpm_packages": {
+          "resolved": 686,
+          "reused": 0,
+          "downloaded": 686,
+          "added": 686
+        },
+        "worker_entry_sha256": "cd3fa1abfff9a81cc4235acda074a45154a529aea2c87bb0fe2c40c7f24061c9"
+      },
+      {
+        "phase": "roll-over-store-key",
+        "namespace": "new-store",
+        "explicit_offline_flag": false,
+        "attempted_at_utc": "2026/12/03 15:51:54 UTC",
+        "attempted_at_melbourne": "2026/12/04 02:51:54 AEDT",
+        "platform": "Darwin 25.6.0 arm64",
+        "store_at_start": "empty or absent",
+        "exit_codes": {
+          "checkout": 0,
+          "install": 0,
+          "build": 0,
+          "verify": 0
+        },
+        "duration_seconds": {
+          "checkout": 2.86,
+          "install": 17.51,
+          "build": 29.1,
+          "verify": 10.13,
+          "elapsed": 59.83
+        },
+        "retained_log_sha256": {
+          "build.log": "92d22dd3b21d04686be5ef300871f53e1909d8ba15fba6ae6655dc8c457c2ed4",
+          "checkout.log": "884d28f41ec58adcc445391510df6306ac43582b5289dbad66a2b982d014d749",
+          "install.log": "a42b3cb7b829527b9de5b9dfaf9dd053b287b4fd7f1c6c7443d406fa7e0c5fcc",
+          "verify.log": "0cf93684ecfac0b2299a43a911c1e7cfd19f234d502359e07933145c164fabf8"
+        },
+        "pnpm_packages": {
+          "resolved": 686,
+          "reused": 0,
+          "downloaded": 686,
+          "added": 686
+        },
+        "worker_entry_sha256": "ce9cbebd7bd74dd12271b3671b30fccaf92175323fb298cfc4a6c51390bdfb57"
+      },
+      {
+        "phase": "explicit-offline-failure",
+        "namespace": "failure-drill-store",
+        "explicit_offline_flag": true,
+        "attempted_at_utc": "2026/12/03 15:52:58 UTC",
+        "attempted_at_melbourne": "2026/12/04 02:52:58 AEDT",
+        "platform": "Darwin 25.6.0 arm64",
+        "store_at_start": "empty or absent",
+        "exit_codes": {
+          "checkout": 0,
+          "install": 1
+        },
+        "duration_seconds": {
+          "checkout": 3.76,
+          "install": 0.13,
+          "elapsed": 4.9
+        },
+        "retained_log_sha256": {
+          "checkout.log": "b91d7727a2b115fa706a3e6678b284ec8a6fe8fc705436bec4dff3ce57d84273",
+          "install.log": "2de396bc38105e75211a3d974b7e7c443cb6ac74ad0fd74d17cd925b7dd88beb"
+        },
+        "expected_failure_code": "ERR_PNPM_NO_OFFLINE_META"
+      },
+      {
+        "phase": "online-recovery",
+        "namespace": "failure-drill-store",
+        "explicit_offline_flag": false,
+        "attempted_at_utc": "2026/12/03 15:53:01 UTC",
+        "attempted_at_melbourne": "2026/12/04 02:53:01 AEDT",
+        "platform": "Darwin 25.6.0 arm64",
+        "store_at_start": "non-empty",
+        "exit_codes": {
+          "checkout": 0,
+          "install": 0,
+          "build": 0,
+          "verify": 0
+        },
+        "duration_seconds": {
+          "checkout": 2.32,
+          "install": 20.83,
+          "build": 29.54,
+          "verify": 10.15,
+          "elapsed": 63.65
+        },
+        "retained_log_sha256": {
+          "build.log": "78d9f8cfc9182b4e88a0c4d3b24391fe75442a6b7dff59ba7e6765360ecdc503",
+          "checkout.log": "52e149aeb82d0e875306369519cfa65c4f57b0a5a5d20754f4159653df6d3440",
+          "install.log": "ac582498f832831121cf45433a8624af38627df1b8df39a9f2d0dc3a2aed9c56",
+          "verify.log": "459a7a451d90d7d84020509b3cd3298d5ad1f7ae3e4cd76a723a0f9496c9a967"
+        },
+        "pnpm_packages": {
+          "resolved": 686,
+          "reused": 0,
+          "downloaded": 686,
+          "added": 686
+        },
+        "worker_entry_sha256": "2b01022065c18cd386ed22ace81acca327665ef0c19d013ab0b4efc959cf3d14"
+      }
+    ]
+  }
 }
