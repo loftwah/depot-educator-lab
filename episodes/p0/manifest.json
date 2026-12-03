@@ -30,7 +30,7 @@
     },
     {
       "id": "remote-limit",
-      "statement": "Remote Depot execution is unverified. This local fixture is not a Depot run or speed comparison.",
+      "statement": "This draft’s episode proof covers the local fixture. Separate trial receipts record remote execution of the same assertion. The film and independent replay remain pending.",
       "evidence_kind": "limitation",
       "status": "unverified",
       "source_url": "https://github.com/loftwah/depot-educator-lab",

@@ -97,6 +97,35 @@
         "files": 3184,
         "archive_members": 729
       }
+    },
+    {
+      "repository": "loftwah/app-composer",
+      "commit": "34b1c854e1eaede289b398d880fb56e6a497e975",
+      "run_id": "cqm0zb5wcp",
+      "workflow_id": "w6j4rz70n1",
+      "attempt_id": "r57l9l0m5b",
+      "status": "failed",
+      "trigger": "api",
+      "job": "check",
+      "workflow": "Maestro Init's downloaded manual Depot CI workflow",
+      "runner_label": "depot-ubuntu-24.04",
+      "workflow_sha256": "d2478788815b457fa61ed86590da3af98c82ce51fdf8c8a8a88430658b7d4397",
+      "log_sha256": "db789047516a815bf425ff858a025720ae4100f8f7b4a57e9ab496b04443e34a",
+      "created_at": "2026-12-03T16:15:28Z",
+      "started_at": "2026-12-03T16:15:28Z",
+      "finished_at": "2026-12-03T16:16:39Z",
+      "observed_melbourne": "2026/12/04 03:16:39 AEDT",
+      "queue_seconds_run_boundary": 0.0,
+      "execution_seconds_run_boundary": 71.0,
+      "elapsed_seconds_run_boundary": 71.0,
+      "allocated_actual_charge": null,
+      "observed_result": "Checkout, pinned tool setup and frozen install succeeded. pnpm check exited 1 with 33 TypeScript errors.",
+      "baseline_confirmation": {
+        "main_commit": "9859c20755c8922d4bf1ea47cea2044f79e0996a",
+        "command": "pnpm check",
+        "matched_diagnostics": 33,
+        "comparison": "Exact path, line, column and TypeScript diagnostic code matched locally on clean main."
+      }
     }
   ],
   "limitations": [
@@ -109,6 +138,7 @@
     "period_start": "2026-12-01T00:00:00Z",
     "period_end": "2027-01-01T00:00:00Z",
     "organization_sandbox_minutes": 2,
-    "measure": "whole account-period sandbox minutes; per-run allocation and charge unknown"
+    "measure": "whole account-period sandbox minutes; per-run allocation and charge unknown",
+    "scope_note": "Read after the initial three runs. A later optional workflow check is recorded separately."
   }
 }
