@@ -4,9 +4,15 @@
 
 The fixture tests a small truth: total elapsed time includes queue time. Synthetic inputs represent 8 seconds waiting and 12 executing; expected elapsed time is 20. The one-line regression returns 12. Actual logs show that assertion failing; the example inputs are not measurements of Depot.
 
+## What the human proof adds
+
+Dean records one continuous take showing the source revision, the failing assertion after an uncommitted edit, and the same check passing after he restores the line. The take gives viewers a failure they can recognise and a command they can try. The logs already establish the job results.
+
+A second person then starts from the take and the pinned instructions and attempts the local replay without Dean or an agent stepping in. Capture their first point of confusion, elapsed time, result and one-sentence explanation in the [replay report](../templates/replay-report.md). Ask for their explanation after they finish, before offering your own.
+
 ## Non-agent quickstart
 
-Use a clean checkout, Python 3.11+ and Git. No third-party packages are required.
+Use a clean checkout, Python 3.11+ and Git. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. No third-party packages are required.
 
 ```sh
 python3 --version
@@ -55,7 +61,7 @@ git diff --exit-code -- examples/working-tree-proof/app.py
 | 45–65 seconds | Restore one line; same job passes | “No new commit and no different test. The smallest fix changes the result.” |
 | 65–90 seconds | Unchanged revision, receipt, next command | “The repository includes the commands and failed log. Replay it yourself; the remote path is documented separately.” |
 
-This is a pacing plan, not a claimed recording. Keep proof phone-legible, notifications off, credentials and unrelated tabs out of frame, and music below the voice. Include real face/voice when useful; the terminal carries the evidence. If the actual take exceeds 90 seconds, retain the full uncut source and label the shorter cut as edited. Do not manufacture loading screens, waiting time or results.
+Use a phone-legible terminal, turn off notifications, keep credentials and unrelated tabs out of frame, and capture clean spoken audio. Include Dean on camera where it helps the viewer. The terminal carries the evidence. If the actual take exceeds 90 seconds, retain the full uncut source and label the shorter cut as edited.
 
 Source video, clean master, transcript, SRT/VTT and artifact hash remain pending. AI may prepare captions, diagrams and alternate cuts after real capture; Dean approves exact output bytes. Existing Composer feedback/export limits are documented in [TRANSFER_AUDIT.md](TRANSFER_AUDIT.md); keep the master independent until long-cut support is proved.
 

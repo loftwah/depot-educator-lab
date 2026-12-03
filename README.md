@@ -12,6 +12,7 @@ Dean Lofts's **independent, public-shareable interview and creative lab**. This 
 - **Understand the business:** [what Depot operates, who buys and how it could win](docs/BUSINESS_STRATEGY.md), with [customer evidence](docs/CUSTOMER_MAP.md) and a [copyable agent continuation](docs/AGENT_RESEARCH_HANDOFF.md).
 - **Use Depot with Maestro:** read the [trial, provider choices, costs and video guide](docs/DEPOT_AND_MAESTRO.md).
 - **Choose a product:** use the [field guide and five scenarios](docs/PRODUCT_FIELD_GUIDE.md), then inspect the [reproducible App Composer build comparison](docs/COMPOSER_BUILD_COMPARISON.md).
+- **Learn from real release work:** see [customer workload lessons](docs/CUSTOMER_WORKLOADS.md) and the [Media Studio release check](docs/MEDIA_STUDIO_RELEASE_CHECK.md), where the fastest tested option stayed local.
 
 **Suggested next action:** choose one developer problem and the first successful action the lesson should enable. The longer documents support that conversation; there is no need to read the entire lab first.
 
