@@ -4,7 +4,9 @@
 
 **Independent preparation for Dean Lofts.** These are public-source findings and proposed experiments, not Depot policy, employment confirmation or access to its internal strategy.
 
-Research checkpoint: **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**. Source publication dates below are dates reported by the publisher; where a time zone was not supplied, no UTC conversion is inferred. Confidence percentages are research judgements, not statistical probabilities.
+**Business and product refresh: 2026/12/04 02:11 AEDT (Australia/Melbourne) / 2026/12/03 15:11 UTC.** Start with [how Depot works, who buys, and how it wins](BUSINESS_STRATEGY.md) for the architecture/ownership distinction, Vercel analogy, pricing, competent DIY comparison, strategic hypotheses and corrections to conversational shortcuts. [Sources reviewed](intel/business-sources.json) · [customer evidence](CUSTOMER_MAP.md) · [agent continuation](AGENT_RESEARCH_HANDOFF.md).
+
+Original editorial, people, brand and CLI research checkpoint: **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**; those sections retain their original observation unless explicitly refreshed below. Source publication dates are dates reported by the publisher; where a time zone was not supplied, no UTC conversion is inferred. Confidence percentages are research judgements, not statistical probabilities.
 
 ## What is stated, what is a bet, and what remains unknown
 
@@ -20,22 +22,30 @@ Research checkpoint: **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 
 | Unknown | Priority segment, first successful customer action, 30/90-day targets and technical approval owner. | — | Ask Depot directly. Public pages cannot establish these internal decisions. |
 | Unknown | Permission to use personal projects, employer brand, generated media or Depot-funded accounts. | — | Resolve applicable written approval before use. No approval is implied by this lab. |
 
-The listing describes success across useful lessons, working resources, repeat audience, growth and supported contributors. Those are **categories**, not a numerical quota. Dean should propose a baseline and ask which outcome Depot values first. [Source: listing][job]
+The refreshed listing explicitly includes **traffic, sign-ups and activation attributed to content**, alongside learning, working resources, repeat audience and contributor support. Exact targets remain unknown. Agree the event and baseline before proposing a numerical quota. [Source: listing][job]
 
 ## Product map: choose the seam the lesson needs
 
 | Product | What the public material supports | First proof candidate | Boundary to make visible |
 | --- | --- | --- | --- |
-| GitHub Actions runners | Depot supplies compute while the GitHub workflow remains in place. [Product][runners] | One representative job with the runner changed and rollback preserved. | A runner change is not a change to Depot CI orchestration. |
-| Container Builds | Remote BuildKit, persistent layer caching and native x86/Arm builds. [Product][builds] | Cold, warm and invalidated builds with matching inputs and artifact checks. | Hardware, cache and network effects must be recorded separately. |
-| Depot CI | Its own workflow engine supports GitHub Actions workflows with documented differences. [Overview][ci-overview] | One scoped job against an uncommitted patch, failure then smallest fix. | Compatibility and checkout behaviour are prerequisites. |
-| Managed Agents | Connect supported provider accounts to Depot-managed compute. [Launch][agents-launch] | A scoped synthetic task using a supported provider, with cleanup and a receipt. | Discover current providers, plan and access; do not infer entitlement. |
-| Sandboxes | Programmatic isolated compute for custom workflows. [Launch][agents-launch] | One disposable environment with output retrieval and teardown. | A sandbox does not itself authorise repository, tool or release access. |
-| Code / Cache / Registry | Source hosting, reusable build outputs and image delivery appear in the product family. [Product directory][home] | Add only the primitive needed by the chosen lesson. | Do not turn the opening example into an infrastructure migration. |
+| GitHub Actions runners | GitHub orchestrates; Depot runs jobs on managed compute. [Overview][runner-docs] | One eligible job with a reversible runner change. | Organisation-owned repositories only; Linux/macOS/Windows options belong to this product. |
+| Container Builds | Remote optimised BuildKit, persistent layer cache and native x86/Arm. [Overview][build-docs] | Cold, warm and invalidated inputs with artifact checks. | Current docs describe ephemeral EC2; do not assume Metal's architecture applies. |
+| Depot CI | Depot orchestration with GitHub Actions syntax and documented compatibility differences. [Overview][ci-overview] | One scoped remote job against an uncommitted patch. | Personal and organisation repositories; Linux only. “Local run” means local submission to remote compute. |
+| Managed Agents | Provider connections managed on Depot compute. [Overview][agent-docs] | A bounded task with output and cleanup evidence. | Model/provider charges are separate; supported connection sizes and requirements differ from the SDK. |
+| Sandboxes | Linux microVM execution controlled through an SDK. [Overview][sandbox-docs] | Create, run, retrieve output and stop. | File snapshots do not preserve running processes; stopped sandboxes cannot restart. |
+| Cache | Build-artifact reuse through supported tools across local/CI environments. [Overview][cache-docs] | Show a correct cache hit and intentional invalidation. | A remote cache is not automatically remote execution. |
+| Registry | OCI image/artifact storage and pull-through image caching. [Overview][registry-docs] | Retrieve and promote a known artifact. | Standard and Fast CDN transfer have different costs. |
+| Packages | Private publishing, upstream dependency caches and virtual repositories. [Overview][package-docs] | Choose the relevant package format and demonstrate a scoped install. | Advisory coverage is limited to specified upstream ecosystems; blocking is not enabled by default. |
+| Code | Git hosting and GitHub mirrors. [Overview][code-docs] | Demonstrate one Git/CI path. | Public beta, currently free; no claim of complete GitHub feature parity. |
+| Managed | Depot-operated build/cache infrastructure in the customer's AWS account. [Overview][managed-docs] | Draw control-plane, data-plane, account and billing boundaries. | Business offering; runner support is explicit in [runner docs][runner-docs]. Confirm other product coverage rather than assuming the entire suite. |
+
+This map was refreshed at the business/product checkpoint above. It documents offerings, not successful integrations in this lab. The relevant source and plan must be checked again before a demonstration.
 
 ## Current details that materially change the work
 
-- **CLI evidence:** the official release index lists `v2.103.33`; it adds container-build resource metrics. `v2.103.31` adds recorded CI attempt step timings. Pin the actual installed version in a run receipt and verify the command's output before using either in a chart. These releases are research evidence, not proof that this account can run them. [Releases][releases]
+- **New in this refresh:** Packages was announced on publisher date **2026/12/01**; macOS GitHub runners gained Tailscale support on publisher date **2026/11/30**. These are date-only source labels, with no source timezone specified. Add Packages to #7's chooser; consider the networking change only for a relevant native-runner lesson. [Packages release][packages-release] [macOS networking][macos-tailscale]
+- **Architecture and commercial boundaries:** use [BUSINESS_STRATEGY.md](BUSINESS_STRATEGY.md) for Metal's verified scope, open-source foundations, shared billing pools, customer-case caveats and unknown internal strategy. The current repo does not contain a comparative Depot performance result.
+- **Historical CLI observation:** at the original checkpoint, the official release index listed `v2.103.33` with container-build resource metrics; `v2.103.31` added recorded CI attempt step timings. This refresh does not reassert either as the latest version. Pin the actual installed version in a run receipt and verify output before using either in a chart. [Releases][releases]
 - **Retired paths:** the changelog records retirement of `depot claude` and of the `depot-macos-14` runner label. Do not reuse those paths from an old tutorial. The former routes users towards Managed Agents; the latter needs a supported macOS label. [Changelog][changelog]
 - **Shared MCP:** Rob's launch describes provider-connection configuration, short-lived sandbox identity and an MCP proxy. This is a source for a permissions lesson; revocation and access boundaries still need an authorised test in the actual configuration. [MCP launch][mcp-launch]
 - **Cost visibility:** the changelog exposes spend/contract data through billing APIs with particular token and account requirements. Record missing billing data as unknown; do not substitute a headline list price for an actual invoice. [Changelog][changelog]
@@ -107,3 +117,14 @@ No contact has been made by creating this research. Dean's SchoolStatus experien
 [planetscale]: https://depot.dev/customers/planetscale
 [brand]: https://depot.dev/about/brand-assets
 [blog]: https://depot.dev/blog
+[runner-docs]: https://depot.dev/docs/github-actions/overview
+[build-docs]: https://depot.dev/docs/container-builds/overview
+[agent-docs]: https://depot.dev/docs/managed-agents/overview
+[sandbox-docs]: https://depot.dev/docs/sandboxes/overview
+[cache-docs]: https://depot.dev/docs/cache/overview
+[registry-docs]: https://depot.dev/docs/registry/overview
+[package-docs]: https://depot.dev/docs/packages/overview
+[code-docs]: https://depot.dev/docs/code/overview
+[managed-docs]: https://depot.dev/docs/managed/overview
+[packages-release]: https://depot.dev/changelog/2026-12-01-depot-packages
+[macos-tailscale]: https://depot.dev/changelog/2026-11-30-macos-tailscale-integration

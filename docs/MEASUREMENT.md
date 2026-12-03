@@ -30,6 +30,8 @@ For an initial matched pilot, **five pairs per cache condition** is a suggested 
 
 Any paid comparison needs approved scope and cap first. A local synthetic run can have zero external billable calls while its local compute and labour cost remain unmeasured. These are different statements.
 
+For the managed-versus-DIY buying question, also report a practical configuration comparison at a declared budget or service target. Different hardware can be legitimate in that buying comparison; it cannot establish that Depot's software alone caused the difference. Include a competent tuned baseline where it answers the objection, and keep engineering setup/maintenance observations separate from infrastructure bills. See [the comparison design](BUSINESS_STRATEGY.md#2-why-buy-it-if-we-can-make-our-own-infrastructure-faster).
+
 The working-tree mechanism and available job evidence are documented in [Depot's CI reference](https://depot.dev/docs/cli/reference/depot-ci). Our fixture does not exercise that remote service. Broader public evidence is in [RESEARCH.md](RESEARCH.md).
 
 ## 2. Lesson effectiveness
@@ -45,6 +47,21 @@ Agree the viewer task and observation window before collecting data. Use real nu
 | Repeat use | First-success users completing the relevant task again / first-success users whose full follow-up window has elapsed. | Suggested pilot: seven-day follow-up, then agree the useful product cadence. | A user whose window is incomplete must not be counted as churn. |
 
 If a platform exposes aggregate audience-retention percentages without session data, report that native measure with its definition. Do not relabel it as our session-based metric. For a small pilot without analytics, use direct replay and interview notes; leave public retention and activation unknown.
+
+### Connect education to business outcomes
+
+The [published role](https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70) includes content-attributed traffic, sign-ups and activation. It does not give this lab an activation definition or internal commercial targets. The [business research](BUSINESS_STRATEGY.md) proposes the following bridge for discussion:
+
+| Signal | Proposed measurement contract | Limit |
+| --- | --- | --- |
+| Qualified discovery | Eligible visits or enquiries from a named audience/problem, with content/campaign and cohort definitions. | Reach alone does not establish fit or incremental demand. |
+| Sign-up | Distinct eligible sign-ups under an agreed attribution window. | State first/last/multi-touch method and unidentified traffic; a sign-up is not a useful run. |
+| First useful success | Product-specific successful workload, with result retrievable and understood by the user. | Agree whether the unit is a person, repository or organisation; never mix denominators. |
+| Retained use | Qualified repeat successful use after the full observation window. | Retry loops and unattended waste are not evidence of value. |
+| Expansion | A retained organisation adds a useful workload/team/product under a stated definition. | Larger billing caused by inefficiency is not successful expansion. |
+| Commercial contribution | Available authorised revenue/retention evidence, with the scope of attribution explicit. | Internal margins, cost-to-serve and causal lift remain unknown without appropriate data and design. |
+
+Customer efficiency, Depot usage and Depot revenue should be reported separately. Faster work may reduce billable time per job while improving value; business growth would require additional adoption, expansion or other effects. The proposed measure is useful, retained workloads, not maximising avoidable compute minutes. Keep commercial hypotheses separate from the three established technical, learning and production scorecards.
 
 Clef can blind-rank **factually eligible** edit variants against an agreed rubric. Randomise labels, keep the source revision and expose the relevant criteria. Clef cannot validate source truth, product execution, rights, causal outcomes or whether a real person would replay a song. See [BLIND_REVIEW.md](BLIND_REVIEW.md) for the separate music rubric and mandatory human listen.
 

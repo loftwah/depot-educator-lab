@@ -1,10 +1,12 @@
 # Interview Decisions
 
-**TL;DR:** These ten cards are the quick rehearsal: choose a direction, say the answer naturally and keep its evidence boundary intact. For a fuller interview, use the [15 mock rounds](MOCK_INTERVIEW.md); for the other side of the conversation, use [questions to ask Depot](QUESTIONS_FOR_DEPOT.md) and the proposed [working agreement](WORKING_AGREEMENT.md).
+**TL;DR:** These fourteen cards are the quick rehearsal: choose a direction, say the answer naturally and keep its evidence boundary intact. Cards D-11–D-14 cover Depot's operating model, DIY alternatives, business direction and customers. For a fuller interview, use the [15 mock rounds](MOCK_INTERVIEW.md); for the other side of the conversation, use [questions to ask Depot](QUESTIONS_FOR_DEPOT.md) and the proposed [working agreement](WORKING_AGREEMENT.md).
 
 Practice cards for Dean, not memorised company answers. Read the question, choose A/B/C, say the answer aloud, then compare with the recommendation. **Every recommendation remains proposed until Dean accepts it.**
 
 Prepared **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**. Confidence levels below express coaching judgement. Unknown hiring arrangements and unpublished business goals remain unknown.
+
+Business cards added **2026/12/04 AEDT (Australia/Melbourne) / 2026/12/03 UTC**. The supporting [business strategy research](BUSINESS_STRATEGY.md) separates documented architecture and role goals from proposed commercial interpretations. The new answers are prompts for a conversation, not claims to know Depot's internal strategy.
 
 ## D-01 — What is your vision for the role?
 
@@ -125,6 +127,54 @@ Prepared **2026/11/29 16:08 AEDT (Australia/Melbourne) / 2026/11/29 05:08 UTC**.
 **Natural answer:** “The record has to work as music and the one technical idea has to be true. I'd fix the line, then listen again without captions. If it loses the groove or still teaches the wrong thing, it doesn't make the cut.”
 
 **Evidence:** Dean's BEFORE THE MERGE brief. **Approval:** lyrics, treatment, account/rights and credit cap before generation; owner and relevant brand/employer approval before release.
+
+## D-11 — What does Depot actually do? Is the Vercel comparison useful?
+
+| A | B | C |
+| --- | --- | --- |
+| Describe a general-purpose cloud and stop there. | Explain the specialised platform and qualify the analogy by workflow. | Treat every underlying technology as Depot-owned intellectual property. |
+
+**Suggested pick: B — 95%.** The analogy can explain why a managed developer platform has value, while the architecture needs its own evidence.
+
+**Natural answer:** “My understanding is that Depot builds and operates a specialised platform for building, testing and running engineering workloads on underlying cloud resources. The Vercel analogy helps me understand the managed developer experience, although the workloads and product boundaries differ. I'd like to understand which parts of Depot's engineering you see as the strongest long-term advantage.”
+
+**Evidence:** [Depot Metal architecture](https://depot.dev/blog/announcing-depot-metal) and the [product/responsibility map](BUSINESS_STRATEGY.md). **Boundary:** a published AWS architecture does not establish the company's complete physical assets or legal IP ownership; a feature documented for one product is not automatically shared by every product.
+
+## D-12 — Why pay Depot when a capable engineer can make AWS faster?
+
+| A | B | C |
+| --- | --- | --- |
+| Assert that a good DIY implementation cannot compete. | Assume buying always beats building. | Compare the real workload, total effort and costs, and accept either result. |
+
+**Suggested pick: C — 98%.** A credible answer names what the customer would otherwise have to operate and then tests whether the managed service earns its price.
+
+**Natural answer:** “A capable team can build plenty of this itself. I'd want to compare the customer's real workflow: wait time, reliability, cache behaviour, operating effort and cost per successful result. Where Depot earns its place, we should demonstrate that clearly. Where their existing setup is already good enough, that helps us qualify who the lesson is for.”
+
+**Evidence:** [customer examples and objections](CUSTOMER_MAP.md), [comparison rules](MEASUREMENT.md) and [economics issue #12](https://github.com/loftwah/depot-educator-lab/issues/12). **Next test:** agree one representative workload and a competently configured baseline; performance and total-cost advantage remain unverified until that comparison runs.
+
+## D-13 — How does Depot win, and how does education contribute?
+
+| A | B | C |
+| --- | --- | --- |
+| Maximise raw minutes and treat all usage as equally valuable. | Help suitable customers adopt useful recurring workloads, then test the business outcome. | Count content views as sufficient evidence of commercial success. |
+
+**Suggested pick: B — 90%.** This is a business hypothesis to discuss. It does not establish Depot's internal scorecard or economics.
+
+**Natural answer:** “My hypothesis is that Depot wins when the right customers get a useful result, keep using it and choose it for more of the work where it helps. Making a build faster can reduce its billed time, so I wouldn't treat more minutes alone as the goal. The role mentions traffic, sign-ups and activation. Which of those needs the most help, and what tells you an activated customer is likely to stay?”
+
+**Evidence:** [published role](https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70), [business strategy](BUSINESS_STRATEGY.md) and [measurement boundaries](MEASUREMENT.md). **Unknown:** segment priorities, activation definition, retained revenue, margins and the causal contribution of content.
+
+## D-14 — Who are the potential customers?
+
+| A | B | C |
+| --- | --- | --- |
+| Name everyone who writes code as one audience. | Pick an audience from follower counts alone. | Separate workflow need, user, champion and buyer; then ask which matters first. |
+
+**Suggested pick: C — 95%.** Useful segmentation follows the problem and buying decision; the proposed role assignments still need validation.
+
+**Natural answer:** “I see teams with recurring build and CI pain, platform teams maintaining infrastructure, and platforms that need to execute work for their own users. Agent teams are another documented product audience. The developer trying a job may be different from the person approving the spend. Who is the strongest customer today, and are we trying to help more of that customer or develop a new segment?”
+
+**Evidence:** [customer map and seven public cases](CUSTOMER_MAP.md), including Hathora's API integration. **What could change it:** actual customer discovery, revenue concentration, trial friction and Depot's preferred next segment. Solo and open-source users can be useful audiences without assuming their commercial value or priority.
 
 ## Questions to ask Depot, in order
 
