@@ -42,7 +42,7 @@ The [customer map](CUSTOMER_MAP.md) summarises Depot’s published case studies 
 
 **Episode and test.** Show the last shard blocking the release. Compare one job, equal-count shards and timing-balanced shards for the same selected browser tests. Build once per attempt and identify the same bundle for every shard. Require the exact candidate-name union, preserve a known failing test as a failed overall run, and record the slowest shard alongside summed compute and download time. A larger runner or more shards earns its place only if the full wait and cost improve. [Timing-based splitting][split] · [Test splitting #15](https://github.com/loftwah/depot-educator-lab/issues/15)
 
-**Owned workload to qualify.** Bubbles has an existing release-critical browser command covering gameplay, routing and replay. Its command builds once and runs a selected set using one worker. Use that as the starting comparison. Capture individual file durations to establish whether a long tail exists before building a sharding demonstration. A staged build or browser run does not replace physical-device checks. [Pinned Bubbles command][bubbles]
+**Public workload we ran.** Media Studio has existing checks for retaining a private export, restoring the same editable project and withdrawing a published preview. The [local comparison](MEDIA_STUDIO_RELEASE_CHECK.md) ran all 22 assertions six times on the pinned public source. Three workers reduced the median from 1.14 seconds to 0.48 seconds. Keep this check on the developer’s machine. A hosted test-splitting lesson needs a larger, genuinely limiting workload.
 
 ## 4. A real customer fix is waiting for an image, even after the code passes
 
@@ -72,7 +72,7 @@ The [customer map](CUSTOMER_MAP.md) summarises Depot’s published case studies 
 
 ## What I’d make next
 
-The Maestro PR case can be made now from retained evidence. The next performance story I would qualify is **the slowest Bubbles browser shard**. It gives viewers a visible release decision, a real suite, an existing single-worker baseline and a way to count total compute. If baseline timing shows shared build cost or nondeterminism dominates, make *that* the story and leave the unnecessary sharding out. Oyster is the stronger follow-on for viewers whose first useful action is shipping an OCI artifact. Hathora is the cleanest education example for buyers embedding build infrastructure behind their own product.
+The Maestro PR case can be made now from retained evidence. Pair it with **“Your CI is slow. Is the runner the problem?”** using the [Media Studio comparison](MEDIA_STUDIO_RELEASE_CHECK.md) as an example of an easy local win. Qualify a larger signed-off workload before making a hosted sharding or savings claim. Oyster suits viewers whose first useful action is shipping an OCI artifact. Hathora is a useful example for buyers embedding build infrastructure in their product.
 
 For interviews, start with the last release or customer build that got stuck. Ask who waited, what was already tuned and what result would persuade the budget owner to keep or change their setup. Then agree the actual event Depot would count as activation for that audience. [Interview questions](QUESTIONS_FOR_DEPOT.md)
 
@@ -82,7 +82,6 @@ For interviews, start with the last release or customer build that got stuck. As
 [pdl]: https://depot.dev/customers/people-data-labs
 [nominal]: https://depot.dev/customers/nominal
 [split]: https://depot.dev/docs/ci/how-to-guides/split-tests
-[bubbles]: https://github.com/loftwah/bubbles/blob/049002b9b4d7fe485d25487b450830c26cdbb3f4/package.json
 [posthog]: https://depot.dev/customers/posthog
 [oyster]: https://github.com/fungi-computer/oyster/blob/a1e9d445cd4ccfa20a6bb1d404a17d01b2b9e73d/README.md#deploy-to-cloudflare
 [cf-images]: https://developers.cloudflare.com/containers/guides/image-management/

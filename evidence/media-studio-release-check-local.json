@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "local-release-check-concurrency-comparison",
+  "source": {
+    "repository": "https://github.com/loftwah/composer-media-studio",
+    "commit": "89eab5925c7532ba9e8d3118369b074dfe7cce18",
+    "tree": "eddcbc67f554031855c54418faf598695736bba7",
+    "lockfile_sha256": "0f269b803344eb1ee13b029237b3010cd557fe682c8cc27f9351d117bc48d8fd"
+  },
+  "environment": {
+    "node": "v26.14.0",
+    "pnpm": "12.19.0",
+    "platform": "Darwin arm64",
+    "input": "fresh pinned checkout; frozen dependency install before the measured attempts",
+    "runtime": "Media Studio's Node test harness using synthetic data"
+  },
+  "command": "node --import ./tests/support/workers-runtime.mjs --test --test-concurrency=<1 or 3> --test-reporter=spec tests/footage-export-receipts.test.mjs tests/portable-project.test.mjs tests/publication-derivatives.test.mjs",
+  "timing_boundary": "Whole local Node invocation, wall clock. Dependency install, deployment and jobs on any hosted service are outside this boundary.",
+  "attempts": [
+    {
+      "pair": 1,
+      "concurrency": 1,
+      "wall_seconds": 1.22,
+      "passed": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "log_sha256": "30034554f00244b3523edd1cfde0df1734a4a7bf8f7ae0d3f8a62c8fc6e767b7"
+    },
+    {
+      "pair": 1,
+      "concurrency": 3,
+      "wall_seconds": 0.48,
+      "passed": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "log_sha256": "46a90fdb6a3593c4d92cf4eb31d67bd0d2edb3756775df1b44009c6fbe8566c9"
+    },
+    {
+      "pair": 2,
+      "concurrency": 3,
+      "wall_seconds": 0.48,
+      "passed": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "log_sha256": "5e2b9aa066e41dbee437f8cdd7c8d6801e1ee5f57a843f4f17a422325f104880"
+    },
+    {
+      "pair": 2,
+      "concurrency": 1,
+      "wall_seconds": 1.14,
+      "passed": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "log_sha256": "687584518a4dfd431fe8a5fa1fa8b8ddda4f9f72705e457aa980233956edebc8"
+    },
+    {
+      "pair": 3,
+      "concurrency": 1,
+      "wall_seconds": 1.13,
+      "passed": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "log_sha256": "33bc369a788d6c8557b02bd5f14192127467c0e7b6ce801d9e779362e1569bc1"
+    },
+    {
+      "pair": 3,
+      "concurrency": 3,
+      "wall_seconds": 0.51,
+      "passed": 22,
+      "failed": 0,
+      "exit_code": 0,
+      "log_sha256": "28ea869b241c3b95599f8996c4032f91f665d1883c7a1995833116a4f9b66a4d"
+    }
+  ],
+  "summary": {
+    "median_1_worker_wall_seconds": 1.14,
+    "median_3_worker_wall_seconds": 0.48,
+    "matched_test_titles": 22
+  },
+  "limits": [
+    "One public source revision and one macOS Arm machine. Three paired samples support a local decision only.",
+    "No remote comparison, billing, native device validation, render performance, or production publication measured.",
+    "Timing meets this example's iteration needs. No case for outsourcing this slice alone was established."
+  ]
+}
