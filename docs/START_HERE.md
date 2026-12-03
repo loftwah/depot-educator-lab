@@ -10,10 +10,8 @@ I want to document how it fits in with Maestro and all of the projects inside it
 
 ## Try it
 
-We sent an uncommitted edit to Depot to see whether the job would pick it up. The first run failed on `12 != 20`. After the line went back, Depot ran the same test and it passed. The commit stayed the same.
+Depot came back with `12 != 20`. Put the line back and the same test passed.
 
-[Watch the first video](https://composer.loftwah.com/articles/depot-agent-feedback-loop#part-one) · [Run the check](P0_PROOF.md#non-agent-quickstart) · [See how it fits into Maestro](DEPOT_AND_MAESTRO.md)
-
-[Interview notes and longer proposal](INTERVIEW_REFERENCE.md)
+[Run the check](P0_PROOF.md#non-agent-quickstart) · [Trial receipt](../evidence/depot-trial-20261204.json) · [Maestro](DEPOT_AND_MAESTRO.md) · [Interview notes](INTERVIEW_REFERENCE.md)
 
 Dean Lofts, Melbourne. AI helped edit this page.
