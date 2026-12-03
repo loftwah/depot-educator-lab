@@ -29,6 +29,10 @@ Validate the changed documents, source references and JSON records, run the exis
 Deliver the actual completed files and GitHub updates, with PR/commit links, what was verified, what remains untested and the next small action. Do the authorised work before returning; do not stop with another plan or ask me to repeat decisions already made.
 ```
 
+## Current artifacts
+
+The [static product chooser and its five scenarios](PRODUCT_FIELD_GUIDE.md) belong to #7. The [pinned Composer build, local replay and remote approval inputs](COMPOSER_BUILD_COMPARISON.md) belong to #12. For interview preparation, use the [three opening business questions](QUESTIONS_FOR_DEPOT.md#the-three-questions-that-shape-the-first-lesson). Keep #1 recording and #2 independent human replay first in the execution queue.
+
 ## Completion means
 
 A reader can find the research, understand the responsibility split, choose an eligible product or keep the baseline, and inspect the comparison procedure. An agent can find the same source and issue owners. Claims about customer adoption, performance and lesson effectiveness remain tied to their actual evidence state.

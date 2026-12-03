@@ -10,6 +10,7 @@ Dean Lofts's **independent, public-shareable interview and creative lab**. This 
 - **Try:** [the local proof](docs/P0_PROOF.md), with a direct command path and retained failure/fix evidence.
 - **Discuss:** [success from week one to five years](docs/SUCCESS_HORIZONS.md), [the 30/60/90 plan](docs/ROADMAP.md) and [working expectations](docs/WORKING_AGREEMENT.md).
 - **Understand the business:** [what Depot operates, who buys and how it could win](docs/BUSINESS_STRATEGY.md), with [customer evidence](docs/CUSTOMER_MAP.md) and a [copyable agent continuation](docs/AGENT_RESEARCH_HANDOFF.md).
+- **Choose a product:** use the [field guide and five scenarios](docs/PRODUCT_FIELD_GUIDE.md), then inspect the [reproducible App Composer build comparison](docs/COMPOSER_BUILD_COMPARISON.md).
 
 **Suggested next action:** choose one developer problem and the first successful action the lesson should enable. The longer documents support that conversation; there is no need to read the entire lab first.
 
@@ -29,7 +30,7 @@ App Composer, Media Studio, Prints and Foilbury supply real teaching problems an
 
 ## Run the local proof
 
-Requirements: **Python 3.11+, Git and system IANA timezone data for `Australia/Melbourne`**. `make` is optional. No Python or Node dependency installation is required. Linux has been exercised; macOS and Windows have not yet been validated.
+Requirements: **Python 3.11+, Git and system IANA timezone data for `Australia/Melbourne`**. `make` is optional. No Python or Node dependency installation is required. The automated fixture has been exercised on Linux and macOS Arm. Windows and an independent human replay remain pending.
 
 ```sh
 git clone https://github.com/loftwah/depot-educator-lab.git

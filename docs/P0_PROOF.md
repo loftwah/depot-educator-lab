@@ -22,6 +22,8 @@ python3 scripts/proof.py verify .lab-runs/<printed-run>/receipt.json
 
 Keep the failed log. The verifier checks hashes, actual exit sequence, named failing assertion, unchanged fixture commit and restored source. It is an unsigned local integrity check, not an authenticity attestation or independent human approval.
 
+The fixture was also replayed on macOS Arm with Python 3.13.14 at **2026/12/04 02:35:29 AEDT (Australia/Melbourne) / 2026/12/03 15:35:29 UTC**. The local receipt verifier accepted the exits 0, 1 and 0 and the unchanged test reported `12 != 20` in the regression. Source inputs were hashed as `dac6e9820af76f72cd56b2b2a567998cd54cee623c140f69ff263f72775b765f` at lab revision `73a68e0`. The retained local receipt SHA-256 is `2246974ee1612ec6381de6668fb3de27b421c212ff7e6b337481bb6d06782c25`. This provides a machine replay on another OS. The human recording and independent human replay are still pending.
+
 ## Manual working-tree path for filming
 
 In a fresh disposable checkout, run these **one at a time**. The middle job deliberately exits with code 1; do not combine the sequence with `&&` or an early-exit shell setting.
