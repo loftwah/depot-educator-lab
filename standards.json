@@ -86,6 +86,14 @@
     "p0UncutSeconds": { "minimum": 60, "maximum": 90 },
     "remoteEvidenceDefault": "unverified"
   },
+  "editorialCopyReview": {
+    "requiredBeforeSharing": "new or revised reader-facing Depot copy and scripts",
+    "detector": "Pangram",
+    "inputsRequireServiceClearance": true,
+    "record": ["copyRevision", "detectorModel", "observedResult", "editorialDecision"],
+    "aiGeneratedResultRoutesToEditorialOwner": true,
+    "scanAgainAfterCopyChanges": true
+  },
   "authority": {
     "approvalBinds": ["actor", "capability", "scope", "exactRevision", "destination", "environment", "expiresAt", "budgetWhenRelevant"],
     "sameServiceBehind": ["UI", "REST", "MCP"],

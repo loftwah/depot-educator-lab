@@ -55,6 +55,8 @@ Keep credentials, cookies, private customer/company data, personal platform expo
 
 Use official source links and distinguish stated facts, plausible bets and unknowns. Store source/date/impact/next-test entries in the intel ledger; no duplicate Tuesday public watch or new schedule without a request. Human-readable dates use `YYYY/MM/DD` with Melbourne and UTC; record confidence percentages as judgement, not measured probabilities.
 
+Before sharing new or revised reader-facing Depot copy, scan the exact prose or script in Pangram and record the revision, detector model, result and editorial decision in the [package checklist](templates/educational-package.md). Use material cleared for that service. If Pangram flags the copy as AI-generated, return it to Dean or the named editorial owner for a rewrite or a recorded decision before sharing. Read it aloud and keep the writer's actual observations and words. Rescan changed copy. Preserve AI-use disclosures. The detector classifies text and the editor decides whether it is ready.
+
 Before music generation: discover the actual supported Suno tools, account plan, credits and model; lock human-reviewed original lyrics and beat brief; obtain the small exact credit cap for the CACHE MISS two-treatment prototype. Only the official supported authorisation path is acceptable. Studio export capabilities are not assumed to be MCP tools. No generation, commercial release or branded reuse until the relevant rights and owner/brand approvals exist. Use traits, not artist impersonation, fake accents or celebrity voices.
 
 ## Completion evidence
