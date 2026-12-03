@@ -93,6 +93,8 @@ A competent self-managed option uses selected runner images, cache retention, ne
 5. **Reduce failed or wasted work.** Fail early on bad input, keep durable job IDs, cancel superseded jobs where safe, bound retries and verify cancellation. Check transfer, cache, test results, retention, and model/provider charges where applicable. Short-lived sandboxes and container builders need separate meter accounting.
 6. **Choose a decision rule.** Track cost per verified change with all included attempts in the numerator. Show plan allocation, marginal costs, storage, transfer, idle capacity and measured operating effort. If a required charge is unknown, the result is unknown. Keep local, GitHub or DIY where the result does not justify another provider. [Measurement](MEASUREMENT.md) · [Comparison and approval inputs](COMPOSER_BUILD_COMPARISON.md) · [Pricing][pricing]
 
+The [customer workload lessons](CUSTOMER_WORKLOADS.md) are the production brief for stronger episodes. Start with the real Maestro red CI run and its clean-main comparison. Keep the small fail/fix fixture as the onboarding replay.
+
 ## What to teach and film
 
 | Episode | Show on screen | What the viewer can do next |

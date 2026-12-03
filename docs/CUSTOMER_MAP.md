@@ -6,6 +6,8 @@ The first question is where the customer waits, retries or loses trust. Select o
 
 The [business strategy research](BUSINESS_STRATEGY.md) explains the operating model, pricing boundaries and hypotheses for how Depot wins. Use this map to turn that research into a customer conversation. A person running a build, an engineer recommending a change and the person approving spend may be three different people. In a small team they may be the same person.
 
+The [customer workload lessons](CUSTOMER_WORKLOADS.md) turn these roles and reports into day-to-day problems, decisions and tests. The first worked case uses the real Maestro PR and baseline diagnostics.
+
 ## Who might use, recommend and buy Depot?
 
 The roles, qualification signals and growth paths below are **inferences to test**, not disclosed customer contracts or Depot's accepted ideal customer profile. The product starting points follow the [public product catalogue](https://depot.dev/products); the customer evidence follows separately.
