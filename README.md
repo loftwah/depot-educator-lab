@@ -4,12 +4,13 @@ Dean Lofts's **independent, public-shareable interview and creative lab**. This 
 
 ## TL;DR — reviewing this for Depot?
 
-**[Start here: the work, the proof and the proposed role](docs/START_HERE.md).** Watch the existing films, inspect a runnable example, then discuss the audience, useful customer action and what success would look like. The local proof works; the new human recording, independent human replay and remote Depot run remain pending.
+**[Start here: the work, the proof and the proposed role](docs/START_HERE.md).** Watch the existing films, inspect a runnable example, then discuss the audience, useful customer action and what success would look like. The lab proof works locally and on the Depot trial. The human recording and independent human replay remain pending.
 
 - **Watch:** [the authoritative two-film index](https://composer.loftwah.com/articles/depot-agent-feedback-loop), with [portfolio limits](docs/PORTFOLIO.md).
 - **Try:** [the local proof](docs/P0_PROOF.md), with a direct command path and retained failure/fix evidence.
 - **Discuss:** [success from week one to five years](docs/SUCCESS_HORIZONS.md), [the 30/60/90 plan](docs/ROADMAP.md) and [working expectations](docs/WORKING_AGREEMENT.md).
 - **Understand the business:** [what Depot operates, who buys and how it could win](docs/BUSINESS_STRATEGY.md), with [customer evidence](docs/CUSTOMER_MAP.md) and a [copyable agent continuation](docs/AGENT_RESEARCH_HANDOFF.md).
+- **Use Depot with Maestro:** read the [trial, provider choices, costs and video guide](docs/DEPOT_AND_MAESTRO.md).
 - **Choose a product:** use the [field guide and five scenarios](docs/PRODUCT_FIELD_GUIDE.md), then inspect the [reproducible App Composer build comparison](docs/COMPOSER_BUILD_COMPARISON.md).
 
 **Suggested next action:** choose one developer problem and the first successful action the lesson should enable. The longer documents support that conversation; there is no need to read the entire lab first.
@@ -68,7 +69,7 @@ A job is queued at `0`, starts at `8` and finishes at `20`. **Elapsed time is 20
 | --- | --- | --- |
 | Local working-tree proof | [Actual starter receipt and retained logs](evidence/local-starter/receipt.json); repeatable fail–fix commands. | Synthetic correctness proof, not provider performance or signed attestation. |
 | Separate-agent reproduction | A second agent reproduced the local automated and manual paths in a fresh local clone of the copied fixture. | Same Linux machine; not an independent human or cross-platform result. |
-| Depot CI path | [Manual workflow](.depot/workflows/proof.yml), scoped to job `proof`, with documented run instructions. | **Remote unverified.** No automatic push/PR trigger; a workflow file is not a run receipt. |
+| Depot CI path | [Manual workflow](.depot/workflows/proof.yml), scoped to job `proof`, with documented run instructions. | [Trial receipt](evidence/depot-trial-20261204.json) records the remote fail and repair. The workflow has a manual trigger. |
 | 60–90-second uncut film | Capture plan and acceptance criteria in [P0_PROOF.md](docs/P0_PROOF.md). | **Pending.** No recorded human proof segment is claimed. |
 | Independent human replay | [Editable replay report](templates/replay-report.md). | **Pending.** Human comprehension and setup friction have not been measured. |
 | Editorial/readiness checks | Working local manifest validator; draft templates remain blocked for publication. | Checks cannot authenticate an owner, establish rights, verify a claim or publish anything. |

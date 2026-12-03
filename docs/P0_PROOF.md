@@ -1,6 +1,6 @@
 # P0: one working-tree proof
 
-**Local fixture verified; Depot remote unverified; human recording and independent human replay pending.** This starter implements the authorised local fallback. It does not imply a Depot account, paid allowance or remote execution.
+**Local fixture and Depot trial verified.** The [real trial receipt](../evidence/depot-trial-20261204.json) records one failed and one fixed Depot run from the same public commit. The human recording and independent human replay are pending.
 
 The fixture tests a small truth: total elapsed time includes queue time. Synthetic inputs represent 8 seconds waiting and 12 executing; expected elapsed time is 20. The one-line regression returns 12. Actual logs show that assertion failing; the example inputs are not measurements of Depot.
 
@@ -49,7 +49,7 @@ git diff --exit-code -- examples/working-tree-proof/app.py
 
 | Segment | On screen | Natural spoken guide |
 | --- | --- | --- |
-| 0–10 seconds | Dean / real desk, terminal with source label | “This is the check I want before I commit. This recording is local; I have not verified a Depot run.” |
+| 0–10 seconds | Dean / real desk, terminal with source label | “This is the check I want before I commit. This recording shows the local check. The linked receipt shows the Depot trial.” |
 | 10–25 seconds | Actual revision/runtime, baseline and one-line diff | “The fixture has eight seconds waiting and twelve running. These are synthetic teaching inputs.” |
 | 25–45 seconds | Same job fails on `12 != 20` | “I reported execution as elapsed. The test catches the missing queue time.” |
 | 45–65 seconds | Restore one line; same job passes | “No new commit and no different test. The smallest fix changes the result.” |
@@ -59,11 +59,11 @@ This is a pacing plan, not a claimed recording. Keep proof phone-legible, notifi
 
 Source video, clean master, transcript, SRT/VTT and artifact hash remain pending. AI may prepare captions, diagrams and alternate cuts after real capture; Dean approves exact output bytes. Existing Composer feedback/export limits are documented in [TRANSFER_AUDIT.md](TRANSFER_AUDIT.md); keep the master independent until long-cut support is proved.
 
-## Depot branch: prepared, not executed
+## Depot CI trial: failed then fixed
 
 The [official CLI reference](https://depot.dev/docs/cli/reference/depot-ci) documents local working-tree submission and one-job selection. A matching `actions/checkout` step applies the uploaded patch. The prepared workflow avoids `continue-on-error` and has only a manual trigger. [Official quickstart](https://depot.dev/docs/ci/quickstart). Documentation is not runtime verification.
 
-Before any cloud invocation, record owner approval for this exact repository, Depot organisation, allowed inputs, job/workflow hash, attempt limit, maximum spend/currency, expiry and stop condition. Confirm existing account/Code Access scope and billing behaviour without exposing credentials. **No authorisation or budget is supplied in this task; do not invoke Depot.** A subscription or trial is not a spending approval.
+Before any cloud invocation, record owner approval for this exact repository, Depot organisation, allowed inputs, job/workflow hash, attempt limit, maximum spend/currency, expiry and stop condition. Confirm existing account/Code Access scope and billing behaviour without exposing credentials. The observed pair ran under an explicitly requested free trial. New jobs must fit the owner’s current scope and budget. A trial does not approve paid use.
 
 After that gate is satisfied, check the actual installed CLI version and help. Do not silently install a different release, import secrets or grant broad access. The prepared command is:
 
@@ -100,7 +100,7 @@ The same evidence must work when a human runs the commands. Use the [independent
 - [x] Non-agent path and manual one-job Depot workflow prepared.
 - [ ] Actual human capture and transcript/captions with hashes.
 - [ ] Independent human replay and feedback on the lesson.
-- [ ] Authorised Depot run IDs, only if account/budget approval exists; otherwise remote unverified.
+- [x] Authorised Depot trial run IDs, with source and result in the [trial receipt](../evidence/depot-trial-20261204.json).
 - [ ] Owner approval of the exact film revision and destination before release.
 
 The routine two-minute delivery goal is measured separately from filming. It does not waive critical checks.

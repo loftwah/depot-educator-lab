@@ -1,0 +1,44 @@
+name: Maestro build qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: depot-ubuntu-24.04-arm-4
+    timeout-minutes: 6
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - name: Confirm pinned source and test the delivery contract
+        run: |
+          git rev-parse HEAD 'HEAD^{tree}'
+          sha256sum pnpm-lock.yaml
+          node --version
+          uname -sm
+          nproc
+          node --test tests/delivery-profile.test.mjs
+      - name: Install in an empty pnpm store
+        run: |
+          npm install --prefix "$RUNNER_TEMP/maestro-tools" --registry=https://registry.npmjs.org --no-audit --no-fund pnpm@12.25.1
+          echo "$RUNNER_TEMP/maestro-tools/node_modules/.bin" >> "$GITHUB_PATH"
+          store="$RUNNER_TEMP/maestro-store"
+          mkdir "$store"
+          time -p "$RUNNER_TEMP/maestro-tools/node_modules/.bin/pnpm" install --frozen-lockfile --store-dir "$store"
+      - name: Build and verify the Worker output
+        run: |
+          pnpm --version
+          time -p pnpm build
+          test -s dist/server/entry.mjs
+          test -d dist/client
+          test ! -e dist/server/.dev.vars
+          time -p pnpm check:publication
+          sha256sum dist/server/entry.mjs
