@@ -12,6 +12,8 @@ This is my **independent interview and creative lab**. It is public so you can r
 - **Here to try it.** Run a small local pass–fail–pass test with Python 3.11+ and Git, then inspect the receipt. [Run the lab proof](P0_PROOF.md#non-agent-quickstart).
 - **Reviewing the proposal.** See what a finished lesson includes and how the work would fit into a team. [Educational package](EDUCATIONAL_PACKAGE.md) · [How I would work with the team](EDUCATOR_STUDIO.md#my-work-operating-system).
 - **Understanding the business.** Read [what Depot operates, who buys and how it could win](BUSINESS_STRATEGY.md). The key interview question is which useful customer workload education should help people adopt first; internal priorities remain open.
+- **Evaluating Depot with Maestro:** start with [trial evidence, project boundaries and production topics](DEPOT_AND_MAESTRO.md).
+- **Choosing a product:** work through the [five field-guide scenarios](PRODUCT_FIELD_GUIDE.md#five-scenarios-to-try) or inspect the [pinned Composer build comparison](COMPOSER_BUILD_COMPARISON.md).
 
 ## Prompts to copy
 
@@ -54,8 +56,8 @@ I also want to develop the best version of the feedback, evidence and sharing wo
 | Available now | Still to establish |
 | --- | --- |
 | Two existing films and an authoritative portfolio index. | Their fit against Depot's editorial and production bar; no invented engagement or customer result. |
-| A runnable local fixture and retained pass–fail–pass evidence; separate-agent reproduction on the same Linux machine. | The new 60–90-second uncut human proof, an independent human replay and another-environment validation. |
-| A manually triggered, scoped Depot CI workflow and documented path. | An authorised real Depot run and receipt. **Remote execution remains unverified.** |
+| A runnable local fixture with pass–fail–pass evidence on Linux and macOS Arm. | The new 60–90-second uncut human proof and an independent human replay. |
+| A manually triggered Depot CI workflow and [verified remote trial runs](../evidence/depot-trial-20261204.json). | Repeated workload and cost comparisons. |
 | Editable briefs, decisions, manifests, standards and review commands. | A demonstrated team cadence, contributor experience and measured activation/repeat use. |
 
 Part One's fixture is local; official Depot footage is separate. Part Two contains real Composer Share footage and an illustrative PostHog/T3 Code-to-Cloudflare rollout. These do not establish a personal remote Depot run, a customer outcome or a universal speedup. [Full preparation status](PREP_STATUS.md)

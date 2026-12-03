@@ -10,6 +10,16 @@ This is Dean's proposed interview agenda. It is not a list of demands or a claim
 
 Business questions refreshed **2026/12/04 AEDT (Australia/Melbourne) / 2026/12/03 UTC**. The [business strategy research](BUSINESS_STRATEGY.md) and [customer map](CUSTOMER_MAP.md) provide public evidence and proposed interpretations; internal priorities remain questions for Depot.
 
+## The three questions that shape the first lesson
+
+“I see Depot operating the infrastructure behind builds, CI and agent execution. A team that can run its own infrastructure will still pay if the full feedback loop is more reliable or easier to operate at a cost it can justify. I'd take one recurring workload and show a developer how to get a result they can trust, then give the person championing it enough evidence to make the case internally. Where would you start?”
+
+1. **“Which customers would you most like the first piece to help? Who runs the job, who champions the change, and who signs off?”**
+2. **“What’s the first real job you’d have that customer bring, and what are they doing today?”**
+3. **“What would they actually do in Depot that you’d count as activation? How would you tell whether they kept using it?”**
+
+A scoped job with a retrievable, verified result is an example to discuss. Depot's actual event, unit (person, repository or organisation), cohort window and attribution remain open. Use the [field guide](PRODUCT_FIELD_GUIDE.md) to rehearse the choice and the [Composer build comparison](COMPOSER_BUILD_COMPARISON.md) to discuss a fair pilot. Capture any accepted answer in the existing private interview/Decisions workflow.
+
 ## The eight questions to prioritise
 
 | Priority | A natural question to ask | Why it matters | How the answer changes the plan |

@@ -182,6 +182,8 @@ Use the [prioritised eight questions](QUESTIONS_FOR_DEPOT.md#the-eight-questions
 
 **Natural opening:** “I work best when the expected result, the boundaries and the feedback are clear. I'd like to agree what success looks like, then make the trade-offs visible as I work.”
 
+For a short business conversation, take the [three questions that shape the first lesson](QUESTIONS_FOR_DEPOT.md#the-three-questions-that-shape-the-first-lesson). Pick the segment, the customer's first workload, then the actual event Depot would count. Bring a worked [product-choice scenario](PRODUCT_FIELD_GUIDE.md#five-scenarios-to-try) or the [build comparison](COMPOSER_BUILD_COMPARISON.md) if it helps ground the discussion. The local builds qualify the exercise. The interview still owns the customer priority and definition of activation.
+
 ## Practice review
 
 Keep each answer to one claim, one concrete example and one next action. After a rehearsal, score **0–2** for each: directly answered the question; accurate evidence boundary; natural voice; useful follow-up. Record the question, answer revision, reviewer feedback and next practice. The score is coaching, not a hiring prediction.

@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "record_type": "maestro-diagnostic-baseline-comparison",
+  "repository": "https://github.com/loftwah/app-composer",
+  "pull_request": 1825,
+  "command": "pnpm check",
+  "source": {
+    "local_main_commit": "9859c20755c8922d4bf1ea47cea2044f79e0996a",
+    "depot_pr_commit": "34b1c854e1eaede289b398d880fb56e6a497e975",
+    "depot_run_id": "cqm0zb5wcp"
+  },
+  "log_sha256": {
+    "local_main": "10ebc5c913c1565ed7d574d6d13215051e5ed590594db909fdcf9753799f5a9e",
+    "depot_pr": "db789047516a815bf425ff858a025720ae4100f8f7b4a57e9ab496b04443e34a"
+  },
+  "matcher": "Multiset of relative source path, TypeScript line, column and diagnostic code. Full diagnostic text and environment timings are outside this comparison.",
+  "summary": {
+    "baseline_errors": 33,
+    "pr_errors": 33,
+    "matched": 33,
+    "pr_only": 0,
+    "baseline_only": 0
+  },
+  "matched_diagnostics": [
+    {
+      "file": "benchmarks/animate-01/source/remotion/index.tsx",
+      "line": 5,
+      "column": 8,
+      "code": "TS2307",
+      "count": 1
+    },
+    {
+      "file": "src/lib/command-centre.ts",
+      "line": 441,
+      "column": 37,
+      "code": "TS2304",
+      "count": 1
+    },
+    {
+      "file": "src/lib/command-centre.ts",
+      "line": 442,
+      "column": 28,
+      "code": "TS7006",
+      "count": 1
+    },
+    {
+      "file": "src/lib/command-centre.ts",
+      "line": 450,
+      "column": 39,
+      "code": "TS2304",
+      "count": 1
+    },
+    {
+      "file": "src/lib/command-centre.ts",
+      "line": 458,
+      "column": 59,
+      "code": "TS2304",
+      "count": 1
+    },
+    {
+      "file": "src/lib/command-centre.ts",
+      "line": 459,
+      "column": 34,
+      "code": "TS2304",
+      "count": 1
+    },
+    {
+      "file": "src/lib/command-centre.ts",
+      "line": 550,
+      "column": 57,
+      "code": "TS2304",
+      "count": 1
+    },
+    {
+      "file": "src/lib/command-centre.ts",
+      "line": 1630,
+      "column": 3,
+      "code": "TS2322",
+      "count": 1
+    },
+    {
+      "file": "src/pages/media-studio.astro",
+      "line": 6,
+      "column": 10,
+      "code": "TS2305",
+      "count": 1
+    },
+    {
+      "file": "src/pages/media-studio.astro",
+      "line": 6,
+      "column": 56,
+      "code": "TS2305",
+      "count": 1
+    },
+    {
+      "file": "src/pages/media-studio/tutorial.astro",
+      "line": 6,
+      "column": 10,
+      "code": "TS2305",
+      "count": 1
+    },
+    {
+      "file": "src/pages/media-studio/tutorial.astro",
+      "line": 6,
+      "column": 56,
+      "code": "TS2305",
+      "count": 1
+    },
+    {
+      "file": "src/pages/media-studio/watch/[name].ts",
+      "line": 153,
+      "column": 23,
+      "code": "TS2345",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 376,
+      "column": 38,
+      "code": "TS7053",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 376,
+      "column": 66,
+      "code": "TS7053",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 403,
+      "column": 64,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 403,
+      "column": 73,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 414,
+      "column": 50,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 414,
+      "column": 54,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 414,
+      "column": 68,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 422,
+      "column": 34,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 422,
+      "column": 41,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 422,
+      "column": 52,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 449,
+      "column": 45,
+      "code": "TS7006",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 449,
+      "column": 49,
+      "code": "TS7006",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 456,
+      "column": 33,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 456,
+      "column": 42,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 456,
+      "column": 51,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 484,
+      "column": 46,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 484,
+      "column": 53,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 484,
+      "column": 58,
+      "code": "TS7031",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/composer-priority-panel.tsx",
+      "line": 507,
+      "column": 59,
+      "code": "TS7053",
+      "count": 1
+    },
+    {
+      "file": "src/plugins/decisions-admin.tsx",
+      "line": 523,
+      "column": 9,
+      "code": "TS2322",
+      "count": 1
+    }
+  ],
+  "limits": [
+    "The original check failed on both revisions. This receipt is a diagnostic comparison, not a passing check.",
+    "The local baseline and Depot PR were run in different environments. This is not a speed comparison.",
+    "Only repository-relative locations and codes are retained in the public summary."
+  ]
+}

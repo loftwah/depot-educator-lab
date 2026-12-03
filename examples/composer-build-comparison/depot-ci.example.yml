@@ -1,0 +1,71 @@
+# Review this dormant example with the approved evaluation account before registration.
+name: App Composer build economics pilot
+on:
+  workflow_dispatch:
+    inputs:
+      cache_key:
+        description: "New per pair; reuse it only for that pair's warm attempt"
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: educator-composer-comparison
+  cancel-in-progress: false
+jobs:
+  composer-build:
+    runs-on: depot-ubuntu-24.04-arm-4
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.14.0'
+          package-manager-cache: false
+      - uses: depot/cache-mount@6e6bb5ffc3bcd12e286be023988e465996853071 # v1
+        with:
+          name: educator-composer-economics-public-pnpm
+          path: /mnt/educator-composer-cache
+      - name: Download the pinned public source and exact pnpm
+        shell: bash
+        run: |
+          revision=f59f89b0f442184ad00fb5dc2ae99e48fa4ccf1a
+          git init --bare --initial-branch=pilot "$RUNNER_TEMP/composer-source"
+          time -p git -C "$RUNNER_TEMP/composer-source" fetch --depth 1 \
+            https://github.com/loftwah/app-composer.git "$revision:refs/heads/pilot"
+          npm install --prefix "$RUNNER_TEMP/composer-tools" --no-audit --no-fund \
+            --registry=https://registry.npmjs.org pnpm@12.25.1
+      - name: Run the checked build
+        shell: bash
+        env:
+          STUDY_CACHE_KEY: ${{ inputs.cache_key }}
+        run: |
+          [[ "$STUDY_CACHE_KEY" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] || exit 2
+          store_root=/mnt/educator-composer-cache/linux-arm64-node26.14.0-pnpm12.25.1-lock-4bdda321
+          mkdir "$RUNNER_TEMP/composer-home"
+          env -i PATH="$RUNNER_TEMP/composer-tools/node_modules/.bin:$PATH" \
+            HOME="$RUNNER_TEMP/composer-home" TMPDIR="$RUNNER_TEMP" \
+            bash examples/composer-build-comparison/run.sh \
+            "$RUNNER_TEMP/composer-source" "$store_root/$STUDY_CACHE_KEY" "$RUNNER_TEMP/composer-receipt"
+      - name: Return public preflight evidence in the job log
+        if: always()
+        shell: bash
+        run: |
+          receipt="$RUNNER_TEMP/composer-receipt"
+          if [[ -d "$receipt" ]]; then
+            for entry in inputs.txt exits.tsv checkout.time install.time build.time verify.time elapsed.time; do
+              if [[ -f "$receipt/$entry" ]]; then
+                printf '\n%s\n' "$entry"
+                cat "$receipt/$entry"
+              fi
+            done
+            if [[ -f "$receipt/install.log" ]]; then
+              grep -E '(Progress:.*done|Packages:)' "$receipt/install.log" || true
+            fi
+            if [[ -f "$receipt/verify.log" ]]; then
+              grep -E '(Publication guard passed|dist/server/entry.mjs)' "$receipt/verify.log" || true
+            fi
+            sha256sum "$receipt/"*.log
+          fi
