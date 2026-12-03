@@ -89,10 +89,12 @@
   "editorialCopyReview": {
     "requiredBeforeSharing": "new or revised reader-facing Depot copy and scripts",
     "detector": "Pangram",
+    "maximumCombinedAiFraction": 0.2,
     "inputsRequireServiceClearance": true,
-    "record": ["copyRevision", "detectorModel", "observedResult", "editorialDecision"],
-    "aiGeneratedResultRoutesToEditorialOwner": true,
-    "scanAgainAfterCopyChanges": true
+    "record": ["copyRevision", "inputSha256", "detectorModel", "aiGeneratedFraction", "aiAssistedFraction", "observedResult", "editorialDecision"],
+    "aboveLimitOrUnverifiedRoutesToEditorialOwner": true,
+    "scanAgainAfterCopyChanges": true,
+    "publishedRevisionReadBackRequired": true
   },
   "authority": {
     "approvalBinds": ["actor", "capability", "scope", "exactRevision", "destination", "environment", "expiresAt", "budgetWhenRelevant"],

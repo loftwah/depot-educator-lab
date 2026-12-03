@@ -37,7 +37,7 @@ Use this Markdown as a human and agent handoff. The [episode manifest](episode-m
 - Source (commit, input hash, commands or UI steps, versions, result, limits):
 - Proof and independent replay receipts (replay type, environment, help, result):
 - Approved AI use and asset provenance:
-- Pangram copy review (copy or script revision, model, result, editor's decision):
+- Pangram copy review (copy revision, text hash, model, generated share, assisted share, editor's decision):
 - Original feedback / timecode / reviewed revision / response and corrected revision:
 - Blockers / owner / due date / next action:
 
@@ -47,11 +47,11 @@ Record reviewer, time, exact revision, result and evidence for each check. Recor
 
 - [ ] Technical evidence and claim limits checked.
 - [ ] Editorial clarity, reader-specific next actions, sources and disclosures checked. Open each promised path and check any copyable prompt against its actual prerequisites and result.
-- [ ] Pangram result recorded for the public-facing copy or script, and the editor has resolved any AI-generated result before sharing.
+- [ ] Pangram verified 20% or less combined AI-generated and AI-assisted on the full public copy or script. The editor has recorded the result before sharing.
 - [ ] Accessibility checked in the actual applicable format.
 - [ ] Security, assets, rights and permissions checked or routed to their owner.
 - [ ] **Ready for review** — candidate and review request linked.
 - [ ] **Approved** — human decisions linked to exact bytes; release authority recorded separately.
 - [ ] **Published** — authorised destination, URL or platform ID, revision and receipt recorded. For agreed internal-only work, record the accepted handoff and mark public publication N/A.
-- [ ] **Verified** — intended viewer or recipient path checked; outcome, gaps, maintainer and review date recorded.
+- [ ] **Verified** — intended viewer or recipient path checked, published copy matched to the scanned revision, and outcome, gaps, maintainer and review date recorded.
 - [ ] **Evaluated** — actual outcome and denominator, producer/engineer/reviewer time and actual tool cost or unknown recorded, with continue/change/stop decision.
