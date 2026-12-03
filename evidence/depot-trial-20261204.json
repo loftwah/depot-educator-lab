@@ -104,5 +104,11 @@
     "The Maestro qualification is a single cold-store remote observation. Checkout and tool bootstrap are outside the measured install command.",
     "Hosted DIY timing, matched hardware, pricing, remote warm/invalidated samples and end-to-end comparative results remain unverified.",
     "Logs are retained locally; hashes identify their bytes. No authenticated dashboard URL, credential or organisation identifier is published here."
-  ]
+  ],
+  "provider_usage_after": {
+    "period_start": "2026-12-01T00:00:00Z",
+    "period_end": "2027-01-01T00:00:00Z",
+    "organization_sandbox_minutes": 2,
+    "measure": "whole account-period sandbox minutes; per-run allocation and charge unknown"
+  }
 }

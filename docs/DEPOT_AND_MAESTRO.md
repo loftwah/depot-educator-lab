@@ -10,7 +10,7 @@ The [trial receipt](../evidence/depot-trial-20261204.json) records two real Depo
 | --- | --- |
 | Lab failed, then passed against the same checked-out commit | The scoped CI job ran, received the intended patch, and reproduced a useful result before commit. |
 | Maestro passed five contract tests, installed 685 packages from the registry, built a Worker bundle and passed the publication guard | A real public Maestro workload fits Depot CI on Linux Arm. The job used a build-only path without a production deploy. |
-| The signed-in dashboard showed a seven-day trial, and the plugin's period aggregate gave no numeric counters on the first read | The observation establishes trial access. Consumption allocation and recurring costs need measured usage or billing records. |
+| The signed-in dashboard showed a seven-day trial, and a later plugin read reported two whole sandbox minutes for the account period | The aggregate includes the account's sandbox work. It does not allocate consumption or a charge to these three attempts. |
 
 ## Check provider or release destination?
 
