@@ -18,7 +18,8 @@ from uuid import uuid4
 
 LAB = Path(__file__).resolve().parent
 NAMESPACE = "delivery-lab"
-K3S = "docker.io/rancher/k3s:v1.36.2-k3s1@sha256:6a47cea22c4b834d4ba72c89d291696b79ebe406251f90b446e4dff03513dd87"
+K3S_RELEASE = "v1.36.7"
+K3S = f"docker.io/rancher/k3s:{K3S_RELEASE}-k3s1@sha256:554a006738a9a290295ac4bcd3c14ec850e75da3bec7b112da4131d5f9ab202f"
 REGISTRY = "docker.io/library/registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373"
 
 
@@ -34,6 +35,20 @@ def call(*args, timeout=120, check=True, stdin=None):
 def require(condition, detail):
     if not condition:
         raise RuntimeError(detail)
+
+
+def require_compatible_client(client, server):
+    versions = [re.match(r"^v(\d+)\.(\d+)\.", version) for version in (client, server)]
+    if all(versions):
+        (client_major, client_minor), (server_major, server_minor) = (
+            tuple(map(int, version.groups())) for version in versions
+        )
+        if client_major == server_major and abs(client_minor - server_minor) <= 1:
+            return
+    raise RuntimeError(
+        f"kubectl {client} is outside the supported version range for Kubernetes {server}. "
+        "Put a kubectl within one minor of the server on PATH and run kubectl version --client."
+    )
 
 
 def source_hash():
@@ -84,6 +99,9 @@ def stop(process):
 
 
 def rehearse(temp):
+    client = json.loads(call("kubectl", "version", "--client", "-o", "json").stdout)
+    client_version = client["clientVersion"]["gitVersion"]
+    require_compatible_client(client_version, K3S_RELEASE)
     context = call("docker", "context", "show").stdout.strip()
     check = call("docker", "context", "inspect", context, "--format", "{{.Endpoints.docker.Host}}")
     docker_host = os.environ.get("DOCKER_HOST") or check.stdout.strip()
@@ -127,6 +145,7 @@ def rehearse(temp):
         )
         kubeconfig.write_text(call("k3d", "kubeconfig", "get", cluster).stdout)
         server = json.loads(kube("version", "-o", "json").stdout)["serverVersion"]["gitVersion"]
+        require_compatible_client(client_version, server)
         print(f"Local cluster ready ({server})", flush=True)
 
         images = {}
@@ -233,6 +252,9 @@ def rehearse(temp):
             "observed_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "scope": "local k3d and synthetic data",
             "kubernetes": server,
+            "kubectl": client_version,
+            "k3s_image": K3S,
+            "rehearsal_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "docker_server": call("docker", "version", "--format", "{{.Server.Version}}").stdout.strip(),
             "source_inputs_sha256": source_hash(),
             "ready_digest": images["ready"].split("@")[1],
