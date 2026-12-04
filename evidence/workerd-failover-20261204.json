@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "owner": "loftwah/depot-educator-lab",
+  "sourceBase": "4398c2a",
+  "environment": {
+    "host": "macOS arm64",
+    "workerd": "1.20261202.1",
+    "depotCli": "2.103.36",
+    "objectStore": "RustFS 1.0.7",
+    "k3d": "5.8.3",
+    "k3s": "v1.31.5+k3s1",
+    "kubectlClientMinor": "1.33"
+  },
+  "depot": {
+    "buildId": "532xt6vmdv",
+    "status": "finished",
+    "durationSeconds": 26,
+    "platform": "linux/arm64",
+    "ociDigest": "sha256:ec6e5bf0b2ce87dcce451b7bb4a55ef13838c61008480311a023a9204e30cc16",
+    "imageConfigDigest": "sha256:2ee905517ee2b96f47e56b4eba45de534b75674bcafa3709a94c9f7a880b9388",
+    "billedAmount": null,
+    "buildInputsSha256": {
+      ".dockerignore": "484217c9fe4d29e0a80498e5c5a5e8a60892192d7c9ea9bcc1ddff0967caa6c0",
+      "Dockerfile": "63514b1862f4bb895ed2beb32c2d7a918c7064ccb26b78d84cecc169071aa865",
+      "app/panel.mjs": "9128b38e2d8d3a26bebf18762bae329dc8cc4951160ad0da0d76e53ae8935efb",
+      "app/worker.mjs": "c61a62c524a6a9658c5b0fff63244ea9fa022ed66b4bed2d384bdf37470d2550",
+      "app/wrangler.json": "b527944c04fe3126fcffc6b1c8a9839123b098798712b226043d0b52220e85dc"
+    }
+  },
+  "depotImageRuns": {
+    "dockerSigkill": [
+      {
+        "event": "first-replica",
+        "id": "release-film-4148",
+        "saved": [
+          {
+            "step": "intake",
+            "sequence": 1
+          },
+          {
+            "step": "build",
+            "sequence": 2
+          }
+        ]
+      },
+      {
+        "event": "killed",
+        "signal": "SIGKILL",
+        "container": "durable-job-lab-24103-first-1"
+      },
+      {
+        "event": "recovered",
+        "seconds": 19.1,
+        "id": "release-film-4148",
+        "saved": [
+          {
+            "step": "intake",
+            "sequence": 1
+          },
+          {
+            "step": "build",
+            "sequence": 2
+          }
+        ]
+      },
+      {
+        "event": "duplicate-completion",
+        "id": "release-film-4148",
+        "checkpoint": {
+          "step": "complete",
+          "sequence": 4
+        },
+        "saved": [
+          {
+            "step": "intake",
+            "sequence": 1
+          },
+          {
+            "step": "build",
+            "sequence": 2
+          },
+          {
+            "step": "inspect",
+            "sequence": 3
+          },
+          {
+            "step": "complete",
+            "sequence": 4
+          }
+        ],
+        "replayed": true
+      }
+    ],
+    "k3dForceDelete": {
+      "environment": {
+        "replicas": [
+          "worker-7df8575655-rdpm7",
+          "worker-7df8575655-xxf4f"
+        ],
+        "imageIDs": [
+          "sha256:2ee905517ee2b96f47e56b4eba45de534b75674bcafa3709a94c9f7a880b9388",
+          "sha256:2ee905517ee2b96f47e56b4eba45de534b75674bcafa3709a94c9f7a880b9388"
+        ],
+        "k3s": "v1.31.5+k3s1"
+      },
+      "observations": [
+        {
+          "event": "before-stop",
+          "id": "release-e19dc4fa7d",
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            }
+          ]
+        },
+        {
+          "event": "recovered",
+          "id": "release-e19dc4fa7d",
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            }
+          ],
+          "elapsedSeconds": 1.55,
+          "unavailableReads": {
+            "no-response": 1
+          }
+        },
+        {
+          "event": "complete",
+          "id": "release-e19dc4fa7d",
+          "checkpoint": {
+            "step": "complete",
+            "sequence": 4
+          },
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            },
+            {
+              "step": "inspect",
+              "sequence": 3
+            },
+            {
+              "step": "complete",
+              "sequence": 4
+            }
+          ],
+          "replayed": true,
+          "outOfOrderStatus": 409
+        }
+      ]
+    }
+  },
+  "reviewedLocalRebuild": {
+    "sourceInputsSha256": {
+      ".dockerignore": "484217c9fe4d29e0a80498e5c5a5e8a60892192d7c9ea9bcc1ddff0967caa6c0",
+      "Dockerfile": "63514b1862f4bb895ed2beb32c2d7a918c7064ccb26b78d84cecc169071aa865",
+      "app/panel.mjs": "df203acab7ebecbc193da869ae7d1af2cfec20fcc48d01e4b65efbd00403127f",
+      "app/worker.mjs": "c61a62c524a6a9658c5b0fff63244ea9fa022ed66b4bed2d384bdf37470d2550",
+      "app/wrangler.json": "b527944c04fe3126fcffc6b1c8a9839123b098798712b226043d0b52220e85dc",
+      "compose.yaml": "5709ec2665ad4a957d918a2196ecb8b11358a52f302e29f49f2409338f050bf0",
+      "kubernetes.yaml": "b5ac40f57593a0eb072e37b58511bb1258928b0fb62382c426b85b4cd771e07e",
+      "probe.py": "9324654f431b607158e6466a76e6bb91a535c946dd08ecfe65b5c3d38e80f480"
+    },
+    "dockerSigkill": [
+      {
+        "event": "before-stop",
+        "id": "release-52aa1cce56",
+        "saved": [
+          {
+            "step": "intake",
+            "sequence": 1
+          },
+          {
+            "step": "build",
+            "sequence": 2
+          }
+        ]
+      },
+      {
+        "event": "recovered",
+        "id": "release-52aa1cce56",
+        "saved": [
+          {
+            "step": "intake",
+            "sequence": 1
+          },
+          {
+            "step": "build",
+            "sequence": 2
+          }
+        ],
+        "elapsedSeconds": 20.18,
+        "unavailableReads": {
+          "no-response": 48
+        }
+      },
+      {
+        "event": "complete",
+        "id": "release-52aa1cce56",
+        "checkpoint": {
+          "step": "complete",
+          "sequence": 4
+        },
+        "saved": [
+          {
+            "step": "intake",
+            "sequence": 1
+          },
+          {
+            "step": "build",
+            "sequence": 2
+          },
+          {
+            "step": "inspect",
+            "sequence": 3
+          },
+          {
+            "step": "complete",
+            "sequence": 4
+          }
+        ],
+        "replayed": true,
+        "outOfOrderStatus": 409
+      }
+    ],
+    "browser": {
+      "viewportWidth": 390,
+      "invalidJobIdBlocked": true,
+      "uncertainSaveReconciled": true
+    },
+    "k3dForceDelete": {
+      "environment": {
+        "replicas": [
+          "worker-954fc8f49-dcs8l",
+          "worker-954fc8f49-vvj4x"
+        ],
+        "imageIDs": [
+          "sha256:b56a5fba4b19f76665025e0b5a151cf28376101661dba9fbf6bc73e478afec17",
+          "sha256:b56a5fba4b19f76665025e0b5a151cf28376101661dba9fbf6bc73e478afec17"
+        ],
+        "k3s": "v1.31.5+k3s1"
+      },
+      "observations": [
+        {
+          "event": "before-stop",
+          "id": "release-462745aef6",
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            }
+          ]
+        },
+        {
+          "event": "recovered",
+          "id": "release-462745aef6",
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            }
+          ],
+          "elapsedSeconds": 8.85,
+          "unavailableReads": {
+            "no-response": 1
+          }
+        },
+        {
+          "event": "complete",
+          "id": "release-462745aef6",
+          "checkpoint": {
+            "step": "complete",
+            "sequence": 4
+          },
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            },
+            {
+              "step": "inspect",
+              "sequence": 3
+            },
+            {
+              "step": "complete",
+              "sequence": 4
+            }
+          ],
+          "replayed": true,
+          "outOfOrderStatus": 409
+        }
+      ]
+    },
+    "k3dImageImport": {
+      "provenance": false,
+      "contentVerified": "25/25 blobs"
+    }
+  },
+  "limitations": {
+    "singlePhysicalHost": true,
+    "providerKubernetesVerified": false,
+    "independentLearnerReplay": false,
+    "timingsComparableAsBenchmark": false,
+    "kubectlVersionSkewWarning": true
+  }
+}
