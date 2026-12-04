@@ -1,0 +1,1 @@
+pair,lane,run_id,workload,input_sha256,command_sha256,arch,vcpu,memory_mib,region,cache_state,queue_seconds,execution_seconds,elapsed_seconds,outcome,cost_usd,evidence
