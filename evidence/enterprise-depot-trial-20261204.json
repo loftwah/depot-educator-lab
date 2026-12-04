@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_enterprise_trial",
+  "source": {
+    "repository": "loftwah/depot-educator-lab",
+    "sha": "7e453d2956a2113299b64070b5e01a6d6654f709",
+    "path": "examples/enterprise-delivery"
+  },
+  "status": "verified_with_scope_limits",
+  "tools": {
+    "depot_cli": "2.103.36",
+    "docker": "29.8.2",
+    "docker_buildx": "0.37.2"
+  },
+  "hosted_ci": {
+    "run_id": "lnr5j0nhxb",
+    "workflow_id": "t21k82vmqn",
+    "attempt_id": "2wwzmmtzp0",
+    "workflow_file": ".depot/workflows/enterprise-spring.yml",
+    "status": "finished",
+    "created_at": "2026-12-04T11:55:35Z",
+    "started_at": "2026-12-04T11:55:36Z",
+    "finished_at": "2026-12-04T11:55:59Z",
+    "queue_seconds_from_api_timestamps": 1,
+    "running_seconds_from_api_timestamps": 23,
+    "maven": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "log_sha256": "6a595d86e3d2a41ed3537b4b9c47433187e680cb67fe5c74de14f7022d90cdb1"
+  },
+  "build_and_load": {
+    "comparison": "service-envelope; native ARM64 Mac OrbStack versus Depot region us-east-1, different compute and network",
+    "local_configured_docker_cpus": 14,
+    "depot_builder_configured_cpus": 16,
+    "depot_builder_configured_memory_gib": 32,
+    "operation": "build the final image from the same frozen context for each pair; load into the same local Docker daemon; separately probe the image",
+    "cache_bypass": "No layer cache and unique Maven mount; base layer storage could already contain identical blobs.",
+    "warm": "Same source twice or more; the intended Maven layer shows CACHED in both routes.",
+    "application_edit": "Each pair adds a distinct comment to application.properties to rerun the Maven stage without changing the API.",
+    "first_pair_order": [
+      "local",
+      "depot"
+    ],
+    "order": "alternated by pair",
+    "summary": [
+      {
+        "condition": "cache-bypass",
+        "pairs": 1,
+        "median_build_and_load_s": {
+          "local_orbstack": 29.702,
+          "depot": 44.335
+        }
+      },
+      {
+        "condition": "warm",
+        "pairs": 3,
+        "median_build_and_load_s": {
+          "local_orbstack": 0.498,
+          "depot": 13.001
+        }
+      },
+      {
+        "condition": "application-edit",
+        "pairs": 2,
+        "median_build_and_load_s": {
+          "local_orbstack": 4.462,
+          "depot": 25.297
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:7443ac5c961147912ed7c085f654566334404a2c83a32668f7efef35f9e8fa06",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 29.702,
+        "build_finished_at": "2026-12-04T11:58:06.203989+00:00",
+        "condition": "cache-bypass",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "local",
+        "log_sha256": "2c7ff6bb1b94fcdc77439a3a9cf0d12ede37edf323753c4a98bb44ee0a90d95c",
+        "pair": 1,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:57:36.497848+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 31.804
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:8d9466ccf8bf3c3ae396d1f71092c005d4d5f644a2a632c7ef4243b13c34636e",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 44.335,
+        "build_finished_at": "2026-12-04T11:58:52.708055+00:00",
+        "condition": "cache-bypass",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "depot",
+        "log_sha256": "8a3026bb05d483d169f0f15e05213689e96787b87bbf77ea9dd7c9eaea59a248",
+        "pair": 1,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:58:08.396820+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 46.306,
+        "provider_build_id": "3nwzz3bt2c"
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:8d9466ccf8bf3c3ae396d1f71092c005d4d5f644a2a632c7ef4243b13c34636e",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 12.706,
+        "build_finished_at": "2026-12-04T11:59:07.416176+00:00",
+        "condition": "warm",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "depot",
+        "log_sha256": "f6f77d2c17e0867de61b6403bdca2eb5bb2b65658a6c086172949c79df7b6c5d",
+        "pair": 2,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:58:54.710587+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 14.473,
+        "provider_build_id": "f6nt6wk8xx"
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:7443ac5c961147912ed7c085f654566334404a2c83a32668f7efef35f9e8fa06",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 0.499,
+        "build_finished_at": "2026-12-04T11:59:09.705517+00:00",
+        "condition": "warm",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "local",
+        "log_sha256": "c3893376067fd9b835f044448c292ab1debfe7ec963a62af219757740fcc8fd0",
+        "pair": 2,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:59:09.204998+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 2.157
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:7443ac5c961147912ed7c085f654566334404a2c83a32668f7efef35f9e8fa06",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 0.44,
+        "build_finished_at": "2026-12-04T11:59:11.843879+00:00",
+        "condition": "warm",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "local",
+        "log_sha256": "ce38164c0b281af5faf0949813c6dff0a3fddb16d364861b64f7cd523a572fcb",
+        "pair": 3,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:59:11.402515+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 2.126
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:8d9466ccf8bf3c3ae396d1f71092c005d4d5f644a2a632c7ef4243b13c34636e",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 13.351,
+        "build_finished_at": "2026-12-04T11:59:26.917307+00:00",
+        "condition": "warm",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "depot",
+        "log_sha256": "981a32d29975afef3b4abd98a873d169ae90e9527e272db26e19460214b024a9",
+        "pair": 3,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:59:13.565775+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 15.053,
+        "provider_build_id": "rvdlf0b798"
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:8d9466ccf8bf3c3ae396d1f71092c005d4d5f644a2a632c7ef4243b13c34636e",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 13.001,
+        "build_finished_at": "2026-12-04T11:59:41.645335+00:00",
+        "condition": "warm",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "depot",
+        "log_sha256": "fe67ae5bfdd3737d597136e085d9fe65279543c0562534ccf50d25198cd62628",
+        "pair": 4,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:59:28.643267+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 14.744,
+        "provider_build_id": "0l47rfj7b8"
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:7443ac5c961147912ed7c085f654566334404a2c83a32668f7efef35f9e8fa06",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 0.498,
+        "build_finished_at": "2026-12-04T11:59:43.910047+00:00",
+        "condition": "warm",
+        "input_sha256": "1c07a1c293c8944c8c5b7e3942a2042ed432654b3ed7bae462b191e4e178ea2e",
+        "lane": "local",
+        "log_sha256": "4c1f6731c636473652a9d1fe598437d2d717660ba855099dbf6d0feed6d1ee17",
+        "pair": 4,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:59:43.410527+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 2.192
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:57ebed98f5aa5175f236d0729b02cd2071cc03250b6c1178fc98d7c43604f17e",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 4.475,
+        "build_finished_at": "2026-12-04T11:59:50.113814+00:00",
+        "condition": "application-edit",
+        "input_sha256": "5d9800ff8d2fbdef24b381b8b61d56f57643022e16478b48376120f78b1dd159",
+        "lane": "local",
+        "log_sha256": "da51d078dd60c727de7d202adc896b4f96d2cd0cc9aea1b95cd56e306baf9b91",
+        "pair": 5,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:59:45.637606+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 6.175
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:9385c7556e1747b219ef6a54d245f45559350a134f35b528a2d220a357bc079b",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 25.444,
+        "build_finished_at": "2026-12-04T12:00:17.300962+00:00",
+        "condition": "application-edit",
+        "input_sha256": "5d9800ff8d2fbdef24b381b8b61d56f57643022e16478b48376120f78b1dd159",
+        "lane": "depot",
+        "log_sha256": "dba4b51c03cbb9616f62e0b27fc1d49a84cfa34c2c2653e035664924218d7546",
+        "pair": 5,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T11:59:51.855376+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 27.225,
+        "provider_build_id": "dgjtpzts7c"
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:e0dfb2a4bec063cb9483a5d9ce714dac6132245c4a30d6a09b1b826eb983ba17",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 25.151,
+        "build_finished_at": "2026-12-04T12:00:44.256331+00:00",
+        "condition": "application-edit",
+        "input_sha256": "6b738334e015fa3628268fa21f3fe0eb5d7fa1833528ce71714f6dfe302607cc",
+        "lane": "depot",
+        "log_sha256": "48265df36b6891036904cc9e774c6c1c64a59f7a33ac550ff071d6c835959d3e",
+        "pair": 6,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T12:00:19.104190+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 26.927,
+        "provider_build_id": "dkmm435hbz"
+      },
+      {
+        "acceptance": {
+          "architecture": "linux/arm64",
+          "image_id": "sha256:1b1b5fc0382488280a9d0a52925d728acb5fc32149f69a115a5633da0e52448a",
+          "known_request": 200,
+          "readiness": 200,
+          "unknown_request": 404
+        },
+        "build_and_load_s": 4.448,
+        "build_finished_at": "2026-12-04T12:00:50.506966+00:00",
+        "condition": "application-edit",
+        "input_sha256": "6b738334e015fa3628268fa21f3fe0eb5d7fa1833528ce71714f6dfe302607cc",
+        "lane": "local",
+        "log_sha256": "d033162347534659a20ef709174a655870545897b2ee02e1bebbfd4fb1301a54",
+        "pair": 6,
+        "source": "7e453d2956a2113299b64070b5e01a6d6654f709",
+        "started_at": "2026-12-04T12:00:46.056354+00:00",
+        "status": "verified",
+        "wall_to_verified_s": 6.144
+      }
+    ],
+    "cost_usd": null
+  },
+  "multiarch": {
+    "provider_build_id": "c6tb6cst7r",
+    "oci_index": "sha256:d3aedb6bc9c048808fc9c6b89c4a4af398d278eee1456a9b829da9956b3265cb",
+    "output": "Depot trial registry via depot build --save",
+    "local_platform_filtered_image_ids": {
+      "linux/amd64": "sha256:7029b51691e0add68f294fff015c64e3765fa074fe261c5dcd09b45e851b4518",
+      "linux/arm64": "sha256:8d9466ccf8bf3c3ae396d1f71092c005d4d5f644a2a632c7ef4243b13c34636e"
+    },
+    "verification": "Pulled the complete index and inspected each platform explicitly on Docker 29.8.2.",
+    "log_sha256": "ff6cf29cf78b9c3849c2ee6013dca293bb8a8dff4894b2c5c6bdd016cf929386"
+  },
+  "limits": [
+    "Trial allowance. No invoice or attributable monetary cost established.",
+    "Six small-sample pairs. No p95 or equivalent hardware latency claim.",
+    "No matched cloud-to-cloud test or private enterprise integration proof.",
+    "Spring BuildKit acceptance checked known and unknown requests and readiness. AMD64 output received platform inspection only.",
+    "Local tagged test outputs and containers removed; Depot logs show trial build outputs retained in its registry.",
+    "Raw operational logs and dashboard captures retained privately."
+  ]
+}
