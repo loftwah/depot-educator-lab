@@ -1,0 +1,296 @@
+[
+  {
+    "id": "metal",
+    "title": "Native build infrastructure",
+    "pattern": "blog/announcing-depot-metal",
+    "level": "planned",
+    "issue": 49,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "review",
+    "title": "Review Agents and finding review",
+    "pattern": "docs/(review-agents/|cli/reference/agent-checks)",
+    "level": "reference",
+    "issue": 11,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "managed-agents",
+    "title": "Managed Agents, provider setup and MCP",
+    "pattern": "(docs/managed-agents/|products/managed-agents)",
+    "level": "reference",
+    "issue": 11,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "sandboxes",
+    "title": "Sandbox SDK, files, commands and lifecycle",
+    "pattern": "(docs/sandboxes/|docs/api/sandbox-sdk-reference|resources/guides/run-ai-generated-code-in-depot-sandboxes)",
+    "level": "reference",
+    "issue": 21,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "managed",
+    "title": "Depot Managed in customer AWS",
+    "pattern": "docs/managed/",
+    "level": "reference",
+    "issue": 24,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "ci-status",
+    "title": "Depot CI logs, metrics and GitHub checks",
+    "pattern": "docs/ci/observability/(?!depot-ci-test-results)",
+    "level": "hosted",
+    "issue": 9,
+    "evidence": [
+      "evidence/enterprise-depot-trial-20261204.json"
+    ],
+    "scope": "Spring job state, step timings and Maven logs. Datadog and GitHub job annotations were not qualified in this receipt."
+  },
+  {
+    "id": "test-results",
+    "title": "JUnit, timing and test analytics",
+    "pattern": "(docs/.*/(?:.*test-results|split-tests)|resources/guides/.*(?:flaky-tests|tests-in-parallel))",
+    "level": "reference",
+    "issue": 15,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "ci-advanced",
+    "title": "Parallel steps, retries, cache disks and custom images",
+    "pattern": "docs/ci/how-to-guides/(?:parallel-steps|retry-steps|cache-disks|custom-images)",
+    "level": "reference",
+    "issue": 9,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "ci-controls",
+    "title": "Secrets, variables and cloud OIDC",
+    "pattern": "(docs/ci/(?:oidc|how-to-guides/manage-secrets)|resources/guides/.*share-secrets)",
+    "level": "reference",
+    "issue": 23,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "ci-forges",
+    "title": "Forge connections and CI compatibility",
+    "pattern": "docs/ci/(?:integrations/|compatibility)",
+    "level": "reference",
+    "issue": 9,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "ci-execution",
+    "title": "Local changes, remote jobs and CI orchestration",
+    "pattern": "(products/ci|docs/(ci/|cli/reference/depot-ci|cli/reference/compute)|resources/guides/.*(?:locally-before-pushing|ssh-into-a-ci))",
+    "level": "hosted",
+    "issue": 9,
+    "evidence": [
+      "evidence/depot-trial-20261204.json",
+      "evidence/enterprise-tanstack-trial-20261204.json"
+    ],
+    "scope": "Committed Spring/TanStack jobs and the earlier working-tree fail and repair; compatibility outside those workflows remains open."
+  },
+  {
+    "id": "runners-network",
+    "title": "Private networking and runner integrations",
+    "pattern": "docs/(github-actions/(?:how-to-guides/|integrations/)|integrations/tailscale)",
+    "level": "reference",
+    "issue": 23,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "runners-observability",
+    "title": "GitHub Actions runner metrics, logs and usage",
+    "pattern": "(docs/github-actions/observability/|docs/api/github-actions-api|resources/guides/.*performance-and-cost)",
+    "level": "reference",
+    "issue": 12,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "runners",
+    "title": "GitHub Actions runners, shapes and adoption",
+    "pattern": "(products/github-actions|docs/(github-actions/|cli/reference/github-actions)|resources/guides/.*(?:runners|queue-times|pull-request-to-merge|why-are-my-github|github-actions-costs))",
+    "level": "reference",
+    "issue": 9,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "code",
+    "title": "Depot Code and Git mirroring",
+    "pattern": "(products/code|docs/(code/|api/code-reference)|resources/guides/github-is-down)",
+    "level": "reference",
+    "issue": 22,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "dockerfiles",
+    "title": "Language and dependency-specific Dockerfiles",
+    "pattern": "docs/container-builds/optimal-dockerfiles/",
+    "level": "hosted",
+    "issue": 8,
+    "evidence": [
+      "evidence/enterprise-depot-trial-20261204.json"
+    ],
+    "scope": "Pinned Java/Maven fixture. Other language guides are routed for study."
+  },
+  {
+    "id": "builds-native",
+    "title": "Native AMD64 and ARM64",
+    "pattern": "(docs/container-builds/how-to-guides/arm-containers|resources/guides/.*amd64-and-arm64)",
+    "level": "hosted",
+    "issue": 14,
+    "evidence": [
+      "evidence/enterprise-depot-trial-20261204.json"
+    ],
+    "scope": "Saved index and explicit platform inspection. HTTP acceptance was on ARM64."
+  },
+  {
+    "id": "builds-integration",
+    "title": "Build from an existing CI controller",
+    "pattern": "docs/container-builds/(?:integrations/|how-to-guides/continuous-integration)",
+    "level": "reference",
+    "issue": 9,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "builds-scale",
+    "title": "Build parallelism and autoscaling",
+    "pattern": "docs/container-builds/(?:build-parallelism|how-to-guides/autoscaling)",
+    "level": "reference",
+    "issue": 12,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "builds-private",
+    "title": "Private builder dependency and registry paths",
+    "pattern": "docs/container-builds/how-to-guides/private-registries",
+    "level": "reference",
+    "issue": 23,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "builds-compose",
+    "title": "Bake, Compose and Dev Containers",
+    "pattern": "docs/container-builds/how-to-guides/(?:docker-bake|docker-compose|devcontainers)",
+    "level": "reference",
+    "issue": 8,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "builds",
+    "title": "Container Builds and layered caches",
+    "pattern": "(products/container-builds|docs/(container-builds/|cli/reference/container-builds|api/api-container-builds-tutorial)|resources/guides/.*(?:docker-layer-cache|docker-builds-in-github))",
+    "level": "hosted",
+    "issue": 8,
+    "evidence": [
+      "evidence/enterprise-depot-trial-20261204.json"
+    ],
+    "scope": "Six ARM64 build-and-load pairs with cache conditions. Bake, Compose, and autoscaling require separate replay."
+  },
+  {
+    "id": "registry",
+    "title": "Registry, pull-through and image promotion",
+    "pattern": "(products/registry|docs/(registry/|cli/reference/registry)|resources/guides/.*(?:private-images|promote-it|docker-hub-rate))",
+    "level": "hosted",
+    "issue": 17,
+    "evidence": [
+      "evidence/enterprise-depot-trial-20261204.json"
+    ],
+    "scope": "The trial saved and pulled a Depot OCI index. Customer registry policy and pull-through remain open."
+  },
+  {
+    "id": "packages-identity",
+    "title": "Package authentication and trusted publishing",
+    "pattern": "docs/packages/(?:authentication|trusted-publishing|repositories)",
+    "level": "reference",
+    "issue": 17,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "packages",
+    "title": "Packages and package ecosystems",
+    "pattern": "docs/packages/",
+    "level": "reference",
+    "issue": 17,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "cache-clients",
+    "title": "Remote build cache integrations",
+    "pattern": "docs/cache/integrations/",
+    "level": "reference",
+    "issue": 16,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "cache",
+    "title": "Shared cache, auth and correctness",
+    "pattern": "(products/cache|docs/cache/|resources/guides/.*(?:cache|monorepo|node-js-builds))",
+    "level": "reference",
+    "issue": 16,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "security",
+    "title": "Security and network policies",
+    "pattern": "docs/(security|network-policies)",
+    "level": "reference",
+    "issue": 23,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "agents",
+    "title": "Depot skills API, usage and agent resources",
+    "pattern": "docs/(ai-at-depot|api/|cli/|environment-variables)",
+    "level": "reference",
+    "issue": 11,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  },
+  {
+    "id": "evaluation",
+    "title": "Measurement, pricing and observability overview",
+    "pattern": "(pricing|docs/(observability|posthog-for-startups)|resources/guides/.*benchmark)",
+    "level": "local",
+    "issue": 12,
+    "evidence": [
+      "evidence/enterprise-rehearsal-20261204.json"
+    ],
+    "scope": "The local fixture and synthetic matched data demonstrate measurement and controls. Costs and matched-provider tail latency are unestablished."
+  },
+  {
+    "id": "choose",
+    "title": "Account, product choice and troubleshooting",
+    "pattern": "(products|docs$|docs/(account|troubleshooting)|resources/guides/)",
+    "level": "reference",
+    "issue": 7,
+    "evidence": [],
+    "scope": "First-party reference and an owning work item. A learner replay is pending."
+  }
+]

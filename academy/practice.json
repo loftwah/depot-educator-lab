@@ -1,0 +1,58 @@
+[
+  {
+    "question": "A job queues for 8 seconds and completes 20 seconds after submission. What wait did the developer experience?",
+    "options": ["12 seconds", "20 seconds", "8 seconds"],
+    "answer": 2,
+    "explanation": "20 seconds elapsed. Subtract 8 seconds only when calculating execution.",
+    "lab": "first-proof"
+  },
+  {
+    "question": "The new Spring Pods are live and return readiness 503. Two old endpoints are ready. Which observation settles who gets traffic?",
+    "options": ["Build exit status", "The tag name", "EndpointSlice membership and a service request"],
+    "answer": 3,
+    "explanation": "Check the ready backends and a real service response. Liveness indicates the process can start or stay running.",
+    "lab": "spring"
+  },
+  {
+    "question": "The cluster is Kubernetes 1.36.7. Which client is within the supported one-minor range?",
+    "options": ["kubectl 1.33", "kubectl 1.35", "kubectl 1.38"],
+    "answer": 2,
+    "explanation": "1.35, 1.36 and 1.37 are within one minor version of 1.36.",
+    "lab": "spring"
+  },
+  {
+    "question": "A change request approves digest A. A candidate job supplies digest B after approval. What should the release gate do?",
+    "options": ["Hold promotion pending approval for B", "Trust the latest tag", "Reuse the ticket as long as the app name matches"],
+    "answer": 1,
+    "explanation": "Bind the release identity to the artifact that the approver and checks actually evaluated.",
+    "lab": "spring"
+  },
+  {
+    "question": "A trial found a warm local build-and-load faster than loading from a cloud builder. What would answer an enterprise CI purchase question?",
+    "options": ["Treat the one medians table as universal", "Compare timed cloud builds to the same accepted registry digest under equivalent controls", "Skip verification on the faster lane"],
+    "answer": 2,
+    "explanation": "The relevant boundary is the candidate service's real output path. Capture hardware, network and policy differences.",
+    "lab": "benchmark"
+  },
+  {
+    "question": "The production release is guarded by the owning Cloudflare deployment route. What makes a safe first Depot comparison?",
+    "options": ["Swap the production deployer on the first run", "Use the owner's application data in a new trial account", "Run the same pinned build and acceptance independently of deployment"],
+    "answer": 3,
+    "explanation": "An isolated check can establish build equivalence before a separately scoped preview or release experiment.",
+    "lab": "maestro"
+  },
+  {
+    "question": "The deliberately unregistered TanStack route returns TS2322 during a scratch-copy check. What makes the exercise pass?",
+    "options": ["The original route compiles and the expected error occurs only in the scratch copy", "The compiler no longer checks either route", "The failing patch is pushed to the main branch"],
+    "answer": 1,
+    "explanation": "The focus is a working compiler gate with both positive and negative controls.",
+    "lab": "tanstack"
+  },
+  {
+    "question": "Which agent handoff preserves the provider boundary?",
+    "options": ["Paste a project token into a prompt", "Start with the public receipt and choose a scoped execution mode explicitly", "Give every agent deployment access since the lab has synthetic data"],
+    "answer": 2,
+    "explanation": "Share the least data and grant the smallest capability that lets a learner complete the task.",
+    "lab": "first-proof"
+  }
+]

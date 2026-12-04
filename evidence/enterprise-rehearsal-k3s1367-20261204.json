@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-12-04T12:24:37+00:00",
+  "scope": "local k3d and synthetic data",
+  "kubernetes": "v1.36.7+k3s1",
+  "kubectl": "v1.35.4",
+  "k3s_image": "docker.io/rancher/k3s:v1.36.7-k3s1@sha256:554a006738a9a290295ac4bcd3c14ec850e75da3bec7b112da4131d5f9ab202f",
+  "rehearsal_sha256": "9e3714e97d16883194f00aad3679d892f33c342446ce576487e4717ed45063b6",
+  "docker_server": "29.8.2",
+  "source_inputs_sha256": "6d87503e729952927e5d74114d3219943e091c005e259e9a785c1dcaaa76d2a9",
+  "ready_digest": "sha256:c5a95a8f5e2169e1647a52fd55c457e215c39a69392149afa33f20aaaeb5b188",
+  "blocked_digest": "sha256:9b3fd7553ea1a82d3794ffe055b1b0183d7ec708db25fa786961846fc0b417aa",
+  "checks": {
+    "mutable_tag_rejected": true,
+    "privileged_pod_rejected": true,
+    "observer_reads_pods": true,
+    "observer_cannot_read_secrets": true,
+    "observer_cannot_patch_deployments": true,
+    "synthetic_http_result": {
+      "id": "R-1001",
+      "status": "RECEIVED"
+    },
+    "request_counter_incremented": true,
+    "structured_log_omits_id": true,
+    "blocked_rollout": "ProgressDeadlineExceeded",
+    "blocked_pod_live_http": 200,
+    "blocked_pod_ready_http": 503,
+    "ready_service_endpoints_during_failure": 2,
+    "rolled_back_to_original_digest": true
+  }
+}

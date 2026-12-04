@@ -1,0 +1,72 @@
+[
+  {
+    "id": "first-proof",
+    "technical": "Run a pass, failure and repair against one unchanged test.",
+    "plain": "Break one thing on purpose and prove that your fix works.",
+    "prerequisites": ["Git and Python 3.11+ with Australia/Melbourne timezone data", "An ordinary disposable checkout; Make is optional"],
+    "commands": ["python3 scripts/proof.py run", "python3 scripts/proof.py verify evidence/local-starter/receipt.json"],
+    "alternative": "Read the retained receipt and logs if you cannot run Python. An agent can explain them without a Depot account.",
+    "hints": ["Check python3 --version before running.", "Compare the execution time with the elapsed time in docs/P0_PROOF.md."],
+    "expected": "One unchanged assertion passes, fails with 12 != 20, then passes after the repair.",
+    "recovery": "The harness uses a temporary fixture and prints the saved receipt path. Use a new receipt directory on replay.",
+    "files": ["docs/P0_PROOF.md", "scripts/proof.py"],
+    "sources": ["https://depot.dev/docs/ci/how-to-guides/coding-agents"],
+    "evidence": ["evidence/local-starter/receipt.json","evidence/depot-trial-20261204.json"]
+  },
+  {
+    "id": "spring",
+    "technical": "Build a Java 21 Spring Boot OCI image and follow a failed readiness rollout to recovery.",
+    "plain": "Show that the old version still serves people when the new release gets stuck.",
+    "prerequisites": ["Python 3.11+, a local Docker Unix socket, Buildx using the local docker driver and k3d", "For the pinned k3s 1.36.7 server, put kubectl 1.35, 1.36 or 1.37 first on PATH", "Public image and Maven dependency access. Hosted verification separately needs an authorised Depot workspace."],
+    "commands": ["python3 examples/enterprise-delivery/rehearse.py"],
+    "alternative": "No k3d: docker build --target verified examples/enterprise-delivery. No Docker: from the root run mvn -f examples/enterprise-delivery/pom.xml verify using JDK 21 and compatible Maven. No tools: read the evidence. Those routes cover different checks.",
+    "hints": ["If the preflight reports an old client, check type -a kubectl and kubectl version --client.", "Check the candidate readiness and EndpointSlices before assuming the rollout stopped serving.", "The short-lived local cluster, registry and kubeconfig belong to this run. Confirm the old digest after rollback."],
+    "expected": "Mutable tag and disallowed observer access are denied. The live but unready candidate gets 503 on readiness; two old ready endpoints serve and rollback restores the original digest.",
+    "recovery": "The harness stops its forwards, removes its own cluster and registry and removes its test image tags. If cleanup reports an error, inspect only the exact object it names.",
+    "files": ["examples/enterprise-delivery/pom.xml","examples/enterprise-delivery/Dockerfile","examples/enterprise-delivery/rehearse.py",".depot/workflows/enterprise-spring.yml"],
+    "sources": ["https://depot.dev/docs/container-builds/optimal-dockerfiles/java","https://depot.dev/docs/ci/overview","https://v1-36.docs.kubernetes.io/releases/version-skew-policy/","https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"],
+    "evidence": ["evidence/enterprise-rehearsal-k3s1367-20261204.json","evidence/enterprise-depot-trial-20261204.json"]
+  },
+  {
+    "id": "tanstack",
+    "technical": "Use the pinned TypeScript checker to reject an unregistered TanStack Router path.",
+    "plain": "Find a broken profile link before somebody ships it.",
+    "prerequisites": ["Node 22.12+ with npm; hosted evidence used 22.23.4", "A checkout with the committed npm lock and npm registry access"],
+    "commands": ["cd examples/tanstack-linkarooie","npm ci --ignore-scripts","npm run verify:route","npm run build"],
+    "alternative": "Use the hosted receipt and explain what TS2322 means. No Java or container tooling is required for the local check.",
+    "hints": ["Stay in the example directory for npm commands.", "The scratch-copy assertion is meant to reject a path. The original route is preserved.", "Use npm run dev to try the known profile, then try /profiles/unknown and the link back."],
+    "expected": "The original route compiles, TS2322 rejects the unregistered scratch route, and Vite builds.",
+    "recovery": "Stop the development server you started. The compiler probe cleans up its scratch copy.",
+    "files": ["examples/tanstack-linkarooie/package.json","examples/tanstack-linkarooie/verify-route-contract.mjs",".depot/workflows/enterprise-tanstack.yml"],
+    "sources": ["https://depot.dev/docs/ci/quickstart","https://tanstack.com/router/latest/docs/installation/manual"],
+    "evidence": ["evidence/enterprise-tanstack-trial-20261204.json"]
+  },
+  {
+    "id": "benchmark",
+    "technical": "Validate paired inputs and aggregate successful outputs, failure attempts and costs.",
+    "plain": "Learn which parts of a timing comparison you can trust.",
+    "prerequisites": ["Python 3.11+", "The included synthetic CSV or an explicitly approved and instrumented real workload"],
+    "commands": ["python3 examples/enterprise-delivery/benchmark.py examples/enterprise-delivery/benchmark-synthetic.csv"],
+    "alternative": "Check the recorded real service comparison. Its Mac and Depot hardware differ; it does not belong in the strict paired-hardware calculator.",
+    "hints": ["Check architecture, resources, cache state and output equivalence before interpreting durations.", "An absent cost stays unknown. Treat a speed gain on a non-blocking job differently from reduced wait to merge."],
+    "expected": "A report separates paired conditions and leaves unknown costs unfilled.",
+    "recovery": "Keep the raw rows. Fix the invalid input pair and re-run the report without dropping the failure count.",
+    "files": ["examples/enterprise-delivery/benchmark.py","examples/enterprise-delivery/benchmark-template.csv","docs/MEASUREMENT.md"],
+    "sources": ["https://depot.dev/resources/guides/how-can-i-benchmark-build-execution-speed-across-ci-platforms","https://depot.dev/pricing"],
+    "evidence": ["evidence/enterprise-depot-trial-20261204.json","evidence/composer-build-local.json"]
+  },
+  {
+    "id": "maestro",
+    "technical": "Compare App Composer's pinned check/build against a Depot candidate before considering a Cloudflare preview.",
+    "plain": "Find whether putting the same build elsewhere makes it easier to ship safely.",
+    "prerequisites": ["Git, Bash, shasum and public App Composer checkout with the pinned commit", "Follow docs/COMPOSER_BUILD_COMPARISON.md for the exact Node and pnpm pins and disposable output paths"],
+    "commands": ["cat docs/COMPOSER_BUILD_COMPARISON.md"],
+    "alternative": "Inspect the local and hosted receipts. Use that route with no cloud credentials or trial spend.",
+    "hints": ["Record what a good build emits. Compare the same app and checks before comparing an architecture rewrite.", "Measure Cloudflare preview network and deploy separately from Depot verification."],
+    "expected": "The same build and publication guard pass; result reports the measured path and outstanding matched-provider runs.",
+    "recovery": "Keep App Composer's existing deployment owner and use synthetic preview data for a later approved trial.",
+    "files": ["docs/COMPOSER_BUILD_COMPARISON.md","examples/composer-build-comparison/run.sh"],
+    "sources": ["https://depot.dev/docs/ci/compatibility","https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/"],
+    "evidence": ["evidence/composer-build-local.json","evidence/depot-trial-20261204.json"]
+  }
+]
