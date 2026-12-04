@@ -1,0 +1,493 @@
+{
+  "observed_utc": "2026-12-04T09:56:41+00:00",
+  "method": "Public GET with redirects, final status and document title. RSS XML parsed separately.",
+  "routes": [
+    {
+      "label": "Home",
+      "url": "https://depot.dev/",
+      "status": 200,
+      "final_url": "https://depot.dev/",
+      "type": "text/html",
+      "title": "Depot | Software Delivery built for machine scale"
+    },
+    {
+      "label": "Blog",
+      "url": "https://depot.dev/blog",
+      "status": 200,
+      "final_url": "https://depot.dev/blog",
+      "type": "text/html",
+      "title": "Blog | Depot"
+    },
+    {
+      "label": "Product launch",
+      "url": "https://depot.dev/blog/now-available-review-agents",
+      "status": 200,
+      "final_url": "https://depot.dev/blog/now-available-review-agents",
+      "type": "text/html",
+      "title": "Now available: Review Agents | Depot"
+    },
+    {
+      "label": "Release list",
+      "url": "https://depot.dev/changelog",
+      "status": 200,
+      "final_url": "https://depot.dev/changelog",
+      "type": "text/html",
+      "title": "Changelog | Depot"
+    },
+    {
+      "label": "Release entry",
+      "url": "https://depot.dev/changelog/2026-12-03-review-agents",
+      "status": 200,
+      "final_url": "https://depot.dev/changelog/2026-12-03-review-agents",
+      "type": "text/html",
+      "title": "New Depot Review Agents for automated code reviews | Changelog | Depot"
+    },
+    {
+      "label": "Docs",
+      "url": "https://depot.dev/docs",
+      "status": 200,
+      "final_url": "https://depot.dev/docs",
+      "type": "text/html",
+      "title": "Get started with Depot | Overview | Depot Docs"
+    },
+    {
+      "label": "Review quickstart",
+      "url": "https://depot.dev/docs/review-agents/quickstart",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/review-agents/quickstart",
+      "type": "text/html",
+      "title": "Quickstart for Review Agents | Review Agents | Depot Docs"
+    },
+    {
+      "label": "Review results",
+      "url": "https://depot.dev/docs/review-agents/review-results",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/review-agents/review-results",
+      "type": "text/html",
+      "title": "Run reviews and read results | Review Agents | Depot Docs"
+    },
+    {
+      "label": "Review CLI",
+      "url": "https://depot.dev/docs/cli/reference/agent-checks",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/cli/reference/agent-checks",
+      "type": "text/html",
+      "title": "Depot CLI: Review Agents commands reference | CLI | Depot Docs"
+    },
+    {
+      "label": "Model rates",
+      "url": "https://depot.dev/docs/review-agents/models-and-pricing",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/review-agents/models-and-pricing",
+      "type": "text/html",
+      "title": "Review Agents models and pricing | Review Agents | Depot Docs"
+    },
+    {
+      "label": "Depot CI",
+      "url": "https://depot.dev/docs/ci/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/ci/overview",
+      "type": "text/html",
+      "title": "Depot CI | Depot CI | Depot Docs"
+    },
+    {
+      "label": "GitHub Actions runners",
+      "url": "https://depot.dev/docs/github-actions/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/github-actions/overview",
+      "type": "text/html",
+      "title": "Depot GitHub Actions runners | GitHub Actions | Depot Docs"
+    },
+    {
+      "label": "Container Builds",
+      "url": "https://depot.dev/docs/container-builds/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/container-builds/overview",
+      "type": "text/html",
+      "title": "Depot container builds | Container Builds | Depot Docs"
+    },
+    {
+      "label": "Cache",
+      "url": "https://depot.dev/docs/cache/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/cache/overview",
+      "type": "text/html",
+      "title": "Depot Cache | Cache | Depot Docs"
+    },
+    {
+      "label": "Registry",
+      "url": "https://depot.dev/docs/registry/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/registry/overview",
+      "type": "text/html",
+      "title": "Depot Registry | Depot Registry | Depot Docs"
+    },
+    {
+      "label": "Packages",
+      "url": "https://depot.dev/docs/packages/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/packages/overview",
+      "type": "text/html",
+      "title": "Packages | Depot Packages | Depot Docs"
+    },
+    {
+      "label": "Managed Agents",
+      "url": "https://depot.dev/docs/managed-agents/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/managed-agents/overview",
+      "type": "text/html",
+      "title": "Managed Agents | Managed agents | Depot Docs"
+    },
+    {
+      "label": "Sandboxes",
+      "url": "https://depot.dev/docs/sandboxes/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/sandboxes/overview",
+      "type": "text/html",
+      "title": "Depot Sandboxes | Depot Sandboxes | Depot Docs"
+    },
+    {
+      "label": "Depot Code",
+      "url": "https://depot.dev/docs/code/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/code/overview",
+      "type": "text/html",
+      "title": "Depot Code | Depot Code | Depot Docs"
+    },
+    {
+      "label": "Origin",
+      "url": "https://depot.dev/docs/review-agents/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/review-agents/overview",
+      "type": "text/html",
+      "title": "Review Agents | Review Agents | Depot Docs"
+    },
+    {
+      "label": "Managed AWS",
+      "url": "https://depot.dev/docs/managed/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/managed/overview",
+      "type": "text/html",
+      "title": "Depot Managed Overview | Depot Managed | Depot Docs"
+    },
+    {
+      "label": "Test results",
+      "url": "https://depot.dev/docs/ci/observability/depot-ci-test-results",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/ci/observability/depot-ci-test-results",
+      "type": "text/html",
+      "title": "Depot CI test results | Depot CI | Depot Docs"
+    },
+    {
+      "label": "API",
+      "url": "https://depot.dev/docs/api/ci/reference",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/api/ci/reference",
+      "type": "text/html",
+      "title": "Depot CI API reference | API | Depot Docs"
+    },
+    {
+      "label": "CLI",
+      "url": "https://depot.dev/docs/cli/reference/overview",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/cli/reference/overview",
+      "type": "text/html",
+      "title": "Depot CLI: Overview and platform commands | CLI | Depot Docs"
+    },
+    {
+      "label": "Pricing",
+      "url": "https://depot.dev/pricing",
+      "status": 200,
+      "final_url": "https://depot.dev/pricing",
+      "type": "text/html",
+      "title": "Pricing | Depot"
+    },
+    {
+      "label": "Security",
+      "url": "https://depot.dev/security",
+      "status": 200,
+      "final_url": "https://depot.dev/security",
+      "type": "text/html",
+      "title": "Security | Depot"
+    },
+    {
+      "label": "Status",
+      "url": "https://status.depot.dev/",
+      "status": 200,
+      "final_url": "https://status.depot.dev/",
+      "type": "text/html",
+      "title": "Depot Status"
+    },
+    {
+      "label": "Support",
+      "url": "https://depot.dev/help",
+      "status": 200,
+      "final_url": "https://depot.dev/help",
+      "type": "text/html",
+      "title": "Help | Depot"
+    },
+    {
+      "label": "Brand assets",
+      "url": "https://depot.dev/about/brand-assets",
+      "status": 200,
+      "final_url": "https://depot.dev/about/brand-assets",
+      "type": "text/html",
+      "title": "Brand Assets | Depot"
+    },
+    {
+      "label": "Explorer",
+      "url": "https://depot.dev/dockerfile-explorer",
+      "status": 200,
+      "final_url": "https://depot.dev/dockerfile-explorer",
+      "type": "text/html",
+      "title": "Dockerfile Explorer | Depot"
+    },
+    {
+      "label": "Customers",
+      "url": "https://depot.dev/customers",
+      "status": 200,
+      "final_url": "https://depot.dev/customers",
+      "type": "text/html",
+      "title": "Customers | Depot"
+    },
+    {
+      "label": "PostHog story",
+      "url": "https://depot.dev/customers/posthog",
+      "status": 200,
+      "final_url": "https://depot.dev/customers/posthog",
+      "type": "text/html",
+      "title": "How PostHog cut build times by 55x, and continues to ship \"weirdly fast\" with Depot | Depot"
+    },
+    {
+      "label": "Hathora story",
+      "url": "https://depot.dev/customers/hathora",
+      "status": 200,
+      "final_url": "https://depot.dev/customers/hathora",
+      "type": "text/html",
+      "title": "How Hathora uses Depot to power Docker builds for game developers at scale | Depot"
+    },
+    {
+      "label": "Careers",
+      "url": "https://depot.dev/careers",
+      "status": 200,
+      "final_url": "https://depot.dev/careers",
+      "type": "text/html",
+      "title": "Careers | Depot"
+    },
+    {
+      "label": "Newsletter",
+      "url": "https://depot.dev/newsletter",
+      "status": 200,
+      "final_url": "https://depot.dev/newsletter",
+      "type": "text/html",
+      "title": "Working Theory | The Depot newsletter"
+    },
+    {
+      "label": "Events",
+      "url": "https://depot.dev/events",
+      "status": 200,
+      "final_url": "https://depot.dev/events",
+      "type": "text/html",
+      "title": "Events | Depot"
+    },
+    {
+      "label": "Blog RSS",
+      "url": "https://depot.dev/rss.xml",
+      "status": 200,
+      "final_url": "https://depot.dev/rss.xml",
+      "type": "application/rss+xml",
+      "title": "Depot Blog",
+      "items": 238,
+      "top_item": "Now available: Review Agents"
+    },
+    {
+      "label": "Changelog RSS",
+      "url": "https://depot.dev/changelog/rss.xml",
+      "status": 200,
+      "final_url": "https://depot.dev/changelog/rss.xml",
+      "type": "application/rss+xml",
+      "title": "Depot Changelog",
+      "items": 280,
+      "top_item": "New Depot Review Agents for automated code reviews"
+    },
+    {
+      "label": "Agent index",
+      "url": "https://depot.dev/llms.txt",
+      "status": 200,
+      "final_url": "https://depot.dev/llms.txt",
+      "type": "text/plain",
+      "mentions_review_agents": true
+    },
+    {
+      "label": "Packages launch",
+      "url": "https://depot.dev/blog/introducing-depot-packages",
+      "status": 200,
+      "final_url": "https://depot.dev/blog/introducing-depot-packages",
+      "type": "text/html",
+      "title": "Introducing Depot Packages | Depot"
+    },
+    {
+      "label": "Managed Agents and Sandboxes launch",
+      "url": "https://depot.dev/blog/now-available-managed-agents-and-depot-sandboxes",
+      "status": 200,
+      "final_url": "https://depot.dev/blog/now-available-managed-agents-and-depot-sandboxes",
+      "type": "text/html",
+      "title": "Now available: Managed Agents and Depot Sandboxes | Depot"
+    },
+    {
+      "label": "Runner size guide",
+      "url": "https://depot.dev/blog/how-to-choose-the-right-ci-runner-size",
+      "status": 200,
+      "final_url": "https://depot.dev/blog/how-to-choose-the-right-ci-runner-size",
+      "type": "text/html",
+      "title": "How to choose the right CI runner size | Depot"
+    },
+    {
+      "label": "Quickstart Markdown",
+      "url": "https://depot.dev/docs/review-agents/quickstart.md",
+      "status": 200,
+      "final_url": "https://depot.dev/docs/review-agents/quickstart.md",
+      "type": "text/markdown"
+    },
+    {
+      "label": "Brand logo example",
+      "url": "https://depot.dev/assets/brand/horizontal/v2/depot-logo-horizontal-on-light.svg",
+      "status": 200,
+      "final_url": "https://depot.dev/assets/brand/horizontal/v2/depot-logo-horizontal-on-light.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "label": "Article social card",
+      "url": "https://depot.dev/og/blog/now-available-review-agents.png?v=30",
+      "status": 200,
+      "final_url": "https://depot.dev/og/blog/now-available-review-agents.png?v=30",
+      "type": "image/png"
+    }
+  ],
+  "observed_melbourne": "2026-12-04T20:56:41+11:00",
+  "scope": "Public product and release surfaces plus scoped read-only lab records. No new Depot compute or model calls.",
+  "cli_version": "2.103.36",
+  "cli": [
+    {
+      "check": "blog",
+      "exit": 0,
+      "matches_review_agents": true
+    },
+    {
+      "check": "project_list",
+      "exit": 0
+    },
+    {
+      "check": "code_list",
+      "exit": 0
+    },
+    {
+      "check": "review_agent_list",
+      "exit": 0
+    },
+    {
+      "check": "prior_ci_fixed",
+      "exit": 0,
+      "list_counts": {},
+      "status": "finished",
+      "state": null
+    },
+    {
+      "check": "prior_ci_failed",
+      "exit": 0,
+      "list_counts": {},
+      "status": "failed",
+      "state": null
+    },
+    {
+      "check": "parsed_test_results",
+      "exit": 0,
+      "list_counts": {},
+      "status": null,
+      "state": null
+    }
+  ],
+  "ci_connector": [
+    {
+      "run_id": "3q35nrm4jw",
+      "status": "failed"
+    },
+    {
+      "run_id": "m19vt8dpgf",
+      "status": "finished"
+    }
+  ],
+  "cli_connector_differences": {
+    "project_listing": "CLI succeeded; connector returned an internal error",
+    "github_actions_repository_lookup": "Connector returned INVALID_ARGUMENT; runner execution unverified",
+    "code_list": "CLI and connector both completed a read-only list"
+  },
+  "local_replay": {
+    "lab_source_short_sha": "a38e7ea",
+    "verified": true,
+    "exits": [
+      0,
+      1,
+      0
+    ],
+    "assertion": "test_elapsed_includes_queue",
+    "fixture_observation": "12 != 20",
+    "receipt_sha256": "63322d6b8d64c375c753e86bad38b57dd764fdb20739fc438492d1a62d595045"
+  },
+  "browser": [
+    {
+      "journey": "Home announcement at 390px",
+      "result": "Opened launch article; no horizontal page overflow"
+    },
+    {
+      "journey": "Blog search and contents link",
+      "result": "Search opened the matching article section and the contents link reached the incident anchor"
+    },
+    {
+      "journey": "Reference page layout and themes",
+      "result": "Article inspected at 1440px and 390px, desktop light and dark; public quickstart and homepage inspected"
+    },
+    {
+      "journey": "Quickstart Copy markdown",
+      "result": "UI showed Copied!; automated clipboard read-back unverified; standalone Markdown endpoint returned 200"
+    },
+    {
+      "journey": "Dockerfile Explorer valid input",
+      "result": "FROM scratch and WORKDIR /depot-field-test produced FileOp with path /depot-field-test"
+    },
+    {
+      "journey": "Dockerfile Explorer invalid input",
+      "result": "Unknown instruction reported on line 1"
+    },
+    {
+      "journey": "Working Theory archive",
+      "result": "Newsletter issues fallback displayed; archive link returned 200"
+    }
+  ],
+  "launch_video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "duration_seconds": 43.322667,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "integrated_lufs": -10.0,
+    "true_peak_dbtp": 1.1,
+    "source_sha256": "bbbd683e217a0e231bd16b0611b984cfd20b36ddb29327ca7965c797fd1a11f3",
+    "source_post": "https://x.com/depotdev/status/2128553631633064270"
+  },
+  "launch_article_detection": {
+    "model": "Pangram 4.1",
+    "label": "AI Detected",
+    "ai_percent": 91,
+    "human_percent": 9,
+    "estimated_ai_range_percent": [
+      80,
+      95
+    ],
+    "provider_words_scanned": 749,
+    "scope": "Published title, headings, paragraphs and list steps; excludes code blocks and site chrome",
+    "interpretation": "Detector classification; author process unverified"
+  }
+}

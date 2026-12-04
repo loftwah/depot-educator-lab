@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "type": "editorial_comparison_measurements",
+  "date_melbourne": "2026-12-04",
+  "model": "Pangram 4.1",
+  "reference_url": "https://depot.dev/blog/now-available-review-agents",
+  "whole_article": {
+    "words_scanned": 749,
+    "ai_percent_displayed": 91,
+    "human_percent_displayed": 9,
+    "ai_estimate_range_percent": [
+      80,
+      95
+    ],
+    "verdict": "AI Detected",
+    "input_scope": "Title and article prose, excluding code blocks and site chrome"
+  },
+  "selection": {
+    "paragraph_counts": {
+      "incident": 1,
+      "setup": 1,
+      "pricing": 2
+    },
+    "segment_marks_in_whole_article": [
+      {
+        "anchor": "a-review-agent-we-run-on-our-own-code",
+        "subject": "Dashboard date formatter impact",
+        "ai_percent_displayed": 100,
+        "confidence": "high"
+      },
+      {
+        "anchor": "get-started-with-review-agents",
+        "subject": "Depot Checks and repository access for GitHub",
+        "ai_percent_displayed": 100,
+        "confidence": "high"
+      },
+      {
+        "anchor": "pricing",
+        "subject": "Variables affecting token costs",
+        "ai_percent_displayed": 100,
+        "confidence": "high"
+      },
+      {
+        "anchor": "pricing",
+        "subject": "Per-second sandbox metering",
+        "ai_percent_displayed": 100,
+        "confidence": "high"
+      }
+    ]
+  },
+  "paired_inputs": [
+    {
+      "version": "A",
+      "treatment": "Four selected paragraphs of published Depot copy",
+      "words_scanned": 168,
+      "ai_percent_displayed": 100,
+      "verdict": "AI Generated",
+      "input_sha256": "234239cd800afdee872437bbeba1ce8c87325cd76ec4c5d554b74203360f1d5c"
+    },
+    {
+      "version": "B",
+      "treatment": "Three verified author questions plus AI-assisted technical explanation for the same three topics",
+      "words_scanned": 218,
+      "ai_percent_displayed": 100,
+      "verdict": "AI Generated",
+      "input_sha256": "2d0a58747d3e9e70876245679a7784e49169b6a5e44431d6d28a1d072fc5da81"
+    }
+  ],
+  "voice_engine": {
+    "method": "assembly-from-declared-author-excerpts",
+    "verified_author_words": 27,
+    "assembly_sha256": "4dc2a5282b34fc22ee58548734fedd2b6405458d7df3495966cd1d17e2c49b3e",
+    "public_sources": [
+      {
+        "topic": "controls",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/150d54732241ddcbbb8a321b89df9347526f5b03/README.md#L5",
+        "excerpt_sha256": "8d2b36dde10a8e8e85aac73dca20930d36068a1c8e8aa310b5b4f0811595cc82"
+      },
+      {
+        "topic": "evidence",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/150d54732241ddcbbb8a321b89df9347526f5b03/README.md#L3",
+        "excerpt_sha256": "944e08c064bcc01fe60050f3389d917a3cd81aadc0571cb57c674845068af56c"
+      },
+      {
+        "topic": "cost",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/150d54732241ddcbbb8a321b89df9347526f5b03/docs/START_HERE.md#L5",
+        "excerpt_sha256": "545dc68ce2c27fe2a51f0cfd792ae0ce4bdb5722b8b29c2e006009f94e00e856"
+      }
+    ]
+  },
+  "interpretation": {
+    "detector_delta_percentage_points": 0,
+    "original_article_author_provenance": "unverified",
+    "matched_content_topics": true,
+    "matched_word_count": false,
+    "independent_reader_preference": "unmeasured",
+    "publication_disposition": "Comparison draft held under 20% combined editorial limit"
+  },
+  "prior_public_control": {
+    "path": "pangram-front-pages-20261204.json",
+    "comparability": "Different input and editorial scope"
+  },
+  "field_report_draft": {
+    "words_scanned": 2944,
+    "ai_percent_displayed": 100,
+    "verdict": "AI Generated",
+    "input_sha256": "7cc06067be264ac81024887d1937c0710abeaa50f31212dcb13098699254148c",
+    "publication_disposition": "Held under 20% combined editorial limit"
+  }
+}
