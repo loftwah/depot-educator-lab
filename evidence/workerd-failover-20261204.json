@@ -8,7 +8,8 @@
     "depotCli": "2.103.36",
     "objectStore": "RustFS 1.0.7",
     "k3d": "5.8.3",
-    "k3s": "v1.31.5+k3s1"
+    "k3s": "v1.31.5+k3s1",
+    "kubectlClientMinor": "1.33"
   },
   "depot": {
     "buildId": "532xt6vmdv",
@@ -243,12 +244,92 @@
       "viewportWidth": 390,
       "invalidJobIdBlocked": true,
       "uncertainSaveReconciled": true
+    },
+    "k3dForceDelete": {
+      "environment": {
+        "replicas": [
+          "worker-954fc8f49-dcs8l",
+          "worker-954fc8f49-vvj4x"
+        ],
+        "imageIDs": [
+          "sha256:b56a5fba4b19f76665025e0b5a151cf28376101661dba9fbf6bc73e478afec17",
+          "sha256:b56a5fba4b19f76665025e0b5a151cf28376101661dba9fbf6bc73e478afec17"
+        ],
+        "k3s": "v1.31.5+k3s1"
+      },
+      "observations": [
+        {
+          "event": "before-stop",
+          "id": "release-462745aef6",
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            }
+          ]
+        },
+        {
+          "event": "recovered",
+          "id": "release-462745aef6",
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            }
+          ],
+          "elapsedSeconds": 8.85,
+          "unavailableReads": {
+            "no-response": 1
+          }
+        },
+        {
+          "event": "complete",
+          "id": "release-462745aef6",
+          "checkpoint": {
+            "step": "complete",
+            "sequence": 4
+          },
+          "saved": [
+            {
+              "step": "intake",
+              "sequence": 1
+            },
+            {
+              "step": "build",
+              "sequence": 2
+            },
+            {
+              "step": "inspect",
+              "sequence": 3
+            },
+            {
+              "step": "complete",
+              "sequence": 4
+            }
+          ],
+          "replayed": true,
+          "outOfOrderStatus": 409
+        }
+      ]
+    },
+    "k3dImageImport": {
+      "provenance": false,
+      "contentVerified": "25/25 blobs"
     }
   },
   "limitations": {
     "singlePhysicalHost": true,
     "providerKubernetesVerified": false,
     "independentLearnerReplay": false,
-    "timingsComparableAsBenchmark": false
+    "timingsComparableAsBenchmark": false,
+    "kubectlVersionSkewWarning": true
   }
 }
