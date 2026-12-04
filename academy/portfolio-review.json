@@ -43,7 +43,10 @@
   },
   "evidence": {
     "signed_out_browser": "evidence/portfolio-public-readback-20261204.json",
+    "signed_out_film_playback": "evidence/portfolio-film-playback-20261205.json",
     "original_films": "docs/PORTFOLIO.md",
+    "current_readme_scan": "evidence/pangram-readme-20261205.json",
+    "workerd_supported_k3s_replay": "evidence/workerd-supported-k3s-20261205.json",
     "current_course": "academy/labs.json"
   },
   "links": {
@@ -137,6 +140,10 @@
       {
         "label": "Supported-client rollout receipt",
         "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/enterprise-rehearsal-k3s1367-20261204.json"
+      },
+      {
+        "label": "Durable Job Lab · Kubernetes failover",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/workerd-supported-k3s-20261205.json"
       },
       {
         "label": "TanStack fixture",

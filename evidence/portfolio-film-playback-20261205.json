@@ -1,0 +1,47 @@
+{
+  "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
+  "at": "2026-12-04T13:29:53.589Z",
+  "scope": "signed-out headless Chromium; muted, real 8x playback from start to ended with English caption events",
+  "films": [
+    {
+      "source": "https://composer.loftwah.com/media-studio/watch/depot-built-for-the-way-we-build-now-20261129.mp4",
+      "captionSource": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/depot-english.vtt",
+      "captionReady": 2,
+      "captionCues": 90,
+      "captionMoments": 90,
+      "seconds": 215.4,
+      "ended": true,
+      "playedRanges": [
+        [
+          0,
+          215.4
+        ]
+      ],
+      "wallSeconds": 30.86709999999404,
+      "viewport": {
+        "width": 1200,
+        "height": 850
+      }
+    },
+    {
+      "source": "https://composer.loftwah.com/media-studio/watch/depot-part-two-20261129.mp4",
+      "captionSource": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/part-two/depot-part-two.en.vtt",
+      "captionReady": 2,
+      "captionCues": 112,
+      "captionMoments": 112,
+      "seconds": 249.2,
+      "ended": true,
+      "playedRanges": [
+        [
+          0,
+          249.2
+        ]
+      ],
+      "wallSeconds": 34.24929999999702,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ]
+}
