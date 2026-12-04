@@ -19,14 +19,18 @@ const demoProfile = {
   ],
 };
 
-const rootRoute = createRootRoute({
-  component: () => <main><Outlet /></main>,
-  notFoundComponent: () => (
+function MissingProfile() {
+  return (
     <>
       <h1>Profile not found</h1>
       <Link to="/">Back to the lab</Link>
     </>
-  ),
+  );
+}
+
+const rootRoute = createRootRoute({
+  component: () => <main><Outlet /></main>,
+  notFoundComponent: MissingProfile,
 });
 
 const indexRoute = createRoute({
@@ -50,6 +54,7 @@ const profileRoute = createRoute({
     return demoProfile;
   },
   component: Profile,
+  notFoundComponent: MissingProfile,
 });
 
 function Profile() {
