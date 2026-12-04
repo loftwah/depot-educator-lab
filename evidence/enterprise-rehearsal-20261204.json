@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-12-04T11:37:57+00:00",
+  "scope": "local k3d and synthetic data",
+  "kubernetes": "v1.36.2+k3s1",
+  "docker_server": "29.8.2",
+  "source_inputs_sha256": "6d87503e729952927e5d74114d3219943e091c005e259e9a785c1dcaaa76d2a9",
+  "ready_digest": "sha256:87c63cbd4a14f7601f00a3aad9de83955b554dcea494a39a9f88fd3a30532fa7",
+  "blocked_digest": "sha256:89f81c78e9a57670ad76e386a12465a49d02f5fb76a7410b7047554e5d5271c7",
+  "checks": {
+    "mutable_tag_rejected": true,
+    "privileged_pod_rejected": true,
+    "observer_reads_pods": true,
+    "observer_cannot_read_secrets": true,
+    "observer_cannot_patch_deployments": true,
+    "synthetic_http_result": {
+      "id": "R-1001",
+      "status": "RECEIVED"
+    },
+    "request_counter_incremented": true,
+    "structured_log_omits_id": true,
+    "blocked_rollout": "ProgressDeadlineExceeded",
+    "blocked_pod_live_http": 200,
+    "blocked_pod_ready_http": 503,
+    "ready_service_endpoints_during_failure": 2,
+    "rolled_back_to_original_digest": true
+  }
+}

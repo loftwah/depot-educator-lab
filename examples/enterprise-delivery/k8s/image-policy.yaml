@@ -1,0 +1,30 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: delivery-lab-pinned-images
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+  validations:
+    - expression: >-
+        object.spec.template.spec.containers.all(c, c.image.matches('@sha256:[a-f0-9]{64}$'))
+        && (!has(object.spec.template.spec.initContainers)
+        || object.spec.template.spec.initContainers.all(c, c.image.matches('@sha256:[a-f0-9]{64}$')))
+      message: Deployment images must be pinned by sha256 digest
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: delivery-lab-pinned-images
+spec:
+  policyName: delivery-lab-pinned-images
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        depot-lab.io/digest-policy: "true"

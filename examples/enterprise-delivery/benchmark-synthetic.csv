@@ -1,0 +1,5 @@
+pair,lane,run_id,workload,input_sha256,command_sha256,arch,vcpu,memory_mib,region,cache_state,queue_seconds,execution_seconds,elapsed_seconds,outcome,cost_usd,evidence
+1,baseline,base-1,spring-fixture,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,arm64,4,8192,fixture,warm,3,17,20,passed,0.12,synthetic
+1,candidate,new-1,spring-fixture,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,arm64,4,8192,fixture,warm,1,9,10,passed,0.08,synthetic
+2,baseline,base-2,spring-fixture,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,arm64,4,8192,fixture,warm,4,16,20,failed,0.06,synthetic
+2,candidate,new-2,spring-fixture,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,arm64,4,8192,fixture,warm,2,8,10,passed,,synthetic

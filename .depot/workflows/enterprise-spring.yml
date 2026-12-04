@@ -1,0 +1,14 @@
+name: Enterprise Spring verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: depot-ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test and build the fixture
+        run: |
+          docker build --progress plain --target verified examples/enterprise-delivery
