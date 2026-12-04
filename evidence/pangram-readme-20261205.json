@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-05T00:24:00+11:00",
+  "timePrecision": "minute",
+  "testedGitSource": "29a219cf5c955e49311e71ddca119562894ad6aa",
+  "path": "README.md",
+  "sourceSha256": "c6dfccaeb18371637d780227954339d27a03dcc65cfee6e15c39607487014e9d",
+  "inputSha256": "ea47cf5eceb4392339cddd3e88d664461eca6f709b066cac3e598f46e23a40ad",
+  "inputMethod": "full Markdown reader prose extracted by prepare_copy.py and pasted in the Pangram dashboard",
+  "model": "Pangram 4.1",
+  "nativeLabel": "Human",
+  "overview": "Possibly human",
+  "dashboardWordCount": 149,
+  "displayedPercent": {
+    "ai": 0,
+    "aiAssisted": 0,
+    "human": 100
+  },
+  "detectorCaveat": "Short text",
+  "editorialStatus": "insufficient-certainty-short-text",
+  "priorReceipt": "pangram-front-pages-20261204.json"
+}

@@ -1,6 +1,6 @@
 # Durable Job Lab
 
-[Run receipt](../../evidence/workerd-failover-20261204.json) · [workerd](https://workerd.dev/docs/cluster/) · [Depot](https://depot.dev/docs/container-builds/overview)
+[Supported Kubernetes replay](../../evidence/workerd-supported-k3s-20261205.json) · [Initial rehearsal receipt](../../evidence/workerd-failover-20261204.json) · [workerd](https://workerd.dev/docs/cluster/) · [Depot](https://depot.dev/docs/container-builds/overview)
 
 ## Docker
 
@@ -20,12 +20,16 @@ unset LAB_ACCESS_KEY LAB_SECRET_KEY LAB_CLUSTER_KEY
 ## Kubernetes
 
 ```sh
+# Tested with kubectl v1.35.4 and k3s v1.36.7+k3s1.
+kubectl version --client
 k3d cluster create durable-job-lab --api-port 127.0.0.1:6543 \
+  --image 'docker.io/rancher/k3s:v1.36.7-k3s1@sha256:554a006738a9a290295ac4bcd3c14ec850e75da3bec7b112da4131d5f9ab202f' \
   --kubeconfig-update-default=false --kubeconfig-switch-context=false
 export LAB_KUBECONFIG="$(mktemp)"
 chmod 600 "$LAB_KUBECONFIG"
 k3d kubeconfig get durable-job-lab > "$LAB_KUBECONFIG"
 kube() { kubectl --kubeconfig "$LAB_KUBECONFIG" -n durable-job-lab "$@"; }
+kube version
 kube create namespace durable-job-lab
 kube create secret generic lab-credentials --from-env-file=<(printf \
   'AWS_ACCESS_KEY_ID=fixture%s\nAWS_SECRET_ACCESS_KEY=%s\nWORKERD_CLUSTER_KEY=%s\n' \
