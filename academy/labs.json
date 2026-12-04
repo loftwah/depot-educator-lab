@@ -4,7 +4,11 @@
     "technical": "Run a pass, failure and repair against one unchanged test.",
     "plain": "Break one thing on purpose and prove that your fix works.",
     "prerequisites": ["Git and Python 3.11+ with Australia/Melbourne timezone data", "An ordinary disposable checkout; Make is optional"],
-    "commands": ["python3 scripts/proof.py run", "python3 scripts/proof.py verify evidence/local-starter/receipt.json"],
+    "commands": [
+      "proof_dir=$(mktemp -d \"${TMPDIR:-/tmp}/depot-academy.XXXXXXXX\") &&",
+      "python3 scripts/proof.py run --output \"$proof_dir/run\" &&",
+      "python3 scripts/proof.py verify \"$proof_dir/run/receipt.json\""
+    ],
     "alternative": "Read the retained receipt and logs if you cannot run Python. An agent can explain them without a Depot account.",
     "hints": ["Check python3 --version before running.", "Compare the execution time with the elapsed time in docs/P0_PROOF.md."],
     "expected": "One unchanged assertion passes, fails with 12 != 20, then passes after the repair.",
