@@ -1,6 +1,6 @@
 # Durable Job Lab
 
-[Run receipt](../../evidence/workerd-failover-20261204.json) · [Supported Kubernetes replay](../../evidence/workerd-supported-k3s-20261205.json) · [workerd](https://workerd.dev/docs/cluster/) · [Depot](https://depot.dev/docs/container-builds/overview)
+[Supported Kubernetes replay](../../evidence/workerd-supported-k3s-20261205.json) · [Initial rehearsal receipt](../../evidence/workerd-failover-20261204.json) · [workerd](https://workerd.dev/docs/cluster/) · [Depot](https://depot.dev/docs/container-builds/overview)
 
 ## Docker
 

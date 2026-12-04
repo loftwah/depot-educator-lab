@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "observed_melbourne_date": "2026-12-04",
+  "observed_melbourne_date": "2026-12-05",
   "project": "Independent Depot Educator Lab",
   "profile_shot_scope": "signed-out production read",
   "canonical_entry": "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
@@ -44,6 +44,7 @@
   "evidence": {
     "signed_out_browser": "evidence/portfolio-public-readback-20261204.json",
     "signed_out_film_playback": "evidence/portfolio-film-playback-20261205.json",
+    "signed_out_article_to_p0": "evidence/portfolio-article-to-p0-20261205.json",
     "original_films": "docs/PORTFOLIO.md",
     "current_readme_scan": "evidence/pangram-readme-20261205.json",
     "workerd_supported_k3s_replay": "evidence/workerd-supported-k3s-20261205.json",

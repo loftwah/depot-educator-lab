@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-12-04T13:32:03.629Z",
+  "scope": "signed-out Chromium on desktop and emulated phone, from article to the P0 exercise",
+  "journeys": [
+    {
+      "width": 1200,
+      "article": "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
+      "clicked": "little example",
+      "destination": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md#non-agent-quickstart",
+      "verifiedHeading": "Non-agent quickstart"
+    },
+    {
+      "width": 390,
+      "article": "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
+      "clicked": "little example",
+      "destination": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md#non-agent-quickstart",
+      "verifiedHeading": "Non-agent quickstart"
+    }
+  ]
+}
