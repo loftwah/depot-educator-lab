@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "observed_melbourne_date": "2026-12-04",
+  "project": "Independent Depot Educator Lab",
+  "profile_shot_scope": "signed-out production read",
+  "canonical_entry": "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
+  "repository": "https://github.com/loftwah/depot-educator-lab",
+  "proof_baseline": "4398c2a62e031853c350582a2801b2d73f155825",
+  "tour_order": [
+    "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
+    "docs/P0_PROOF.md",
+    "evidence/depot-trial-20261204.json",
+    "evidence/enterprise-rehearsal-k3s1367-20261204.json",
+    "https://showcase.loftwah.com/",
+    "evidence/enterprise-tanstack-trial-20261204.json",
+    "academy/labs.json",
+    "https://maestro.loftwah.com/tour"
+  ],
+  "local_replay": {
+    "requirements": [
+      "Git",
+      "Python 3.11+"
+    ],
+    "commands": [
+      "python3 scripts/academy.py list",
+      "python3 scripts/proof.py run"
+    ],
+    "receipt": "evidence/local-starter/receipt.json"
+  },
+  "programmes": {
+    "academy": 49,
+    "enterprise_live_integrations": 50,
+    "publication_review": 51,
+    "linkarooie_maestro_capstone": 52
+  },
+  "independent_review_weights": {
+    "technical_correctness_and_scope": 25,
+    "reproducibility_and_receipts": 20,
+    "teaching_and_access": 20,
+    "customer_and_educator_relevance": 15,
+    "operational_and_editorial_judgement": 10,
+    "portfolio_polish_and_discoverability": 10
+  },
+  "evidence": {
+    "signed_out_browser": "evidence/portfolio-public-readback-20261204.json",
+    "original_films": "docs/PORTFOLIO.md",
+    "current_course": "academy/labs.json"
+  },
+  "links": {
+    "Dean's original work": [
+      {
+        "label": "Before I push the patch, canonical article",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop"
+      },
+      {
+        "label": "Original Part One film",
+        "url": "https://composer.loftwah.com/media-studio/watch/depot-built-for-the-way-we-build-now-20261129.mp4"
+      },
+      {
+        "label": "English captions",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/depot-english.vtt"
+      },
+      {
+        "label": "Transcript",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/depot-transcript.txt"
+      },
+      {
+        "label": "Original Part Two film",
+        "url": "https://composer.loftwah.com/media-studio/watch/depot-part-two-20261129.mp4"
+      },
+      {
+        "label": "English captions",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/part-two/depot-part-two.en.vtt"
+      },
+      {
+        "label": "Transcript",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/part-two/transcript.txt"
+      },
+      {
+        "label": "Original Hello Depot fixture",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/hello-depot.zip"
+      },
+      {
+        "label": "Pre-push script",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/pre-push-script.txt"
+      },
+      {
+        "label": "Where to run the check",
+        "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/where-to-run-the-check-script.txt"
+      },
+      {
+        "label": "Dean’s X post 2126720474243883059",
+        "url": "https://x.com/loftwah/status/2126720474243883059"
+      },
+      {
+        "label": "Dean’s X post 2126697847362109878",
+        "url": "https://x.com/loftwah/status/2126697847362109878"
+      },
+      {
+        "label": "Portfolio source index",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/PORTFOLIO.md"
+      }
+    ],
+    "Evidence and course": [
+      {
+        "label": "Lab",
+        "url": "https://github.com/loftwah/depot-educator-lab"
+      },
+      {
+        "label": "Start here",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/START_HERE.md"
+      },
+      {
+        "label": "Lab reference",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/LAB_REFERENCE.md"
+      },
+      {
+        "label": "Starter replay",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md"
+      },
+      {
+        "label": "Local receipt",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/local-starter/receipt.json"
+      },
+      {
+        "label": "Earlier hosted trial",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/depot-trial-20261204.json"
+      },
+      {
+        "label": "Spring fixture",
+        "url": "https://github.com/loftwah/depot-educator-lab/tree/main/examples/enterprise-delivery"
+      },
+      {
+        "label": "Spring trial receipt",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/enterprise-depot-trial-20261204.json"
+      },
+      {
+        "label": "Supported-client rollout receipt",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/enterprise-rehearsal-k3s1367-20261204.json"
+      },
+      {
+        "label": "TanStack fixture",
+        "url": "https://github.com/loftwah/depot-educator-lab/tree/main/examples/tanstack-linkarooie"
+      },
+      {
+        "label": "Hosted and local browser receipt",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/enterprise-tanstack-trial-20261204.json"
+      },
+      {
+        "label": "Academy",
+        "url": "https://github.com/loftwah/depot-educator-lab/tree/main/academy"
+      },
+      {
+        "label": "Academy programme",
+        "url": "https://github.com/loftwah/depot-educator-lab/issues/49"
+      },
+      {
+        "label": "Publication gate",
+        "url": "https://github.com/loftwah/depot-educator-lab/issues/51"
+      },
+      {
+        "label": "Clef trial",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/academy-clef-trial-20261204.json"
+      },
+      {
+        "label": "Open lab issues",
+        "url": "https://github.com/loftwah/depot-educator-lab/issues"
+      },
+      {
+        "label": "Authorship and editorial playbook",
+        "url": "https://github.com/loftwah/app-composer/blob/main/benchmarks/authorship/depot-copy-playbook.md"
+      }
+    ],
+    "Dean's related work and capstone ingredients": [
+      {
+        "label": "Live Linkarooie",
+        "url": "https://showcase.loftwah.com/"
+      },
+      {
+        "label": "Composer-mounted Linkarooie",
+        "url": "https://composer.loftwah.com/showcase/"
+      },
+      {
+        "label": "Mini-app source",
+        "url": "https://github.com/loftwah/app-composer-showcase"
+      },
+      {
+        "label": "Fictional Creator Hub profile source",
+        "url": "https://github.com/loftwah/creator-hub-showcase"
+      },
+      {
+        "label": "Original Rails Linkarooie",
+        "url": "https://github.com/loftwah/linkarooie"
+      },
+      {
+        "label": "Maestro tour",
+        "url": "https://maestro.loftwah.com/tour"
+      },
+      {
+        "label": "App Composer source",
+        "url": "https://github.com/loftwah/app-composer"
+      },
+      {
+        "label": "Existing Depot build comparison",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/COMPOSER_BUILD_COMPARISON.md"
+      },
+      {
+        "label": "Cloudflare and multicloud capstone",
+        "url": "https://github.com/loftwah/depot-educator-lab/issues/52"
+      },
+      {
+        "label": "Spring Boot Microservices Lab and Linkarooie design",
+        "url": "https://github.com/loftwah/spring-boot-microservices-lab"
+      },
+      {
+        "label": "DevOps Round Robin",
+        "url": "https://github.com/loftwah/devops-roundrobin"
+      },
+      {
+        "label": "AWS DevOps Refresher",
+        "url": "https://github.com/loftwah/devops-refresher"
+      },
+      {
+        "label": "Composer Media Studio",
+        "url": "https://github.com/loftwah/composer-media-studio"
+      },
+      {
+        "label": "Existing portfolio work and fit",
+        "url": "https://github.com/loftwah/depot-educator-lab/blob/main/docs/EXISTING_WORK_FIT.md"
+      },
+      {
+        "label": "Role reference",
+        "url": "https://jobs.ashbyhq.com/depot/51593744-cd6a-47a2-9365-febefe0e1f70"
+      }
+    ],
+    "Third-party sources": [
+      {
+        "label": "Depot docs",
+        "url": "https://depot.dev/docs"
+      },
+      {
+        "label": "Depot agent-readable index",
+        "url": "https://depot.dev/llms.txt"
+      },
+      {
+        "label": "Depot official visual identity",
+        "url": "https://depot.dev/about/brand-assets"
+      },
+      {
+        "label": "Official Review Agents article",
+        "url": "https://depot.dev/blog/now-available-review-agents"
+      },
+      {
+        "label": "Official X launch post",
+        "url": "https://x.com/depotdev/status/2128553631633064270"
+      },
+      {
+        "label": "Review Agents docs",
+        "url": "https://depot.dev/docs/review-agents/overview"
+      },
+      {
+        "label": "Depot's PostHog customer story",
+        "url": "https://depot.dev/customers/posthog"
+      },
+      {
+        "label": "PostHog product analytics",
+        "url": "https://posthog.com/docs/product-analytics"
+      },
+      {
+        "label": "T3 Code",
+        "url": "https://github.com/pingdotgg/t3code"
+      },
+      {
+        "label": "Alchemy",
+        "url": "https://alchemy.run/what-is-alchemy/"
+      },
+      {
+        "label": "OpenTofu migration guide",
+        "url": "https://opentofu.org/docs/intro/migration/migration-guide/"
+      },
+      {
+        "label": "Luna’s project standards",
+        "url": "https://github.com/ImLunaHey/project-standards"
+      },
+      {
+        "label": "Joel Hooks’s Vercel Academy example",
+        "url": "https://vercel.com/academy/nextjs-foundations"
+      }
+    ]
+  }
+}

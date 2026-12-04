@@ -55,6 +55,8 @@ Keep credentials, cookies, private customer/company data, personal platform expo
 
 Every learning package has a technical TL;DR and a non-technical TL;DR. Include tested versions, prerequisites, a local or read-only route, exact next actions, staged hints, observable expected results and recovery or cleanup. Give learners one paste-ready prompt with the same scope. Run `python3 scripts/academy.py list` to find an existing exercise and `python3 scripts/academy.py prompt spring` for the Spring tutor handoff. Prefer official Depot docs and keep each exercise's scope visible. A documented topic can have gaps in lab execution, hosted evidence and learner replay. The Academy inventory tracks those separately from its source mapping. Maintain the existing editorial and rights gates for new public copy and media.
 
+For portfolio or independent review, use `academy/portfolio-review.json` for the public film and project links, replay order, evidence and 100-point weights. It carries no private workspace paths or permissions.
+
 ## Creative and source rules
 
 Use official source links and distinguish stated facts, plausible bets and unknowns. Store source/date/impact/next-test entries in the intel ledger; no duplicate Tuesday public watch or new schedule without a request. Human-readable dates use `YYYY/MM/DD` with Melbourne and UTC; record confidence percentages as judgement, not measured probabilities.

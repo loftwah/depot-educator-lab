@@ -1,0 +1,86 @@
+{
+  "observed_utc": "2026-12-04T12:43:20.283Z",
+  "method": "Fresh Chrome contexts without account or cookies; page availability, viewport overflow and video metadata/caption files.",
+  "scope": "Public reading only. Full film playback and physical-device review are separate.",
+  "findings": [
+    {
+      "id": "linkarooie-desktop",
+      "url": "https://showcase.loftwah.com/",
+      "title": "Loftwah",
+      "heading": "Loftwah",
+      "http": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "profile_sections": [
+        "Featured",
+        "Writing"
+      ],
+      "horizontal_overflow": false,
+      "capture_sha256": "c7cfa87d18ed94f15ad2ab11b044d811232b07b487de996c979b5918ae3bcd8d"
+    },
+    {
+      "id": "linkarooie-phone",
+      "url": "https://showcase.loftwah.com/",
+      "title": "Loftwah",
+      "heading": "Loftwah",
+      "http": 200,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "profile_sections": [
+        "Featured",
+        "Writing"
+      ],
+      "horizontal_overflow": false,
+      "capture_sha256": "854d5bb5b541abf37b85eb7dff5411afecfe7ff348476f0ab67519b9878c3450"
+    },
+    {
+      "id": "linkarooie-composer",
+      "url": "https://composer.loftwah.com/showcase/",
+      "title": "Loftwah",
+      "heading": "Loftwah",
+      "http": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "profile_sections": [
+        "Featured",
+        "Writing"
+      ],
+      "horizontal_overflow": false,
+      "capture_sha256": "4f0367bb3c375afbe3396f1581dd60dfe875d89b3db6dcbcd885e6f688168f27"
+    },
+    {
+      "id": "depot-article",
+      "url": "https://composer.loftwah.com/articles/depot-agent-feedback-loop",
+      "title": "Before I push the patch \u00b7 Maestro",
+      "heading": "Before I push the patch",
+      "http": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "videos": [
+        {
+          "source": "https://composer.loftwah.com/media-studio/watch/depot-built-for-the-way-we-build-now-20261129.mp4",
+          "captions": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/depot-english.vtt",
+          "duration_seconds": 215.4,
+          "captions_http": 200,
+          "caption_cues": 90
+        },
+        {
+          "source": "https://composer.loftwah.com/media-studio/watch/depot-part-two-20261129.mp4",
+          "captions": "https://composer.loftwah.com/articles/depot-agent-feedback-loop/part-two/depot-part-two.en.vtt",
+          "duration_seconds": 249.2,
+          "captions_http": 200,
+          "caption_cues": 112
+        }
+      ],
+      "capture_sha256": "78639af449fefb4e4804fc852d19103f7047aa7e7c259579fb14f24474a3f48f"
+    }
+  ]
+}
