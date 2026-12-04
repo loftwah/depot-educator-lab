@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_type": "tanstack_typed_route_trial",
+  "workflow_file": ".depot/workflows/enterprise-tanstack.yml",
+  "fixture": "examples/tanstack-linkarooie",
+  "hosted": {
+    "run_id": "77rzgdf7g3",
+    "repo": "loftwah/depot-educator-lab",
+    "ref": "f4656bf2312b7d322d09b484d12aa59f4d4ebe99",
+    "sha": "f4656bf2312b7d322d09b484d12aa59f4d4ebe99",
+    "head_sha": "f4656bf2312b7d322d09b484d12aa59f4d4ebe99",
+    "trigger": "api",
+    "status": "finished",
+    "created_at": "2026-12-04T12:09:47Z",
+    "started_at": "2026-12-04T12:09:48Z",
+    "finished_at": "2026-12-04T12:10:02Z",
+    "workflow_id": "5p93r6f94v",
+    "attempt_id": "8hbhvgp3jb",
+    "log_sha256": "86162e15a3fae02a65618e6e6b0b338775ebb4149a4b2ccec4801529aa851674"
+  },
+  "dependencies": {
+    "node": "22.23.4",
+    "router": "1.163.2",
+    "vite": "8.4.1",
+    "typescript": "6.0.3"
+  },
+  "checks": {
+    "registered_target_compiles": true,
+    "scratch_copy_rejects_unregistered_route": "TS2322",
+    "vite_build": true,
+    "keyboard_opens_known_profile": true,
+    "missing_profile_has_recovery_link": true,
+    "mobile_390_css_px_overflow": false,
+    "local_browser_log_sha256": "9da40b6fe44517efc1cdb8c3f5394f2592114841fffb7ba969bddff28da83d5f"
+  },
+  "scope": "Synthetic Linkarooie-style fixture; hosted build and compiler checks plus a separate local Chrome browser check."
+}
