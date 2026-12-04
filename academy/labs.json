@@ -32,14 +32,14 @@
     "technical": "Use the pinned TypeScript checker to reject an unregistered TanStack Router path.",
     "plain": "Find a broken profile link before somebody ships it.",
     "prerequisites": ["Node 22.12+ with npm; hosted evidence used 22.23.4", "A checkout with the committed npm lock and npm registry access"],
-    "commands": ["cd examples/tanstack-linkarooie","npm ci --ignore-scripts","npm run verify:route","npm run build"],
+    "commands": ["cd examples/tanstack-linkarooie","npm ci --ignore-scripts","npm run verify:route","npm run build","npx --no-install playwright install --only-shell chromium","npm run verify:browser"],
     "alternative": "Use the hosted receipt and explain what TS2322 means. No Java or container tooling is required for the local check.",
     "hints": ["Stay in the example directory for npm commands.", "The scratch-copy assertion is meant to reject a path. The original route is preserved.", "Use npm run dev to try the known profile, then try /profiles/unknown and the link back."],
     "expected": "The original route compiles, TS2322 rejects the unregistered scratch route, and Vite builds.",
     "recovery": "Stop the development server you started. The compiler probe cleans up its scratch copy.",
-    "files": ["examples/tanstack-linkarooie/package.json","examples/tanstack-linkarooie/verify-route-contract.mjs",".depot/workflows/enterprise-tanstack.yml"],
-    "sources": ["https://depot.dev/docs/ci/quickstart","https://tanstack.com/router/latest/docs/installation/manual"],
-    "evidence": ["evidence/enterprise-tanstack-trial-20261204.json"]
+    "files": ["examples/tanstack-linkarooie/package.json","examples/tanstack-linkarooie/verify-route-contract.mjs","examples/tanstack-linkarooie/verify-browser.mjs",".depot/workflows/enterprise-tanstack.yml"],
+    "sources": ["https://depot.dev/docs/ci/quickstart","https://tanstack.com/router/latest/docs/installation/manual","https://playwright.dev/docs/browsers"],
+    "evidence": ["evidence/enterprise-tanstack-trial-20261204.json","evidence/linkarooie-browser-20261205/receipt.json"]
   },
   {
     "id": "benchmark",

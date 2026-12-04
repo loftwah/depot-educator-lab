@@ -12,7 +12,7 @@
     "evidence/depot-trial-20261204.json",
     "evidence/enterprise-rehearsal-k3s1367-20261204.json",
     "https://showcase.loftwah.com/",
-    "evidence/enterprise-tanstack-trial-20261204.json",
+    "evidence/linkarooie-browser-20261205/receipt.json",
     "academy/labs.json",
     "https://maestro.loftwah.com/tour"
   ],
@@ -143,8 +143,12 @@
         "url": "https://github.com/loftwah/depot-educator-lab/tree/main/examples/tanstack-linkarooie"
       },
       {
-        "label": "Hosted and local browser receipt",
+        "label": "TanStack trial receipt · TypeScript",
         "url": "https://github.com/loftwah/depot-educator-lab/blob/main/evidence/enterprise-tanstack-trial-20261204.json"
+      },
+      {
+        "label": "Linkarooie browser regression and recovery · local and hosted",
+        "url": "https://github.com/loftwah/depot-educator-lab/tree/main/evidence/linkarooie-browser-20261205"
       },
       {
         "label": "Academy",

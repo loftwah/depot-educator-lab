@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "source": "365cebfd6d944f480bc22aa92740503206cdbf77",
+  "observedMelbourneDate": "2026-12-05",
+  "scope": "synthetic Linkarooie fixture; Vite SPA preview with Chromium; no hosted app deployment",
+  "workflow": ".depot/workflows/enterprise-tanstack.yml",
+  "replay": [
+    "cd examples/tanstack-linkarooie",
+    "npm ci --ignore-scripts",
+    "npx --no-install playwright install --only-shell chromium",
+    "npm run verify:route",
+    "npm run verify:browser"
+  ],
+  "matchedViteOutputBytes": [
+    true,
+    true
+  ],
+  "hostedArtifactAvailability": "assertion and hashes from completed Depot CI attempt; images retained for local capture only",
+  "billing": {
+    "accountState": "active trial",
+    "attempts": 1,
+    "allocatedCost": null,
+    "billingDetailsAdded": false
+  },
+  "depot": {
+    "repo": "loftwah/depot-educator-lab",
+    "runId": "bhghzcphct",
+    "workflowId": "8bs8rv2b0s",
+    "jobId": "5x5rrhz85x",
+    "attemptId": "3fssb9fqh6",
+    "status": "finished",
+    "source": "365cebfd6d944f480bc22aa92740503206cdbf77",
+    "createdAt": "2026-12-04T13:19:26Z",
+    "startedAt": "2026-12-04T13:19:26Z",
+    "finishedAt": "2026-12-04T13:19:45Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "durationMs": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "__actions_checkout",
+        "durationMs": 674,
+        "conclusion": "success"
+      },
+      {
+        "name": "__actions_setup-node",
+        "durationMs": 3148,
+        "conclusion": "success"
+      },
+      {
+        "name": "__run",
+        "durationMs": 1046,
+        "conclusion": "success"
+      },
+      {
+        "name": "__run_2",
+        "durationMs": 1909,
+        "conclusion": "success"
+      },
+      {
+        "name": "Install pinned headless Chromium and runtime libraries",
+        "durationMs": 4477,
+        "conclusion": "success"
+      },
+      {
+        "name": "Rehearse the broken link and recovery",
+        "durationMs": 1330,
+        "conclusion": "success"
+      },
+      {
+        "name": "Post __actions_setup-node",
+        "durationMs": 207,
+        "conclusion": "success"
+      },
+      {
+        "name": "Post __actions_checkout",
+        "durationMs": 189,
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "durationMs": 0,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "local": {
+    "schemaVersion": 1,
+    "observedAt": "2026-12-04T13:19:35.537Z",
+    "revision": "365cebfd6d944f480bc22aa92740503206cdbf77",
+    "fixtureClean": true,
+    "lane": "local",
+    "node": "v22.23.4",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "chromium": "159.0.8154.6",
+    "lockSha256": "4523acac476ea49c44b8629782d1233fb79de1194ad8ac2de44b9e622ce335ab",
+    "missingProfile": "/profiles/missing-handle",
+    "recoverableProfile": "/profiles/release-demo",
+    "builds": [
+      {
+        "stage": "regression",
+        "sourceSha256": "02ffa0733a3cf61cd02368391f2ca980b392c60f098bbc4d2d015561872e1748",
+        "buildMs": 126,
+        "assets": [
+          {
+            "name": "assets/index-DhZ_mG7h.js",
+            "sha256": "259f09575ba67fc302e5fd602b51e17b9a4af96dcf1966f1c9c9747cca37fee0"
+          },
+          {
+            "name": "assets/index-D-nrznen.css",
+            "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+          },
+          {
+            "name": "index.html",
+            "sha256": "67bb1426dfbcbae3794825d95dbc7463da0e6cf89a4920d494ecad96fc49c9fa"
+          }
+        ],
+        "screens": [
+          {
+            "name": "desktop-keyboard",
+            "viewport": {
+              "width": 1050,
+              "height": 650
+            },
+            "events": [
+              "missing_profile_rendered"
+            ],
+            "captures": [
+              {
+                "file": "regression-desktop-keyboard-dead-end.png",
+                "sha256": "66a848e0f2a0b20c72429f02d0f94b852d2fdb8220d5063706a727db8f753dfe"
+              }
+            ],
+            "outcome": "failed",
+            "assertion": "missing_profile_recovery_link"
+          },
+          {
+            "name": "mobile-touch",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "events": [
+              "missing_profile_rendered"
+            ],
+            "captures": [
+              {
+                "file": "regression-mobile-touch-dead-end.png",
+                "sha256": "d7a18c0332112c805ac6f189fe23ca99dda0f7c8e75521e1a7bb9ecf9af15dc6"
+              }
+            ],
+            "outcome": "failed",
+            "assertion": "missing_profile_recovery_link"
+          }
+        ]
+      },
+      {
+        "stage": "recovery",
+        "sourceSha256": "0a65dfbcd152582fb2f79aca178ff71aa30bb20ad3bea077c76602b9fe982476",
+        "buildMs": 45,
+        "assets": [
+          {
+            "name": "assets/index-D4hs9mye.js",
+            "sha256": "b25790bd9906b704ae7f5634e6f6fd5829ef016a4855f455a4647ddc34053e21"
+          },
+          {
+            "name": "assets/index-D-nrznen.css",
+            "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+          },
+          {
+            "name": "index.html",
+            "sha256": "6879754fa9bbfb403e5e3569c87dbb479dc05a84cde39145edd0238c0901ee2f"
+          }
+        ],
+        "screens": [
+          {
+            "name": "desktop-keyboard",
+            "viewport": {
+              "width": 1050,
+              "height": 650
+            },
+            "events": [
+              "missing_profile_rendered",
+              "missing_profile_recovered",
+              "release_demo_reached"
+            ],
+            "captures": [
+              {
+                "file": "recovery-desktop-keyboard-recovery.png",
+                "sha256": "8c49628a1b704aa5d8ee3abb96f36b1f1d4b83371860a8455e2626fe8a990fa7"
+              },
+              {
+                "file": "recovery-desktop-keyboard-profile.png",
+                "sha256": "0170efb128a18f35b5688d1c8d50fb05691f274e81a829a8290f978ed843ab00"
+              }
+            ],
+            "outcome": "passed"
+          },
+          {
+            "name": "mobile-touch",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "events": [
+              "missing_profile_rendered",
+              "missing_profile_recovered",
+              "release_demo_reached"
+            ],
+            "captures": [
+              {
+                "file": "recovery-mobile-touch-recovery.png",
+                "sha256": "4437b43d49abba33c31a9042f0d3ef948b05d6b252eac209bc9f00047ea9ca86"
+              },
+              {
+                "file": "recovery-mobile-touch-profile.png",
+                "sha256": "7d64c9be1d5c0eeb80319af4e1e0e68dc0df582566368050cb9a9663c1e0bfa3"
+              }
+            ],
+            "outcome": "passed"
+          }
+        ]
+      }
+    ]
+  },
+  "hosted": {
+    "schemaVersion": 1,
+    "observedAt": "2026-12-04T13:19:44.521Z",
+    "revision": "365cebfd6d944f480bc22aa92740503206cdbf77",
+    "fixtureClean": true,
+    "lane": "depot-ci",
+    "node": "v22.23.4",
+    "platform": "linux",
+    "architecture": "x64",
+    "chromium": "159.0.8154.6",
+    "lockSha256": "4523acac476ea49c44b8629782d1233fb79de1194ad8ac2de44b9e622ce335ab",
+    "missingProfile": "/profiles/missing-handle",
+    "recoverableProfile": "/profiles/release-demo",
+    "builds": [
+      {
+        "stage": "regression",
+        "sourceSha256": "02ffa0733a3cf61cd02368391f2ca980b392c60f098bbc4d2d015561872e1748",
+        "buildMs": 101,
+        "assets": [
+          {
+            "name": "assets/index-DhZ_mG7h.js",
+            "sha256": "259f09575ba67fc302e5fd602b51e17b9a4af96dcf1966f1c9c9747cca37fee0"
+          },
+          {
+            "name": "assets/index-D-nrznen.css",
+            "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+          },
+          {
+            "name": "index.html",
+            "sha256": "67bb1426dfbcbae3794825d95dbc7463da0e6cf89a4920d494ecad96fc49c9fa"
+          }
+        ],
+        "screens": [
+          {
+            "name": "desktop-keyboard",
+            "viewport": {
+              "width": 1050,
+              "height": 650
+            },
+            "events": [
+              "missing_profile_rendered"
+            ],
+            "captures": [
+              {
+                "file": "regression-desktop-keyboard-dead-end.png",
+                "sha256": "aca5187dad1a539eb32f2c1221100a21cf022d03c23f8c773194bdb0682d3e37"
+              }
+            ],
+            "outcome": "failed",
+            "assertion": "missing_profile_recovery_link"
+          },
+          {
+            "name": "mobile-touch",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "events": [
+              "missing_profile_rendered"
+            ],
+            "captures": [
+              {
+                "file": "regression-mobile-touch-dead-end.png",
+                "sha256": "2a67a12722760002a885b4e3a4a9f0f1a47bafba2f2300f52a807a35ac4db3db"
+              }
+            ],
+            "outcome": "failed",
+            "assertion": "missing_profile_recovery_link"
+          }
+        ]
+      },
+      {
+        "stage": "recovery",
+        "sourceSha256": "0a65dfbcd152582fb2f79aca178ff71aa30bb20ad3bea077c76602b9fe982476",
+        "buildMs": 62,
+        "assets": [
+          {
+            "name": "assets/index-D4hs9mye.js",
+            "sha256": "b25790bd9906b704ae7f5634e6f6fd5829ef016a4855f455a4647ddc34053e21"
+          },
+          {
+            "name": "assets/index-D-nrznen.css",
+            "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+          },
+          {
+            "name": "index.html",
+            "sha256": "6879754fa9bbfb403e5e3569c87dbb479dc05a84cde39145edd0238c0901ee2f"
+          }
+        ],
+        "screens": [
+          {
+            "name": "desktop-keyboard",
+            "viewport": {
+              "width": 1050,
+              "height": 650
+            },
+            "events": [
+              "missing_profile_rendered",
+              "missing_profile_recovered",
+              "release_demo_reached"
+            ],
+            "captures": [
+              {
+                "file": "recovery-desktop-keyboard-recovery.png",
+                "sha256": "689eb13311b28e61ddd4a2b785a582cfd8b21a9107e42605708e2b0415486f5b"
+              },
+              {
+                "file": "recovery-desktop-keyboard-profile.png",
+                "sha256": "653845d50ed5a6744e582fc2db88c133b38bd123396ac8ed2d1ac69d78e168b4"
+              }
+            ],
+            "outcome": "passed"
+          },
+          {
+            "name": "mobile-touch",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "events": [
+              "missing_profile_rendered",
+              "missing_profile_recovered",
+              "release_demo_reached"
+            ],
+            "captures": [
+              {
+                "file": "recovery-mobile-touch-recovery.png",
+                "sha256": "54cdceebe506dc19379b13219e393f1f6f808e3e2f4775fc095cc4253d426948"
+              },
+              {
+                "file": "recovery-mobile-touch-profile.png",
+                "sha256": "92f20024b680ed95974458bea8793a4c2ee40e32c33c37cfb2f5b282b0b4f225"
+              }
+            ],
+            "outcome": "passed"
+          }
+        ]
+      }
+    ]
+  }
+}

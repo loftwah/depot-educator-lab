@@ -12,9 +12,16 @@ jobs:
         working-directory: examples/tanstack-linkarooie
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: "22.23.4"
       - run: npm ci --ignore-scripts
       - run: npm run verify:route
-      - run: npm run build
+      - name: Install pinned headless Chromium and runtime libraries
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Rehearse the broken link and recovery
+        env:
+          PROOF_LANE: depot-ci
+        run: npm run verify:browser
