@@ -2,9 +2,9 @@ PYTHON ?= python3
 RECEIPT ?= evidence/local-starter/receipt.json
 BENCHMARK_CSV ?= examples/enterprise-delivery/benchmark-synthetic.csv
 
-.PHONY: check proof verify-receipt manifest blind-review job enterprise enterprise-benchmark help
+.PHONY: check proof verify-receipt manifest blind-review job enterprise enterprise-benchmark docker-cache help
 help:
-	@$(PYTHON) -c 'print("make check | proof | job | enterprise | enterprise-benchmark BENCHMARK_CSV=path | verify-receipt RECEIPT=path | manifest | blind-review")'
+	@$(PYTHON) -c 'print("make check | proof | job | enterprise | enterprise-benchmark BENCHMARK_CSV=path | verify-receipt RECEIPT=path | manifest | blind-review | docker-cache")'
 check:
 	$(PYTHON) -B -m unittest discover -s tests -v
 	$(PYTHON) scripts/manifest.py validate templates/episode-manifest.json
@@ -23,3 +23,5 @@ manifest:
 	$(PYTHON) scripts/manifest.py validate templates/episode-manifest.json
 blind-review:
 	$(PYTHON) scripts/blind_review.py templates/blind-review.json
+docker-cache:
+	$(PYTHON) examples/docker-cache/replay.py
