@@ -12,19 +12,32 @@ A second person then starts from the take and the pinned instructions and attemp
 
 ## Non-agent quickstart
 
-Use a clean checkout, Python 3.11+ and Git. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. No third-party packages are required.
+**Predict the failure.** A job queues at second 0, starts at 8 and finishes at 20. Which two numbers would you subtract to tell someone how long they waited for the result?
+
+Open a terminal in an empty directory. You need Git and Python 3.11 or later. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. This local replay uses the public repository and the Python standard library.
 
 ```sh
 python3 --version
 git --version
-python3 scripts/proof.py run
+git clone https://github.com/loftwah/depot-educator-lab.git
+cd depot-educator-lab
+git checkout --detach 1635f5395bfb0568f592907f7c388183aac91d44
+python3 scripts/proof.py run --output .lab-runs/first-replay
+python3 scripts/proof.py verify .lab-runs/first-replay/receipt.json
 ```
 
-The harness creates an isolated local Git repository, commits its synthetic baseline, runs the test, edits one line without committing, runs the same test and restores the line before running it again. Your checkout is not modified. A new `.lab-runs/` directory retains all three logs, patches, source snapshots and `receipt.json`.
+The baseline should exit `0`, the regression `1` and the fix `0`. Open `.lab-runs/first-replay/` and read `regression.patch` beside the failed assertion in `regression.log`. Could you explain the missing eight seconds to someone looking at that change?
 
-```sh
-python3 scripts/proof.py verify .lab-runs/<printed-run>/receipt.json
-```
+<details>
+<summary>Reveal where the eight seconds went</summary>
+
+The edit subtracts the time execution started. That gives 12 seconds of execution and drops the eight seconds in the queue. Subtract the time the job entered the queue and you get the full 20. The assertion stays the same across all three runs.
+
+</details>
+
+The harness creates an isolated local Git repository, commits its synthetic baseline, runs the test, edits one line without committing, runs the same test and restores the line before running it again. The first replay saves all three logs, patches, source snapshots and `receipt.json` in `.lab-runs/first-replay/`. Run `python3 scripts/proof.py run` for another replay. It prints a fresh receipt path and keeps your first run.
+
+Try this on the [Maestro build receipt](../evidence/depot-trial-20261204.json). Find run `bhc3jd82t3` and compare its execution and elapsed times. Which one includes the queue?
 
 Keep the failed log. The verifier checks hashes, actual exit sequence, named failing assertion, unchanged fixture commit and restored source. It is an unsigned local integrity check, not an authenticity attestation or independent human approval.
 
