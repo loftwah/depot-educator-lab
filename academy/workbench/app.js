@@ -7,11 +7,21 @@ const timeline = byId('timeline');
 const storageKey = 'depot-academy.practice.v1';
 let passed = new Set();
 let current;
+let lastLesson;
 let editedYaml = false;
 
+function getSavedPasses(value) {
+  try {
+    const saved = JSON.parse(value || '[]');
+    return Array.isArray(saved) ? saved.filter(id => lessons.some(lesson => lesson.id === id)) : [];
+  } catch {
+    return [];
+  }
+}
+
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-  if (Array.isArray(saved)) passed = new Set(saved.filter(id => lessons.some(lesson => lesson.id === id)));
+  lastLesson = localStorage.getItem(storageKey + '.last');
+  passed = new Set(getSavedPasses(localStorage.getItem(storageKey)));
 } catch {
   // Storage can be disabled. The current visit remains usable.
 }
@@ -19,6 +29,7 @@ try {
 function savePass() {
   passed.add(current.id);
   try {
+    for (const id of getSavedPasses(localStorage.getItem(storageKey))) passed.add(id);
     localStorage.setItem(storageKey, JSON.stringify([...passed]));
   } catch {
     // Keep the in-memory completion when storage is unavailable.
@@ -37,7 +48,7 @@ function drawNavigation() {
   byId('progress').max = lessons.length;
   byId('progress').value = passed.size;
   const list = element('ul');
-  for (const [index, lesson] of lessons.entries()) {
+  for (const [index, lesson] of courseOrder.entries()) {
     const item = element('li');
     const link = element('a');
     link.href = '#' + lesson.id;
@@ -58,10 +69,56 @@ function focusExercise() {
   byId('exercise').scrollIntoView({block: 'start'});
 }
 
+function selectCourse(focus) {
+  byId('course').hidden = false;
+  byId('lesson-layout').hidden = true;
+  const next = courseOrder.find(lesson => lesson.id === lastLesson && !passed.has(lesson.id))
+    || courseOrder.find(lesson => !passed.has(lesson.id));
+  const action = byId('continue');
+  action.href = '#' + (next || courseOrder[0]).id;
+  action.textContent = !next ? 'Review exercises' : passed.size || lastLesson ? 'Continue practice' : 'Start parallel steps';
+  byId('modules').replaceChildren(...modules.map(module => {
+    const section = element('section', '', 'module');
+    const count = module.ids.filter(id => passed.has(id)).length;
+    section.append(element('h3', module.title), element('p', count + ' / ' + module.ids.length + ' passed', 'module-count'));
+    const list = element('ul');
+    for (const id of module.ids) {
+      const lesson = lessons.find(row => row.id === id);
+      const item = element('li');
+      const link = element('a', lesson.title);
+      link.href = '#' + id;
+      item.append(link);
+      if (passed.has(id)) item.append(element('span', 'Done', 'course-done'));
+      list.append(item);
+    }
+    section.append(list);
+    return section;
+  }));
+  if (focus) focusCourse(location.hash === "#course-path");
+}
+
+function focusCourse(focusPath = false) {
+  const target = byId(focusPath ? 'course-path' : 'course');
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: 'start'});
+}
+
 function selectLesson({ focus = false } = {}) {
-  current = lessons.find(lesson => '#' + lesson.id === location.hash) || lessons[0];
+  current = lessons.find(lesson => '#' + lesson.id === location.hash);
+  if (!current) {
+    selectCourse(focus);
+    return;
+  }
+  byId('course').hidden = true;
+  byId('lesson-layout').hidden = false;
+  lastLesson = current.id;
+  try {
+    localStorage.setItem(storageKey + '.last', lastLesson);
+  } catch {
+    // Continue to work without persistent storage.
+  }
   drawNavigation();
-  byId('position').textContent = 'CI practice / ' + (lessons.indexOf(current) + 1) + ' of ' + lessons.length;
+  byId('position').textContent = 'CI practice / ' + (courseOrder.indexOf(current) + 1) + ' of ' + lessons.length;
   byId('title').textContent = current.title;
   byId('question').textContent = current.question;
   const inputs = current.options.map((text, index) => {
@@ -80,11 +137,9 @@ function selectLesson({ focus = false } = {}) {
   byId('hint').textContent = 'Show hint';
   byId('hint').setAttribute('aria-expanded', 'false');
   byId('hint').setAttribute('aria-controls', 'hint-line');
-  byId('badge').className = '';
-  byId('badge').textContent = 'Ready';
+  showSavedState();
   byId('feedback').textContent = '';
   byId('output').textContent = '';
-  byId('next').hidden = true;
   timeline.hidden = true;
   byId('proof-kind').textContent = current.kind;
   byId('proof').textContent = current.proof;
@@ -93,10 +148,15 @@ function selectLesson({ focus = false } = {}) {
     link.href = href;
     return link;
   }));
-  const replay = byId('evidence').querySelector('details');
+  byId('lesson-note').textContent = current.note;
+  byId('next-step').textContent = current.nextStep;
+  byId('next-step-title').textContent = current.id === 'packages' ? 'Supported formats and age policy' : 'Try it on a real job';
+  byId('apply').open = false;
+  const replay = byId('replay');
   replay.open = false;
   replay.hidden = !current.command;
   byId('command').textContent = current.command || '';
+  byId('tools').textContent = current.command?.startsWith('bash') ? 'Bash, Node 22 and npm' : 'Python 3.11 or newer';
   byId('copy-status').textContent = '';
   byId('context').hidden = !current.chart;
   byId('context').open = false;
@@ -105,6 +165,15 @@ function selectLesson({ focus = false } = {}) {
   byId('yaml').value = current.chart ? plans[1] : '';
   editedYaml = false;
   byId('attempt').hidden = false;
+  byId('save-plan').hidden = current.id !== 'capstone' || !passed.has('capstone');
+  const experiment = byId('experiment');
+  experiment.hidden = !current.experiment;
+  if (current.experiment) {
+    byId('experiment-label').textContent = current.experiment.label;
+    byId('experiment-choice').replaceChildren(...current.experiment.options.map(([value, label]) => new Option(label, value)));
+    byId('experiment-choice').value = current.experiment.initial;
+    showExperiment();
+  }
   byId('evidence').hidden = false;
   if (focus) focusExercise();
 }
@@ -129,6 +198,14 @@ function drawTimeline(steps) {
   timeline.hidden = false;
 }
 
+function showSavedState() {
+  const completed = passed.has(current.id);
+  byId('badge').textContent = completed ? 'Passed' : 'Ready';
+  byId('badge').className = completed ? 'pass' : '';
+  byId('next').hidden = !completed;
+  byId('next').textContent = current.id === 'capstone' ? 'Back to course path' : 'Next exercise';
+}
+
 function showResult(correct, feedback, output, chart) {
   if (correct) {
     savePass();
@@ -138,9 +215,10 @@ function showResult(correct, feedback, output, chart) {
   byId('badge').className = correct ? 'pass' : 'fail';
   byId('feedback').textContent = feedback;
   byId('output').textContent = output;
-  const index = lessons.indexOf(current);
-  byId('next').hidden = !correct || (index === lessons.length - 1 && passed.size === lessons.length);
-  byId('next').textContent = index === lessons.length - 1 ? 'Next unfinished exercise' : 'Next exercise';
+  const index = courseOrder.indexOf(current);
+  byId('next').hidden = !correct;
+  byId('next').textContent = index === lessons.length - 1 ? 'Back to course path' : 'Next exercise';
+  if (correct && current.id === 'capstone') byId('save-plan').hidden = false;
   timeline.hidden = !chart;
   if (chart) drawTimeline(chart);
 }
@@ -174,8 +252,33 @@ byId('hint').addEventListener('click', () => {
   byId('hint').setAttribute('aria-expanded', String(!hint.hidden));
 });
 byId('next').addEventListener('click', () => {
-  const next = lessons[lessons.indexOf(current) + 1] || lessons.find(lesson => !passed.has(lesson.id));
-  if (next) location.hash = next.id;
+  const next = courseOrder[courseOrder.indexOf(current) + 1];
+  location.hash = next ? next.id : 'course';
+});
+function showExperiment() {
+  byId('experiment-output').textContent = runExperiment(current.id, Number(byId('experiment-choice').value));
+}
+byId('experiment-choice').addEventListener('change', showExperiment);
+byId('save-plan').addEventListener('click', () => {
+  const plan = [
+    '# CI trial plan',
+    '',
+    '- Repository and commit:',
+    '- Who waits for this check:',
+    '- Baseline: install → lint → build → test',
+    '- Candidate: keep one install; run lint beside build → test',
+    '- Hold fixed: runner size, source, required checks and cache state',
+    '- Record: queue time, elapsed time, retries, cost and artifact SHA-256',
+    '- Revert if a required check or output changes unexpectedly',
+    '- Provider fixture: ' + parallelRun,
+    '',
+  ].join('\n');
+  const url = URL.createObjectURL(new Blob([plan], {type: 'text/markdown;charset=utf-8'}));
+  const link = element('a');
+  link.href = url;
+  link.download = 'ci-trial-plan.md';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 byId('copy').addEventListener('click', async () => {
   try {
@@ -188,7 +291,8 @@ byId('copy').addEventListener('click', async () => {
 });
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
-  focusExercise();
+  if (current) focusExercise();
+  else focusCourse();
 });
 navigation.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -198,5 +302,16 @@ navigation.addEventListener('click', event => {
   focusExercise();
 });
 if (matchMedia('(max-width: 800px)').matches) byId('contents').open = false;
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey) return;
+  passed = new Set(getSavedPasses(event.newValue));
+  if (current) {
+    drawNavigation();
+    if (!byId('output').textContent) showSavedState();
+    byId('save-plan').hidden = current.id !== 'capstone' || !passed.has('capstone');
+  } else {
+    selectCourse(false);
+  }
+});
 window.addEventListener('hashchange', () => selectLesson({focus: true}));
 selectLesson();

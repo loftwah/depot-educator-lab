@@ -8,6 +8,8 @@ const choicesRun = lesson => 'python3 examples/ci-decisions/replay.py ' + lesson
 const lessons = [
   {
     id: 'parallel', title: 'Parallel steps',
+    note: "One checkout, one npm ci. Lint, unit test and build can fan out in the same Depot CI job when they are independent. Put a build and any test that reads its output in one sequential branch. The workspace is shared. Step outputs, environment and path changes rejoin after the block.",
+    nextStep: "Check shared writes before moving a step. To keep sibling logs after a failure, set fail-fast: false. A required failure still fails the group. Use continue-on-error for a check that may fail without failing the group.",
     question: 'Which steps can run together when the test needs a file from the build?',
     hint: 'Only the test reads result.txt.',
     options: ['lint, build, then test', 'lint, build and test together', 'lint beside build → test'],
@@ -28,7 +30,9 @@ const lessons = [
     sources: [['Run receipt', parallelRun], ['Parallel steps syntax', 'https://depot.dev/docs/ci/how-to-guides/parallel-steps']],
     command: 'bash examples/parallel-steps/replay.sh',
   }, {
-    id: 'packages', title: 'Package age',
+    id: 'packages', title: 'Depot Packages',
+    note: "A Private repo takes your publishes. A Cache repo fetches upstream. A Virtual repo puts both behind one URL for the same format. Depot launched Packages with 13 formats. Minimum release age applies to supported upstream formats. Check publish-time support for your format.",
+    nextStep: "Try the age control. At launch: npm, PyPI, Maven, NuGet, RubyGems, Cargo, Helm, Debian, RPM, Alpine, Terraform, Composer and Conda. APT has no minimum release age because it lacks reliable publish times.",
     question: 'Minimum release age: 24h. Can you install upstream 2.1.0?',
     hint: 'Look at upstream 2.1.0’s publish time.',
     options: ['No. It’s too new.', 'No. It’s private.', 'Yes.'],
@@ -36,10 +40,13 @@ const lessons = [
     outcomes: ['24h → private 1.0.0, upstream 2.0.0\n 0h → add upstream 2.1.0', 'upstream 2.1.0 comes from the cache repository', 'upstream 2.1.0 is younger than 24h'],
     kind: 'Local exercise · npm policy model',
     proof: 'private 1.0.0     1h old\nupstream 2.0.0    4d old\nupstream 2.1.0    2h old',
-    sources: [['Packages launch', 'https://depot.dev/blog/introducing-depot-packages'], ['Repository policy', 'https://depot.dev/docs/packages/repositories']],
+    sources: [['Packages launch', 'https://depot.dev/blog/introducing-depot-packages'], ['Repository policy', 'https://depot.dev/docs/packages/repositories'], ['APT policy exception', 'https://depot.dev/docs/packages/apt']],
     command: choicesRun('packages'),
+    experiment: { label: 'Minimum release age', options: [[0, '0 hours'], [24, '24 hours'], [72, '72 hours']], initial: 24 },
   }, {
     id: 'astral', title: 'Astral · uv and Ruff',
+    note: "Depot reports 4m12s to 2m23s for uv Linux tests and 14m to 3m for Ruff ecosystem tests on eight CPUs. Astral runs more than 100 jobs for uv’s integration suite alone. Keep those three facts in separate rows.",
+    nextStep: "Find the runner shape and the workload alongside each result before you use it in a comparison.",
     question: 'uv Linux tests: 4m12s → 2m23s. Time saved?',
     hint: '252s − 143s',
     options: ['11 minutes', '1 minute 49 seconds', '2 minutes 23 seconds'],
@@ -50,6 +57,8 @@ const lessons = [
     sources: [['Astral case study', 'https://depot.dev/customers/astral']],
   }, {
     id: 'shards', title: 'Test splitting',
+    note: "Iris reported 7m39s for one job. Two through seven jobs took 4m34s, 3m11s, 2m43s, 2m12s, 1m47s and 1m37s. Her example uses JUnit history to balance the files.",
+    nextStep: "Open Iris’s configuration. Count every file once, and check the last shard and total job time.",
     question: 'Run all six files. Which split finishes first?',
     hint: 'Total across both shards: 124s.',
     options: ['100s + 24s', '60s + 56s', '60s + 64s'],
@@ -60,7 +69,9 @@ const lessons = [
     sources: [['Iris’s seven-job trial', 'https://depot.dev/blog/splitting-a-real-test-suite-with-depot'], ['Split tests by timing', 'https://depot.dev/docs/ci/how-to-guides/split-tests']],
     command: choicesRun('shards'),
   }, {
-    id: 'xcode', title: 'Xcode compilation cache',
+    id: 'xcode', title: 'Xcode 26 compilation cache',
+    note: "On Depot macOS GitHub Actions runners, Xcode 26 builds get compilation caching automatically when the default connection is enabled. The runner supplies XCODE_XCCONFIG_FILE. A job’s own config wins. Set DEPOT_XCODE_CACHE_ENABLED to 0 on a job or workflow to opt out.",
+    nextStep: "Use Peter’s settings and the cache-summary action to record cold, warm and opt-out builds.",
     question: 'How do you turn the Xcode cache off for one job?',
     hint: 'Look for a job environment variable.',
     options: ['DEPOT_XCODE_CACHE_ENABLED: 0', 'depot/xcode-compilation-cache-summary@v1', 'Run the same build again'],
@@ -72,6 +83,8 @@ const lessons = [
     command: choicesRun('xcode'),
   }, {
     id: 'planetscale', title: 'PlanetScale · Queue bursts',
+    note: "Depot reports a Vitess PR could trigger 200–400 jobs. Builds used to stack up for 20–30 minutes. Nick Van Wiggeren said the team stopped thinking about the runner problem after the move. The exercise uses a 300-job burst to make the queue visible.",
+    nextStep: "Change the slot count. Keep job duration fixed and look at when the last job starts.",
     question: '300 jobs, 30 slots. Last start?',
     hint: 'Batch one starts at 0s.',
     options: ['15m', '13m30s', '90s'],
@@ -81,8 +94,11 @@ const lessons = [
     proof: 'Jobs            300\nSlots            30\nTime per job   90 s',
     sources: [['PlanetScale and Vitess', 'https://depot.dev/customers/planetscale']],
     command: choicesRun('burst'),
+    experiment: { label: 'Runner slots', options: [[15, '15 slots'], [30, '30 slots'], [60, '60 slots']], initial: 30 },
   }, {
     id: 'metal', title: 'Depot Metal · Host drain',
+    note: "Depot Metal fingerprints jobs and uses successful run history to estimate runtime. Among eligible hosts, the autoscaler looks at the last expected finish. Depot reported completed-drain p99 falling from just over three hours to around one hour. Other autoscaler changes contributed.",
+    nextStep: "Give one job on the quickest host a longer estimate. Does the host still win?",
     question: 'All hosts eligible. Which empties first?',
     hint: 'Pick the lowest maximum.',
     options: ['A · 30m', 'C · 3m and 12m', 'B · 4m and 7m'],
@@ -92,8 +108,11 @@ const lessons = [
     proof: 'A   [30]\nB   [ 4, 7]\nC   [ 3,12]',
     sources: [['Iris on job fingerprints', 'https://depot.dev/blog/how-job-fingerprints-help-us-scale-down-faster']],
     command: choicesRun('drain'),
+    experiment: { label: 'Host B’s last estimate', options: [[7, '7 minutes'], [15, '15 minutes'], [35, '35 minutes']], initial: 7 },
   }, {
     id: 'nominal', title: 'Nominal · Linker and builds',
+    note: "Depot reports Windows linking at eight minutes before and 30 seconds after. Docker builds across three services went from 12 minutes to four. More AI-assisted PRs can raise demand for validation.",
+    nextStep: "Track linking, container builds and time to verify a PR on their own clocks.",
     question: '30s for which workload?',
     hint: 'Check each timing row.',
     options: ['Windows linking', 'Docker builds for three services', 'End-to-end time for every PR'],
@@ -104,6 +123,8 @@ const lessons = [
     sources: [['Nominal case study', 'https://depot.dev/customers/nominal']],
   }, {
     id: 'sizing', title: 'Runner size',
+    note: "Depot’s sizing guide compares three jobs across five runner sizes. More CPU and memory can improve a job, then hit a point where bigger hardly helps. Use the sample cost and time to pick one size under your target.",
+    nextStep: "Keep the source, cache state and checks fixed. Record CPU, peak memory, elapsed time and paid retries.",
     question: 'Spend as little as possible. Finish within 75s.',
     hint: 'Exclude 150s, then compare the cost per run.',
     options: ['2 CPUs · 150s', '4 CPUs · 72s', '16 CPUs · 59s'],
@@ -115,6 +136,8 @@ const lessons = [
     command: choicesRun('size'),
   }, {
     id: 'jane', title: 'Jane · Cost and time',
+    note: "Jane had more than 250 developers. Depot reports 55% lower GitHub Actions spend and a 20% build-time decrease from a single-line change. One is the wider bill. The other is a build measurement.",
+    nextStep: "For your own trial, compare the complete bill and use cost per successful check.",
     question: 'Jane saw a 55% drop. In what?',
     hint: 'One-line change: 20% less build time.',
     options: ['Elapsed time for one build', 'Time to start a job', 'GitHub Actions spend'],
@@ -125,6 +148,8 @@ const lessons = [
     sources: [['Jane case study', 'https://depot.dev/customers/jane-app']],
   }, {
     id: 'mcp', title: 'Managed Agents · Shared MCP',
+    note: "Attach a server once and reuse it from supported Managed Agents connections. Each sandbox calls the Depot proxy with a short-lived identity. The proxy adds the upstream credential. The upstream token stays outside the sandbox.",
+    nextStep: "Check the provider setup. In an authorised workspace, make the same read-only call on two connections and check what each can reach.",
     question: 'Where’s the upstream MCP credential?',
     hint: 'Look between the sandbox and the upstream server.',
     options: ['At Depot’s MCP proxy', 'In the sandbox environment', 'In the agent prompt'],
@@ -135,4 +160,26 @@ const lessons = [
     sources: [['Depot’s proxy walkthrough', 'https://depot.dev/blog/mcp-in-managed-agents'], ['Provider setup', 'https://depot.dev/docs/managed-agents/overview#use-mcp-servers-in-runs']],
     command: choicesRun('mcp'),
   },
+  {
+    id: 'capstone', title: 'Plan your CI trial',
+    question: 'Lint waits on setup. Tests read the build output. What do you try first?',
+    hint: 'Same checks and same code. Make one scheduling change.',
+    note: 'Pick one workflow. Write down what it reads and writes, who waits for it and what a useful improvement looks like.',
+    nextStep: 'Take the trial plan to a scratch branch. Run the baseline and candidate on the same revision, similar cache state and the same runner size.',
+    options: ['Change the runner size and remove the slow test', 'Keep one install, run lint beside build → test', 'Fan out setup, lint, build and test'],
+    correct: 1,
+    outcomes: ['The required check is missing. Pick a change that preserves it.', 'One change. Compare elapsed time, required checks and artifact hash.', 'Both lint and build may start before setup. Test may read an absent file.'],
+    kind: 'Local exercise · take it to your repo',
+    proof: 'Baseline: install → lint → build → test\nSame inputs, assertions and artifact.',
+    sources: [['Provider run receipt', parallelRun], ['Runner canary dataset', lab + '/blob/ff99d6c719ce07f908517912506b1429e00b721f/examples/enterprise-delivery/runner-canary.csv']],
+    command: 'bash examples/parallel-steps/replay.sh',
+  },
 ];
+
+const modules = [
+  { title: 'Build and test', ids: ['parallel', 'shards', 'xcode'] },
+  { title: 'CI at scale', ids: ['astral', 'planetscale', 'metal', 'nominal', 'sizing', 'jane'] },
+  { title: 'Dependencies and handoff', ids: ['packages', 'mcp', 'capstone'] },
+];
+
+const courseOrder = modules.flatMap(module => module.ids.map(id => lessons.find(lesson => lesson.id === id)));

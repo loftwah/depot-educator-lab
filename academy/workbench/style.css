@@ -617,3 +617,162 @@ footer p {
 .timing-text {
   text-align: right;
 }
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(.6rem, 2vw, 1.65rem);
+  font-weight: 640;
+  font-size: .88rem;
+}
+
+.course {
+  max-width: 92rem;
+  margin: auto;
+}
+
+.course-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 1fr);
+  align-items: center;
+  gap: clamp(1.35rem, 5vw, 5rem);
+}
+
+.course-art {
+  display: block;
+  min-width: 0;
+}
+
+.course-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--rail);
+}
+
+.course-copy p:not(.lead) {
+  color: var(--muted);
+  margin-top: .75rem;
+  max-width: 33ch;
+}
+
+.course-action {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+}
+
+#course-path {
+  margin-top: clamp(2rem, 5vw, 4.1rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.3rem;
+}
+
+#course-path h2 {
+  font: 600 clamp(1.5rem, 2.5vw, 2.4rem)/1.15 Barlow, system-ui, sans-serif;
+}
+
+#modules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 3.5rem);
+}
+
+.module h3 {
+  margin: 1rem 0 .1rem;
+  font-size: 1.02rem;
+}
+
+.module-count,
+.lesson-note,
+#tools {
+  color: var(--muted);
+  font-size: .91rem;
+}
+
+.module-count {
+  margin-bottom: .35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.module ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.module li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.module a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .35rem 0;
+}
+
+.course-done {
+  color: var(--green);
+  font-size: .75rem;
+}
+
+.lesson-note {
+  margin: .8rem 0 .6rem;
+}
+
+#tools {
+  margin: .55rem 0 0;
+}
+
+.experiment {
+  padding: .95rem 1.05rem;
+  margin-top: 1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.experiment label {
+  display: inline-block;
+  margin: .55rem .55rem .3rem 0;
+}
+
+.experiment select {
+  padding: .3rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (max-width: 700px) {
+  #modules {
+    grid-template-columns: 1fr;
+  }
+
+  .course-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .course-copy {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .course-art img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .top-nav .repo {
+    display: none;
+  }
+}

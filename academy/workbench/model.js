@@ -25,8 +25,8 @@ function checkPlan(source) {
     const token = item[2];
     const task = item[3];
     stepIndent ??= indent;
-    if (inParallel && indent > stepIndent) parallelIndent ??= indent;
-    if (branch && indent > parallelIndent) branchIndent ??= indent;
+    if (inParallel && indent >= stepIndent + 2) parallelIndent ??= indent;
+    if (branch && indent >= parallelIndent + 2) branchIndent ??= indent;
     if (indent === stepIndent && token === 'parallel:') {
       if (parallel) return null;
       parallel = [];
@@ -75,4 +75,20 @@ function checkPlan(source) {
   const passes = testStart >= buildEnd;
   const overlaps = Math.max(lintStart, buildStart) < Math.min(lintEnd, buildEnd);
   return {entries, passes, overlaps};
+}
+
+function runExperiment(id, value) {
+  if (id === 'packages') {
+    const visible = [['upstream 2.0.0', 96], ['upstream 2.1.0', 2]]
+      .filter(([, age]) => age >= value)
+      .map(([version]) => version);
+    return ['Visible versions', 'private 1.0.0', ...visible].join('\n');
+  }
+  if (id === 'planetscale') {
+    const start = Math.floor(299 / value) * 90;
+    return 'Last start · ' + Math.floor(start / 60) + 'm ' + (start % 60) + 's';
+  }
+  const hosts = [['A', 30], ['B', value], ['C', 12]];
+  const [host, time] = hosts.reduce((first, candidate) => candidate[1] < first[1] ? candidate : first);
+  return 'Host ' + host + ' drains first · ' + time + ' minutes';
 }

@@ -12,16 +12,34 @@
 <script defer src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#exercise">Skip to exercise</a>
+<a class="skip" href="#exercise">Skip to content</a>
 <header class="top">
-  <a class="brand" href="#parallel"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Depot Academy</a>
-  <a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a>
+  <a class="brand" href="#course"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Depot Academy</a>
+  <nav class="top-nav" aria-label="Academy"><a href="#course-path">Course path</a><a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a></nav>
 </header>
-<div class="layout">
+<main id="course" class="course" tabindex="-1" hidden>
+  <section class="course-intro" aria-labelledby="course-title">
+    <picture class="course-art">
+      <source media="(max-width:600px)" srcset="art/course-portrait.webp">
+      <img src="art/course-wide.webp" width="1200" height="800" alt="">
+    </picture>
+    <div class="course-copy">
+      <h1 id="course-title">CI practice</h1>
+      <p class="lead">Let’s actually use it for something.</p>
+      <p>Try a workflow, find the wait and take a trial plan back to your repo.</p>
+      <a id="continue" href="#parallel" class="primary course-action">Start parallel steps</a>
+    </div>
+  </section>
+  <section id="course-path" tabindex="-1" aria-labelledby="path-title">
+    <h2 id="path-title">Course path</h2>
+    <div id="modules"></div>
+  </section>
+</main>
+<div class="layout" id="lesson-layout">
   <aside class="rail">
     <details id="contents" open>
-      <summary>CI practice <span id="count">0 / 11</span></summary>
-      <progress id="progress" max="11" value="0" aria-label="Exercises passed"></progress>
+      <summary>CI practice <span id="count">0 / 12</span></summary>
+      <progress id="progress" max="12" value="0" aria-label="Exercises passed"></progress>
       <nav id="lesson-list" aria-label="Exercises"></nav>
     </details>
   </aside>
@@ -47,21 +65,35 @@
           <div id="timeline" hidden></div>
           <pre id="output" tabindex="0" aria-label="Exercise output"></pre>
         </section>
-        <div class="next-row"><button class="primary" type="button" id="next" hidden>Next exercise</button></div>
+        <section id="experiment" class="experiment" hidden aria-labelledby="experiment-title">
+          <h2 id="experiment-title">Change the input</h2>
+          <label id="experiment-label" for="experiment-choice"></label>
+          <select id="experiment-choice"></select>
+          <pre id="experiment-output" role="status" aria-atomic="true"></pre>
+        </section>
+        <div class="next-row">
+          <button class="quiet" type="button" id="save-plan" hidden>Download trial plan</button><button class="primary" type="button" id="next" hidden>Next exercise</button></div>
       </div>
       <aside class="evidence" id="evidence" hidden aria-labelledby="evidence-heading">
         <h2 id="evidence-heading">Evidence</h2>
         <div class="proof-kind" id="proof-kind"></div>
         <pre id="proof" tabindex="0" aria-label="Evidence excerpt"></pre>
+        <p class="lesson-note" id="lesson-note"></p>
+        <details class="context" id="apply">
+          <summary id="next-step-title">Try it on a real job</summary>
+          <p id="next-step"></p>
+        </details>
         <div id="sources" class="sources"></div>
         <details class="context" id="context">
           <summary>Why shouldn’t I just use GitHub Actions?</summary>
           <p>Using Depot or something like it should be something I can turn on or off, right? Same with GitHub Actions and local, or yolo mode with nothing.</p>
+          <p>Fixing one GitHub Actions runner? Keep your workflow and change its runner label. For a same-job parallel block, use Depot CI. In GitHub Actions, use jobs for workflow-level concurrency.</p>
           <a href="https://github.com/loftwah/depot-educator-lab/blob/c7b6b5b92f2aa0a84de5457ec729f9a43d5307b3/README.md">Dean’s lab notes</a>
           <a href="https://depot.dev/resources/guides/depot-ci-vs-github-actions-runners">Compare the two Depot products</a>
         </details>
-        <details class="replay">
+        <details class="replay" id="replay">
           <summary>Replay from a checkout</summary>
+          <p id="tools"></p>
           <pre id="command" tabindex="0" aria-label="Replay command"></pre>
           <button type="button" id="copy" class="quiet">Copy command</button><span id="copy-status" role="status"></span>
         </details>
@@ -69,6 +101,6 @@
     </div>
   </main>
 </div>
-<footer><p>Dean Lofts’s independent lab. AI helped edit this page.</p><p>Progress stays in this browser. <a href="https://github.com/loftwah/depot-educator-lab/issues/32">Report an issue</a></p></footer>
+<footer><p>Dean Lofts’s independent lab. AI helped edit this page and make the covers.</p><p>Progress stays in this browser. <a href="https://github.com/loftwah/depot-educator-lab/issues/32">Report an issue</a></p></footer>
 </body>
 </html>
