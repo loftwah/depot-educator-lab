@@ -80,6 +80,15 @@ async function acceptJourney(page, profile, origin, stage, result) {
   const destination = await page.getByRole('link', { name: 'Build and rollback lab' }).getAttribute('href');
   const otherLink = await page.getByRole('link', { name: 'DevOps Round Robin' }).getAttribute('href');
   result.destinations = { destination, otherLink };
+  if (seededDestination) {
+    await page.evaluate(({ destination, otherLink }) => {
+      const probe = document.createElement('pre');
+      probe.textContent = 'Browser probe · rendered hrefs\n' + destination + '\n' + otherLink;
+      probe.style.whiteSpace = 'pre-wrap';
+      probe.style.overflowWrap = 'anywhere';
+      document.querySelector('main').append(probe);
+    }, result.destinations);
+  }
   if (destination !== reviewedDestination || otherLink !== otherDestination) {
     result.captures.push(await capture(page, `${stage}-${profile.name}-wrong-link.png`));
     throw new PreviewMismatch('profile_link_destination_mismatch');
@@ -97,6 +106,12 @@ async function runBuild(browser, source, stage) {
     await cp(join(lab, 'package.json'), join(root, 'package.json'));
     await symlink(join(lab, 'node_modules'), join(root, 'node_modules'), 'junction');
     await writeFile(join(root, 'src/main.tsx'), source);
+    if (seededDestination) {
+      await cp(join(lab, 'tsconfig.json'), join(root, 'tsconfig.json'));
+      execFileSync(process.execPath, [join(lab, 'node_modules/typescript/bin/tsc'), '--noEmit'], {
+        cwd: root, encoding: 'utf8', stdio: 'pipe',
+      });
+    }
     const started = performance.now();
     const bundle = await build({ root, configFile: false, logLevel: 'warn' });
     const buildMs = Math.round(performance.now() - started);
@@ -135,7 +150,7 @@ async function runBuild(browser, source, stage) {
           await context.close();
         }
       }
-      return { stage, sourceSha256: sha256(source), buildMs, assets, screens };
+      return { stage, sourceSha256: sha256(source), ...(seededDestination && { typecheck: "passed" }), buildMs, assets, screens };
     } finally {
       await service.close();
     }
