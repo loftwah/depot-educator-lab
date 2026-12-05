@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from base64 import b64encode
 from io import BytesIO
+from hashlib import sha256
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -54,7 +55,8 @@ def export():
     project_css = (root / "project.css").read_text()
     html = html.replace('<link rel="stylesheet" href="project.css">', f"<style>\n{project_css}</style>")
 
-    files = ("lessons.js", "model.js", "app.js", "project-archive.js", "project.js")
+    files = ("lessons.js", "model.js", "missions.js", "arcade-cases.js", "incident.js", "app.js", "arcade.js",
+             "project-archive.js", "project.js")
     for filename in files:
         html = html.replace(f'<script defer src="{filename}"></script>', "")
     script = "\n".join((root / filename).read_text() for filename in files)
@@ -62,10 +64,12 @@ def export():
         raise ValueError("A script contains a closing script tag")
     license_text = (root / "fonts" / "OFL.txt").read_text()
     license_comment = license_text.replace("--", "—")
-    return html.replace(
+    result = html.replace(
         "</body>",
         f"<!-- Barlow font license\n{license_comment}-->\n<script>\n{script}</script>\n</body>",
     )
+    revision = sha256(result.encode("utf-8")).hexdigest()
+    return result.replace('data-review-revision="source-checkout"', f'data-review-revision="{revision}"', 1)
 
 
 def build_starter(repo):

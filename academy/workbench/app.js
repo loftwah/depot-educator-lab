@@ -10,6 +10,140 @@ let passed = new Set();
 let current;
 let editedYaml = false;
 let trialDetails;
+const projectDrills = {parallel: 'schedule', shards: 'shards'};
+const missionForm = byId('mission-form');
+let mission = missions[0];
+let handsOn = savedSet('.hands-on');
+let cleared = savedSet('.missions');
+
+function savedSet(suffix) {
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey + suffix));
+    return new Set(Array.isArray(stored) ? stored.filter(id => typeof id === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function remember(set, suffix, id) {
+  for (const item of savedSet(suffix)) set.add(item);
+  set.add(id);
+  try {
+    localStorage.setItem(storageKey + suffix, JSON.stringify([...set]));
+  } catch {
+    // The receipt can still be downloaded during this visit.
+  }
+}
+
+function quizChoices(options, name) {
+  return options.map((text, index) => {
+    const label = element('label', '', 'choice');
+    const radio = element('input');
+    radio.type = 'radio';
+    radio.name = name;
+    radio.required = true;
+    radio.value = String(index);
+    label.append(radio, element('span', text));
+    return label;
+  });
+}
+
+function downloadText(filename, data, type = 'text/markdown') {
+  const url = URL.createObjectURL(new Blob([data], {type: type + ';charset=utf-8'}));
+  const link = element('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function missionHash(item) {
+  return '#mission-' + item.id;
+}
+
+function completedDrill(id) {
+  const checkpoint = projectDrills[id];
+  if (!checkpoint) return passed.has(id);
+  return handsOn.has(id) || projectPassed(checkpoint);
+}
+
+function renderMission() {
+  const selected = missions.find(item => missionHash(item) === location.hash);
+  if (selected) {
+    mission = selected;
+    try {
+      localStorage.setItem(storageKey + '.mission', mission.id);
+    } catch {
+      // Keep the selection for this visit.
+    }
+  }
+  byId('mission-count').textContent = missions.filter(item => cleared.has(item.id)).length + ' / ' + missions.length + ' cleared';
+  byId('mission-list').replaceChildren(...missions.map(item => {
+    const link = element('a', '', 'mission-link');
+    link.href = missionHash(item);
+    if (item === mission) link.setAttribute('aria-current', 'true');
+    link.append(element('span', item.role), element('strong', item.title));
+    if (cleared.has(item.id)) link.append(element('span', 'Cleared', 'mission-cleared'));
+    return link;
+  }));
+  byId('mission-title').textContent = mission.title;
+  byId('mission-goal').textContent = mission.goal;
+  byId('mission-drills').replaceChildren(...mission.drills.map(id => {
+    const lesson = lessons.find(item => item.id === id);
+    const li = element('li');
+    const link = element('a', lesson.title);
+    link.href = '#' + id;
+    const complete = completedDrill(id);
+    li.append(link, element('span', complete ? 'Done' : projectDrills[id] ? 'Run the hands-on check' : 'Answer the exercise'));
+    return li;
+  }));
+  const ready = mission.drills.every(completedDrill);
+  const done = cleared.has(mission.id);
+  missionForm.hidden = !ready;
+  byId('mission-scenario').textContent = mission.scenario;
+  byId('mission-choices').replaceChildren(...quizChoices(mission.choices.map(([text]) => text), 'mission-answer'));
+  byId('mission-feedback').textContent = done ? 'Mission cleared. Keep the receipt.' : ready ? '' : 'Finish the checks to open the final scenario.';
+  byId('mission-download').hidden = !done;
+  byId('mission-handoff').hidden = !done;
+  byId('mission-handoff').textContent = mission.handoff;
+  const source = byId('mission-source');
+  source.textContent = mission.evidence[0];
+  source.href = mission.evidence[1];
+}
+
+missionForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const answer = Number(new FormData(missionForm).get('mission-answer'));
+  const correct = answer === mission.answer;
+  if (correct) {
+    remember(cleared, '.missions', mission.id);
+    renderMission();
+    byId('mission-download').focus();
+  }
+  byId('mission-feedback').textContent = (correct ? 'Mission cleared. ' : 'Have another go. ') + mission.choices[answer][1];
+});
+
+byId('mission-download').addEventListener('click', () => {
+  downloadText('depot-academy-' + mission.id + '-receipt.md', [
+    '# ' + mission.title,
+    '',
+    'Depot Academy · local practice',
+    'Review revision: ' + document.body.dataset.reviewRevision,
+    '',
+    '- Checks: ' + mission.drills.map(id => lessons.find(item => item.id === id).title).join(', '),
+    '- Final scenario: ' + mission.scenario,
+    '- Decision: ' + mission.choices[mission.answer][0],
+    '- Why: ' + mission.choices[mission.answer][1],
+    '- Source: ' + mission.evidence[1],
+    '',
+    '## Take it back to your repo',
+    '',
+    mission.handoff,
+    '',
+    'This receipt records browser practice. For a real trial, keep the commit, workflow, run ID and result.',
+    '',
+  ].join('\n'));
+});
 
 function getSavedPasses(value) {
   try {
@@ -21,6 +155,8 @@ function getSavedPasses(value) {
 }
 
 try {
+  const lastMission = localStorage.getItem(storageKey + '.mission');
+  mission = missions.find(item => item.id === lastMission) || mission;
   passed = new Set(getSavedPasses(localStorage.getItem(storageKey)));
 } catch {
   // Storage can be disabled. The current visit remains usable.
@@ -72,6 +208,16 @@ function focusExercise() {
 function selectCourse() {
   byId('course').hidden = false;
   byId('lesson-layout').hidden = true;
+  const target = location.hash.startsWith('#mission-') ? 'mission-detail' : location.hash.slice(1);
+  const desk = ['release-desk', 'missions', 'mission-detail', 'arcade'].includes(target);
+  byId('release-desk').hidden = !desk;
+  if (desk) {
+    byId('course-overview').hidden = true;
+    byId('project').hidden = true;
+    byId('course-path').hidden = true;
+    renderMission();
+  }
+  byId('mission-return').href = '#release-desk';
   byId('modules').replaceChildren(...modules.map(module => {
     const section = element('section', '', 'module');
     const count = module.ids.filter(id => passed.has(id)).length;
@@ -89,12 +235,17 @@ function selectCourse() {
     section.append(list);
     return section;
   }));
+  if (focus && desk) focusCourse(target);
 }
 
-function focusCourse(section) {
-  const target = byId(section || (byId('project').hidden ? 'course' : 'project-checkpoint'));
+function focusCourse(id) {
+  id ||= byId('release-desk').hidden
+    ? (byId('project').hidden ? 'course' : 'project-checkpoint')
+    : 'release-desk';
+  const target = byId(id);
   target.focus({preventScroll: true});
-  target.scrollIntoView({block: 'start'});
+  if (id === 'course' || id === 'release-desk') window.scrollTo(0, 0);
+  else target.scrollIntoView({block: 'start'});
 }
 
 function selectLesson({ focus = false } = {}) {
@@ -105,21 +256,12 @@ function selectLesson({ focus = false } = {}) {
   }
   byId('course').hidden = true;
   byId('lesson-layout').hidden = false;
+  byId('mission-return').href = mission.drills.includes(current.id) ? missionHash(mission) : '#release-desk';
   drawNavigation();
   byId('position').textContent = 'CI practice / ' + (courseOrder.indexOf(current) + 1) + ' of ' + lessons.length;
   byId('title').textContent = current.title;
   byId('question').textContent = current.question;
-  const inputs = current.options.map((text, index) => {
-    const label = element('label', '', 'choice');
-    const radio = element('input');
-    radio.type = 'radio';
-    radio.name = 'answer';
-    radio.required = true;
-    radio.value = String(index);
-    label.append(radio, element('span', text));
-    return label;
-  });
-  byId('choices').replaceChildren(...inputs);
+  byId('choices').replaceChildren(...quizChoices(current.options, 'answer'));
   byId('hint-line').textContent = current.hint;
   byId('hint-line').hidden = true;
   byId('hint').textContent = 'Show hint';
@@ -209,9 +351,10 @@ function showSavedState() {
   byId('next').textContent = current.id === 'capstone' ? 'Back to course path' : 'Next exercise';
 }
 
-function showResult(correct, feedback, output, chart) {
+function showResult(correct, feedback, output, chart, practical = false) {
   if (correct) {
     savePass();
+    if (practical && projectDrills[current.id]) remember(handsOn, '.hands-on', current.id);
     drawNavigation();
   }
   byId('badge').textContent = correct ? 'Passed' : 'Try again';
@@ -246,7 +389,7 @@ byId('run-yaml').addEventListener('click', () => {
     : plan.overlaps ? 'Lint and build overlap.' : 'Try overlapping lint and build.';
   const output = (plan.passes ? 'PASS · result.txt matched' : 'FAIL · ENOENT: result.txt')
     + '\n' + plan.entries.map(([task, start, end]) => task + ' ' + start + '–' + end + 's').join('\n');
-  showResult(plan.passes && plan.overlaps, feedback, output, plan.entries);
+  showResult(plan.passes && plan.overlaps, feedback, output, plan.entries, true);
 });
 byId('hint').addEventListener('click', () => {
   const hint = byId('hint-line');
@@ -307,7 +450,7 @@ byId('practice-form').addEventListener('submit', event => {
     return;
   }
   byId('worked-example').hidden = !current.practice.example;
-  showResult(result.pass, result.feedback, result.output);
+  showResult(result.pass, result.feedback, result.output, undefined, true);
   if (current.id === 'sizing' && !result.pass) byId('badge').textContent = 'No match';
 });
 
@@ -334,12 +477,7 @@ byId('save-plan').addEventListener('click', () => {
     '- Provider fixture: ' + parallelRun,
     '',
   ].join('\n');
-  const url = URL.createObjectURL(new Blob([plan], {type: 'text/markdown;charset=utf-8'}));
-  const link = element('a');
-  link.href = url;
-  link.download = 'ci-trial-plan.md';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadText('ci-trial-plan.md', plan);
 });
 byId('copy').addEventListener('click', async () => {
   try {
@@ -386,4 +524,3 @@ window.addEventListener('storage', event => {
   }
 });
 window.addEventListener('hashchange', () => selectLesson({focus: true}));
-selectLesson();

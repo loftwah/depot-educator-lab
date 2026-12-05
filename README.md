@@ -6,6 +6,12 @@ Using Depot or something like it should be something I can turn on or off, right
 
 I want to think of some way more realistic use cases and what their actual customers might be dealing with rather than just the hello world. What are the roles of the people who use Depot? What do they care about?
 
+## Depot Academy
+
+[Download the Academy](https://github.com/loftwah/depot-educator-lab/releases/download/academy-release-desk-v1/depot-academy-release-desk.html) and open it in your browser. Start with the CI project, then take a job at the [release desk](docs/RELEASE_DESK.md).
+
+From a checkout, build the same offline workbench with `python3 scripts/export_workbench.py depot-academy.html`.
+
 ## What happened
 
 Depot came back with `12 != 20`. Put the line back. Same commit, same test, passed.

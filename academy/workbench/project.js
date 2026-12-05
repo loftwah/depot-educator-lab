@@ -203,7 +203,7 @@ function fillProjectEditor(spec, answer) {
 }
 
 function renderProject(triggeredByHash = false) {
-  if (byId('course').hidden) return;
+  if (byId('course').hidden || !byId('release-desk').hidden) return;
   activeProject = projectRoute();
   byId('course-overview').hidden = Boolean(activeProject);
   byId('project').hidden = !activeProject;
@@ -379,4 +379,5 @@ function projectDownload() {
 
 byId('download-project').addEventListener('click', projectDownload);
 window.addEventListener('hashchange', () => renderProject(true));
+selectLesson({focus: Boolean(location.hash)});
 renderProject(Boolean(location.hash));

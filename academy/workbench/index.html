@@ -10,15 +10,19 @@
 <link rel="stylesheet" href="project.css">
 <script defer src="lessons.js"></script>
 <script defer src="model.js"></script>
+<script defer src="missions.js"></script>
+<script defer src="arcade-cases.js"></script>
+<script defer src="incident.js"></script>
 <script defer src="app.js"></script>
+<script defer src="arcade.js"></script>
 <script defer src="project-archive.js"></script>
 <script defer src="project.js"></script>
 </head>
-<body>
+<body data-review-revision="source-checkout">
 <a class="skip" href="#exercise">Skip to content</a>
 <header class="top">
   <a class="brand" href="#course"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Depot Academy</a>
-  <nav class="top-nav" aria-label="Academy"><a href="#course">Start here</a><a href="#project/repair" id="project-link">Patch lab</a><a href="#course-path">All lessons</a><a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a></nav>
+  <nav class="top-nav" aria-label="Academy"><a href="#course">Start here</a><a href="#project/repair" id="project-link">Patch lab</a><a id="mission-return" href="#release-desk">Release desk</a><a href="#course-path">All lessons</a><a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a></nav>
 </header>
 <noscript><p class="no-js">Practice needs JavaScript. <a href="https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md">Run the first check locally.</a></p></noscript>
 <main id="course" class="course" tabindex="-1" hidden>
@@ -207,10 +211,116 @@ AssertionError: 12 != 20</code></pre>
           <button type="button" id="download-project" class="primary">Download project files</button>
           <a id="project-starter" class="quiet" href="https://github.com/loftwah/depot-educator-lab/archive/c37a570fda9bb975ddb90f034a0480dc666bdfbb.zip">Download replay starter</a>
         </div>
+        <p><a href="#release-desk">Run the release drill</a></p>
         <p id="project-cli">In your project folder, run <code>python3 -m unittest discover -s examples/working-tree-proof</code>.</p>
       </section>
     </section>
   </div>
+<div id="release-desk" tabindex="-1" hidden>
+  <div class="incident-head">
+    <div>
+      <h1 id="release-title">Get the fix out<span>.</span></h1>
+      <p>Practice release v2.4.1. Read the log, make a call and keep what the next person needs.</p>
+    </div>
+    <div class="incident-state" id="incident-state" role="status"></div>
+  </div>
+  <nav class="incident-tools" aria-label="Release tools">
+    <div id="station-list" aria-label="Pick a door"></div>
+    <div class="incident-utilities">
+      <button id="show-manifest" type="button" aria-controls="arcade-picker" aria-expanded="false">Top Nine</button>
+      <button id="draw-case" type="button" aria-controls="wheel-draw">Spin the wheel</button>
+      <a href="#missions">Role drills</a>
+    </div>
+  </nav>
+  <section id="arcade" class="arcade" tabindex="-1" aria-labelledby="arcade-case-title">
+    <div id="arcade-picker" hidden></div>
+    <div class="incident-wheel" id="wheel-draw" hidden><div id="wheel-face"></div><p id="wheel-result" role="status"></p></div>
+    <div class="incident-work">
+      <section class="case-evidence" aria-labelledby="case-file">
+        <div class="case-evidence-head"><h2 id="case-file"></h2><span id="case-kind"></span></div>
+        <pre id="case-lines" tabindex="0"></pre>
+        <div id="case-trace" class="case-trace" hidden></div>
+        <div id="case-outcome" class="case-outcome" hidden>
+          <h3 id="case-outcome-title">Result</h3>
+          <pre id="case-result" tabindex="0"></pre>
+        </div>
+        <div class="arcade-links" id="arcade-links" hidden><a id="arcade-lesson"></a><a id="arcade-source"></a></div>
+      </section>
+      <section class="arcade-case" aria-labelledby="arcade-case-title">
+        <p id="case-owner"></p>
+        <h2 id="arcade-case-title" tabindex="-1"></h2>
+        <form id="arcade-form">
+          <fieldset>
+            <legend id="arcade-question"></legend>
+            <div id="arcade-choices"></div>
+          </fieldset>
+          <div class="actions">
+            <button class="primary">Run this call</button>
+            <button class="quiet" type="button" id="arcade-hint" aria-controls="arcade-hint-text" aria-expanded="false">Hint</button>
+          </div>
+          <p id="arcade-hint-text" hidden></p>
+        </form>
+        <p id="arcade-feedback" role="status" aria-atomic="true"></p>
+        <button id="next-case" type="button" class="quiet" hidden>Next open job</button>
+      </section>
+    </div>
+    <section id="release-handoff" class="release-handoff" aria-labelledby="release-handoff-title" hidden>
+      <div><h3 id="release-handoff-title">Release handoff ready</h3>
+      <p>All nine checks accounted for. Keep the runs and decisions together.</p></div>
+      <button class="quiet" type="button" id="release-download">Download release handoff</button>
+    </section>
+    <details class="quiz-review" id="quiz-review">
+      <summary>Leave feedback</summary>
+      <div class="review-grid">
+        <form id="review-form">
+          <p id="review-target"></p>
+          <label for="review-vote">Would you keep it?</label>
+          <select id="review-vote"><option value="up">Keep it</option><option value="down">Needs work</option></select>
+          <fieldset><legend>What stood out?</legend><div id="review-reasons"></div></fieldset>
+          <label for="review-note">What would you keep or change?</label>
+          <textarea id="review-note" maxlength="1000" rows="3"></textarea>
+          <button type="submit" class="primary">Save feedback on this device</button>
+          <p id="review-status" role="status"></p>
+        </form>
+        <section aria-labelledby="review-download-title">
+          <h3 id="review-download-title">Take the feedback with you</h3>
+          <p>Records stay in this browser. Download the notes and quiz attempts to share them with the educator.</p>
+          <button id="review-export" type="button" class="quiet">Download review file</button>
+          <button id="review-copy" type="button" class="quiet">Copy feedback</button>
+          <p id="review-copy-status" role="status"></p>
+          <textarea id="review-copy-fallback" aria-label="Feedback to copy" rows="4" readonly hidden></textarea>
+        </section>
+      </div>
+    </details>
+  </section>
+  <section id="missions" class="missions" tabindex="-1" aria-labelledby="missions-title">
+    <div class="missions-heading">
+      <h2 id="missions-title">Pick a job on the release</h2>
+      <p id="mission-count"></p>
+    </div>
+    <div class="mission-board">
+      <nav id="mission-list" aria-label="Missions"></nav>
+      <section class="mission-detail" id="mission-detail" tabindex="-1" aria-labelledby="mission-title">
+        <h3 id="mission-title"></h3>
+        <p id="mission-goal"></p>
+        <ol id="mission-drills"></ol>
+        <form id="mission-form" hidden>
+          <p class="mission-case-label">Final check · practice scenario</p>
+          <fieldset>
+            <legend id="mission-scenario"></legend>
+            <div id="mission-choices"></div>
+          </fieldset>
+          <button class="primary">Check my call</button>
+        </form>
+        <p id="mission-feedback" role="status" aria-atomic="true"></p>
+        <button id="mission-download" type="button" class="quiet" hidden>Download my receipt</button>
+        <p id="mission-handoff" hidden></p>
+        <a id="mission-source"></a>
+      </section>
+    </div>
+  </section>
+  <p class="release-back"><a href="#course">Go to the CI project</a></p>
+</div>
   <section id="course-path" tabindex="-1" aria-labelledby="path-title">
     <h2 id="path-title">All lessons</h2>
     <div id="modules"></div>
@@ -305,6 +415,6 @@ AssertionError: 12 != 20</code></pre>
     </div>
   </main>
 </div>
-<footer><p>Dean Lofts’s independent lab. AI helped edit this page and make the covers.</p><p>Progress stays in this browser. <a href="https://github.com/loftwah/depot-educator-lab/issues/32">Report an issue</a></p></footer>
+<footer><p>Dean Lofts’s independent lab. AI helped write and edit the exercises and make the covers.</p><p>Progress stays in this browser. <a href="https://github.com/loftwah/depot-educator-lab/issues/32">Report an issue</a></p></footer>
 </body>
 </html>
