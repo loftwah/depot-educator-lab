@@ -15,16 +15,32 @@ A second person then starts from the take and the pinned instructions and attemp
 Use a clean checkout, Python 3.11+ and Git. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. No third-party packages are required.
 
 ```sh
-python3 --version
-git --version
-python3 scripts/proof.py run
+(
+  set -eu
+  python_bin="${PYTHON:-python3}"
+  "$python_bin" --version
+  if ! "$python_bin" -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
+    printf '%s\n' 'Python 3.11+ is required. Set PYTHON to a supported executable.' >&2
+    exit 1
+  fi
+  git --version
+
+  if [ ! -f scripts/proof.py ] || [ ! -f examples/working-tree-proof/test_app.py ]; then
+    git clone https://github.com/loftwah/depot-educator-lab.git
+    cd depot-educator-lab
+    git checkout --detach ff99d6c719ce07f908517912506b1429e00b721f
+  fi
+
+  mkdir -p .lab-runs
+  replay_dir="$(mktemp -d .lab-runs/replay.XXXXXXXX)/proof"
+  "$python_bin" scripts/proof.py run --output "$replay_dir"
+  "$python_bin" scripts/proof.py verify "$replay_dir/receipt.json"
+  printf 'Verified receipt: %s/%s/receipt.json\n' "$PWD" "$replay_dir"
+)
 ```
 
 The harness creates an isolated local Git repository, commits its synthetic baseline, runs the test, edits one line without committing, runs the same test and restores the line before running it again. Your checkout is not modified. A new `.lab-runs/` directory retains all three logs, patches, source snapshots and `receipt.json`.
 
-```sh
-python3 scripts/proof.py verify .lab-runs/<printed-run>/receipt.json
-```
 
 Keep the failed log. The verifier checks hashes, actual exit sequence, named failing assertion, unchanged fixture commit and restored source. It is an unsigned local integrity check, not an authenticity attestation or independent human approval.
 
