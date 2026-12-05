@@ -1,0 +1,11 @@
+{
+  "name": "depot-parallel-steps-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "node fixture.mjs lint",
+    "test": "node fixture.mjs test",
+    "build": "node fixture.mjs build",
+    "test:dist": "node fixture.mjs test-dist"
+  }
+}

@@ -1,0 +1,89 @@
+name: Educator lab parallel steps
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: depot-ubuntu-24.04
+    timeout-minutes: 2
+    defaults:
+      run:
+        working-directory: examples/parallel-steps
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install once
+        run: |
+          printf 'PARALLEL_LAB_DIR=%s/parallel-lab\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          npm ci --offline --ignore-scripts --no-audit --fund=false
+          node --version
+          npm --version
+      - name: Run each independent check in order
+        env:
+          PHASE: serial
+        run: |
+          npm run --silent lint
+          npm test --silent
+          npm run --silent build
+      - parallel:
+          - name: Lint
+            id: lint
+            env:
+              PHASE: parallel
+            run: |
+              npm run --silent lint
+              echo 'lint=pass' >> "$GITHUB_OUTPUT"
+          - name: Unit test
+            id: test
+            run: |
+              test -z "$SIBLING_OUTPUT"
+              npm test --silent
+            env:
+              PHASE: parallel
+              SIBLING_OUTPUT: ${{ steps.lint.outputs.lint }}
+          - name: Build
+            env:
+              PHASE: parallel
+            run: npm run --silent build
+      - name: Check merged step output
+        env:
+          LINT_OUTPUT: ${{ steps.lint.outputs.lint }}
+        run: test "$LINT_OUTPUT" = pass
+      - name: Test an absent build
+        id: early
+        continue-on-error: true
+        env:
+          PHASE: negative
+        run: |
+          if npm run --silent test:dist > "$RUNNER_TEMP/early-test.log" 2>&1; then
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/early-test.log"
+          if grep -q 'ENOENT.*result.txt' "$RUNNER_TEMP/early-test.log"; then
+            echo 'missing=yes' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+      - name: Confirm the negative control
+        env:
+          ARTIFACT_WAS_MISSING: ${{ steps.early.outputs.missing }}
+          OUTCOME: ${{ steps.early.outcome }}
+        run: test "$ARTIFACT_WAS_MISSING" = yes && test "$OUTCOME" = failure
+      - fail-fast: false
+        parallel:
+          - name: Lint while the artifact is built and checked
+            env:
+              PHASE: mixed
+            run: npm run --silent lint
+          - sequential:
+              - name: Build the artifact
+                env:
+                  PHASE: mixed
+                run: npm run --silent build
+              - name: Test the built artifact
+                env:
+                  PHASE: mixed
+                run: npm run --silent test:dist
+      - name: Check overlap, ordering and artifact hashes
+        run: node fixture.mjs report
