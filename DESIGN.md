@@ -1,0 +1,3 @@
+# Academy workbench
+
+The navigation is a contents page. The central column holds the attempt. The evidence column follows the selected exercise and keeps its source and command beside it. Use the published lab's violet and cyan direction with a deep ink rail, a near-white paper work area and a blue focus indicator. Green and orange indicate checked results. The first lesson's timing graph is the signature. Static measurements use a shared axis and text values. Set titles in a sturdy sans and reserve monospace for code and readings. Keep the active inputs and result above supporting reading. On a phone, keep the attempt ahead of the receipt and place the contents behind a labelled disclosure.
