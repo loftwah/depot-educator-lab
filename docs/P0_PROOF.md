@@ -4,6 +4,21 @@
 
 The fixture tests a small truth: total elapsed time includes queue time. Synthetic inputs represent 8 seconds waiting and 12 executing; expected elapsed time is 20. The one-line regression returns 12. Actual logs show that assertion failing; the example inputs are not measurements of Depot.
 
+## Try the repair in your browser
+
+Open **Patch lab → Fix the check** in the offline Academy. Start with the supplied return line and run it. Which timestamp is missing from the calculation?
+
+![The browser editor subtracts started_at and reports 12 instead of 20 for the queued job.](../evidence/missing-eight-seconds-visual/editor-red.png)
+
+<details>
+<summary>Compare your repair with the passing run</summary>
+
+![The corrected editor subtracts queued_at and all four browser arithmetic cases pass.](../evidence/missing-eight-seconds-visual/editor-green.png)
+
+Check the later queue origin as well. When the job queues at 4 and finishes at 20, elapsed time is 16. The desktop and mobile captures come from the offline browser exercise. The command-line section below runs the separate Python suite. [Capture receipt](../evidence/missing-eight-seconds-visual/receipt.json)
+
+</details>
+
 ## What the human proof adds
 
 Dean records one continuous take showing the source revision, the failing assertion after an uncommitted edit, and the same check passing after he restores the line. The take gives viewers a failure they can recognise and a command they can try. The logs already establish the job results.
