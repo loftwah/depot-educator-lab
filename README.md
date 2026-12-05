@@ -12,6 +12,6 @@ Depot came back with `12 != 20`. Put the line back. Same commit, same test, pass
 
 [Run it yourself](docs/P0_PROOF.md#non-agent-quickstart) · [Trial receipt](evidence/depot-trial-20261204.json) · [Start here](docs/START_HERE.md) · [Videos](https://composer.loftwah.com/articles/depot-agent-feedback-loop) · [Lab reference](docs/LAB_REFERENCE.md)
 
-[Durable Job Lab](examples/workerd-failover/)
+[Durable Job Lab](examples/workerd-failover/) · [Parallel steps](examples/parallel-steps/replay.sh) · [CI exercises](examples/ci-decisions/replay.py) · [Depot run receipt](evidence/parallel-steps-20261205.json)
 
 This is Dean Lofts's independent lab. AI helped edit this page.
