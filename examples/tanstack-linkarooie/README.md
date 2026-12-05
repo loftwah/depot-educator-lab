@@ -38,3 +38,22 @@ The type check catches an unregistered path. The browser check separately exerci
 ```text
 Show me the missing-profile screen in the supplied fixture. Ask me to predict both the next keyboard action and its destination. Let me make the call before revealing the working recovery path. Then show me the browser evidence that proves a visitor reached the known profile.
 ```
+
+## Check a stale profile destination
+
+The [public profile](https://showcase.loftwah.com/) and [Composer view](https://composer.loftwah.com/showcase/) were read-only observations. The repair below uses a disposable local case.
+
+```sh
+npm ci
+npm run typecheck
+npx --no-install playwright install --only-shell chromium
+npm run verify:browser -- ./destination-proof destination
+```
+
+Vite produces three isolated previews. The seeded link to a previous release typechecks, then fails the actual destination check at 1050 and 390 pixels. The same check accepts the reviewed destination. The transfer changes the other profile link and the browser again rejects the preview. The JSON records exact source, lockfile and built asset hashes for all three. No request leaves the local browser origin during the probe. Remove `destination-proof` to clear the saved evidence and rerun.
+
+![Seeded stale link in the signed-out phone preview](../../evidence/linkarooie-profile-destination/regression-mobile-touch-wrong-link.png)
+
+![Repaired signed-out phone preview](../../evidence/linkarooie-profile-destination/recovery-mobile-touch-profile.png)
+
+[Revision-to-preview receipt](../../evidence/linkarooie-profile-destination/receipt.json) · [Hosting decisions and provider boundaries](../../docs/LINKAROOIE_ACADEMY.md#platform-handoff)
