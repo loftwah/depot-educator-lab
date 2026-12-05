@@ -1,0 +1,14 @@
+{
+  "path": "README.md",
+  "scan_input_sha256": "d6009bc63a88e20a55d8bf0460b283a5018eef1e7ddbb17ac2d29473f1638ac3",
+  "model": "Pangram 4.1",
+  "verdict": "Human Written",
+  "ai_generated_percent_displayed": 0,
+  "ai_assisted_percent_displayed": 0,
+  "words_scanned": 156,
+  "release_limit_percent": 20,
+  "disposition": "pass",
+  "source_sha256": "87481b4deebd7983091d712f2fb69904afc462fc53b5686913e97ee12cf1b798",
+  "observed_melbourne": "2026-12-05",
+  "review_method": "Complete README reader text prepared with Loftwah editorial prepare_copy.py and uploaded as RTF"
+}
