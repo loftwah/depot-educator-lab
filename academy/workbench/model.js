@@ -74,7 +74,7 @@ function checkPlan(source) {
   const [, testStart] = entries.find(([task]) => task === 'test');
   const passes = testStart >= buildEnd;
   const overlaps = Math.max(lintStart, buildStart) < Math.min(lintEnd, buildEnd);
-  return {entries, passes, overlaps};
+  return {entries, passes, overlaps, sequence};
 }
 
 function runExperiment(id, value) {
@@ -112,6 +112,8 @@ function assessShards(values) {
   const last = Math.max(...seconds);
   return {
     pass: last <= 70,
+    shards,
+    seconds,
     feedback: last > 70 ? 'Every file ran. Move some work off the slowest shard.' : 'Every file ran once. Both shards met the target.',
     output: 'Shard 1: ' + seconds[0] + 's\nShard 2: ' + seconds[1] + 's\nLast finish: ' + last + 's',
   };

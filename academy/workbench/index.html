@@ -4,34 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Depot CI exercises and run receipts from Dean Lofts's independent Depot Educator Lab.">
-<title>Depot Academy · CI practice</title>
+<title>Depot Academy · Build through a red check</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
 <script defer src="lessons.js"></script>
 <script defer src="model.js"></script>
 <script defer src="app.js"></script>
+<script defer src="project-archive.js"></script>
+<script defer src="project.js"></script>
 </head>
 <body>
 <a class="skip" href="#exercise">Skip to content</a>
 <header class="top">
   <a class="brand" href="#course"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Depot Academy</a>
-  <nav class="top-nav" aria-label="Academy"><a href="#course-path">Course path</a><a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a></nav>
+  <nav class="top-nav" aria-label="Academy"><a href="#course" id="project-link">The project</a><a href="#course-path">All lessons</a><a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a></nav>
 </header>
+<noscript><p class="no-js">Practice needs JavaScript. <a href="https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md">Run the first check locally.</a></p></noscript>
 <main id="course" class="course" tabindex="-1" hidden>
-  <section class="course-intro" aria-labelledby="course-title">
-    <picture class="course-art">
-      <source media="(max-width:600px)" srcset="art/course-portrait.webp">
-      <img src="art/course-wide.webp" width="1200" height="800" alt="">
-    </picture>
-    <div class="course-copy">
-      <h1 id="course-title">CI practice</h1>
-      <p class="lead">Let’s actually use it for something.</p>
-      <p>Try a workflow, find the wait and take a trial plan back to your repo.</p>
-      <a id="continue" href="#parallel" class="primary course-action">Start parallel steps</a>
-    </div>
-  </section>
+  <div id="project">
+    <script type="application/json" id="project-files">{}</script>
+    <section class="project-intro" aria-labelledby="course-title">
+      <div>
+        <h1 id="course-title">Build through<br>a red check<span>.</span></h1>
+        <p>Depot came back with <code>12 != 20</code>. Put the line back. Same commit, same test, passed.</p>
+      </div>
+      <div class="time-proof">
+        <p class="time-caption">The test fixture</p>
+        <div class="time-track" role="img" aria-label="Eight seconds waiting, then twelve seconds running"><span>8s waiting</span><span>12s running</span></div>
+        <div class="time-edges" aria-hidden="true"><span>Queued</span><span>Started</span><span>Finished</span></div>
+        <a href="https://github.com/loftwah/depot-educator-lab/blob/main/evidence/depot-trial-20261204.json">Open the Depot trial receipt</a>
+      </div>
+    </section>
+    <nav class="project-stages" aria-label="Project checkpoints">
+      <a href="#project/repair"><span>01</span><strong>Fix the check</strong><small id="checkpoint-repair">To do</small></a>
+      <a href="#project/schedule"><span>02</span><strong>Move the work</strong><small id="checkpoint-schedule">To do</small></a>
+      <a href="#project/shards"><span>03</span><strong>Balance the shards</strong><small id="checkpoint-shards">To do</small></a>
+      <a href="#project/export"><span>04</span><strong>Keep the project</strong><small id="checkpoint-export">To do</small></a>
+    </nav>
+    <section id="project-checkpoint" aria-labelledby="checkpoint-title" class="project-checkpoint" tabindex="-1">
+      <div class="checkpoint-heading">
+        <div>
+          <h2 id="checkpoint-title">Fix the check</h2>
+          <p id="checkpoint-task"></p>
+        </div>
+        <a id="checkpoint-source" href="#parallel">Open the lab</a>
+      </div>
+      <div class="project-workspace">
+        <form id="project-form" class="project-editor">
+          <div id="project-fields"></div>
+          <div class="project-controls">
+            <button class="primary" id="run-project" type="submit">Run check</button>
+            <details id="project-hint"><summary>Hint</summary><p id="project-hint-text"></p></details>
+          </div>
+        </form>
+        <section id="project-output" class="project-output" aria-labelledby="project-result-title">
+          <div class="project-output-head"><h3 id="project-result-title">Check output</h3><span id="project-run-state"></span></div>
+          <p id="project-feedback" role="status"></p>
+          <pre id="project-console"></pre>
+          <div id="project-chart" class="project-chart" aria-hidden="true" hidden></div>
+          <a class="primary" id="project-next" href="#project/schedule" hidden>Next checkpoint</a>
+        </section>
+      </div>
+      <section id="project-export" class="project-export" hidden>
+        <div>
+          <h3>Your project files</h3>
+          <p id="project-export-status"></p>
+        </div>
+        <div class="export-links">
+          <button type="button" id="download-project" class="primary">Download project files</button>
+          <a id="project-starter" class="quiet" href="https://github.com/loftwah/depot-educator-lab/archive/c37a570fda9bb975ddb90f034a0480dc666bdfbb.zip">Download replay starter</a>
+        </div>
+        <p id="project-cli">In your project folder, run <code>python3 -m unittest discover -s examples/working-tree-proof</code>.</p>
+      </section>
+    </section>
+  </div>
   <section id="course-path" tabindex="-1" aria-labelledby="path-title">
-    <h2 id="path-title">Course path</h2>
+    <h2 id="path-title">All lessons</h2>
     <div id="modules"></div>
   </section>
 </main>

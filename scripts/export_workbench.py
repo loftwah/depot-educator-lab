@@ -26,6 +26,22 @@ def export():
         ]
     html = html.replace('data-steps="{}"', f"data-steps='{json.dumps(phases, separators=(',', ':'))}'")
     starter = "https://github.com/loftwah/depot-educator-lab/archive/c37a570fda9bb975ddb90f034a0480dc666bdfbb.zip"
+    project_files = {
+        name: (root.parents[1] / name).read_text()
+        for name in (
+            "examples/working-tree-proof/app.py",
+            "examples/working-tree-proof/test_app.py",
+            "examples/parallel-steps/fixture.mjs",
+            "examples/parallel-steps/package.json",
+            "examples/parallel-steps/package-lock.json",
+            "examples/parallel-steps/replay.sh",
+        )
+    }
+    project_json = json.dumps(project_files, ensure_ascii=False).replace("<", r"\u003c")
+    html = html.replace(
+        '<script type="application/json" id="project-files">{}</script>',
+        f'<script type="application/json" id="project-files">{project_json}</script>',
+    )
     archive = build_starter(root.parents[1])
     html = html.replace(
         f'href="{starter}"',
@@ -35,10 +51,10 @@ def export():
         "fonts/Barlow-SemiBold.ttf", data_url("fonts/Barlow-SemiBold.ttf", "font/ttf")
     )
     html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>\n{css}</style>")
-    for path in ("art/course-portrait.webp", "art/course-wide.webp"):
-        html = html.replace(path, data_url(path, "image/webp"))
+    project_css = (root / "project.css").read_text()
+    html = html.replace('<link rel="stylesheet" href="project.css">', f"<style>\n{project_css}</style>")
 
-    files = ("lessons.js", "model.js", "app.js")
+    files = ("lessons.js", "model.js", "app.js", "project-archive.js", "project.js")
     for filename in files:
         html = html.replace(f'<script defer src="{filename}"></script>', "")
     script = "\n".join((root / filename).read_text() for filename in files)
@@ -56,6 +72,10 @@ def build_starter(repo):
     output = BytesIO()
     paths = [
         ".depot/workflows/parallel-steps.yml",
+        ".depot/workflows/proof.yml",
+        "scripts/proof.py",
+        "examples/working-tree-proof/app.py",
+        "examples/working-tree-proof/test_app.py",
         "examples/parallel-steps/fixture.mjs",
         "examples/parallel-steps/package.json",
         "examples/parallel-steps/package-lock.json",
@@ -73,6 +93,7 @@ def build_starter(repo):
 
 Extract the ZIP and open a terminal in the extracted directory.
 
+- Python 3.11+ and Git: `python3 scripts/proof.py run` reproduces pass → fail → pass.
 - Bash, Node 22 and npm: `bash examples/parallel-steps/replay.sh`.
 - Python 3.11 or newer: `python3 examples/ci-decisions/replay.py all`.
 - The JSON receipt records the hosted workflow and the reviewed local wrapper. The SHA-256 for this bundled replay script is under local_reviewed_replay.

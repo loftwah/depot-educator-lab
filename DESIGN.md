@@ -1,3 +1,5 @@
-# Academy workbench
+# Depot Academy
 
-The navigation is a contents page. The central column holds the attempt. The evidence column follows the selected exercise and keeps its source and command beside it. Use the published lab's violet and cyan direction with a deep ink rail, a near-white paper work area and a blue focus indicator. Green and orange indicate checked results. The first lesson's timing graph is the signature. Static measurements use a shared axis and text values. Set titles in a sturdy sans and reserve monospace for code and readings. Keep the active inputs and result above supporting reading. On a phone, keep the attempt ahead of the receipt and place the contents behind a labelled disclosure.
+The project opens on a real failure and a check the learner can repair in the same viewport. The queue and execution track puts the missing eight seconds on screen. Use dark ink, lilac for the queued interval and mint for a passed check. The numbered checkpoints are the progression. Each keeps the input, result and next action together.
+
+The reference lessons use an evidence column beside the attempt. Existing lesson URLs and progress remain available. The project and lessons share clear focus states, a phone layout that puts the input before the result, and literal source labels for browser checks and hosted receipts.

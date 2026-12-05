@@ -8,7 +8,6 @@ const recorded = JSON.parse(byId('recorded-run').dataset.steps);
 const storageKey = 'depot-academy.practice.v1';
 let passed = new Set();
 let current;
-let lastLesson;
 let editedYaml = false;
 let trialDetails;
 
@@ -22,7 +21,6 @@ function getSavedPasses(value) {
 }
 
 try {
-  lastLesson = localStorage.getItem(storageKey + '.last');
   passed = new Set(getSavedPasses(localStorage.getItem(storageKey)));
 } catch {
   // Storage can be disabled. The current visit remains usable.
@@ -74,11 +72,6 @@ function focusExercise() {
 function selectCourse(focus) {
   byId('course').hidden = false;
   byId('lesson-layout').hidden = true;
-  const next = courseOrder.find(lesson => lesson.id === lastLesson && !passed.has(lesson.id))
-    || courseOrder.find(lesson => !passed.has(lesson.id));
-  const action = byId('continue');
-  action.href = '#' + (next || courseOrder[0]).id;
-  action.textContent = !next ? 'Review exercises' : passed.size || lastLesson ? 'Continue practice' : 'Start parallel steps';
   byId('modules').replaceChildren(...modules.map(module => {
     const section = element('section', '', 'module');
     const count = module.ids.filter(id => passed.has(id)).length;
@@ -96,7 +89,9 @@ function selectCourse(focus) {
     section.append(list);
     return section;
   }));
-  if (focus) focusCourse(location.hash === "#course-path");
+  if (focus && (location.hash === "#course-path" || !location.hash.startsWith("#project/"))) {
+    focusCourse(location.hash === "#course-path");
+  }
 }
 
 function focusCourse(focusPath = false) {
@@ -113,12 +108,6 @@ function selectLesson({ focus = false } = {}) {
   }
   byId('course').hidden = true;
   byId('lesson-layout').hidden = false;
-  lastLesson = current.id;
-  try {
-    localStorage.setItem(storageKey + '.last', lastLesson);
-  } catch {
-    // Continue to work without persistent storage.
-  }
   drawNavigation();
   byId('position').textContent = 'CI practice / ' + (courseOrder.indexOf(current) + 1) + ' of ' + lessons.length;
   byId('title').textContent = current.title;
