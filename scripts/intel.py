@@ -55,16 +55,49 @@ def database(path):
 
 def capture(db, args):
     url = source_url(args.url)
+    title, observation, next_test = details(args)
     with db:
         db.execute("""
             INSERT INTO signals (url, title, channel, observation, next_test, captured_utc)
             VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(url) DO NOTHING
-        """, (url, bounded(args.title, 100), args.channel, bounded(args.observation, 320),
-              bounded(args.next_test, 320), datetime.now(timezone.utc).isoformat(timespec="seconds")))
+        """, (url, title, args.channel, observation, next_test,
+              datetime.now(timezone.utc).isoformat(timespec="seconds")))
     return dict(db.execute("SELECT * FROM signals WHERE url = ?", (url,)).fetchone())
 
 
+def details(args):
+    title = bounded(args.title, 100) if args.title is not None else ""
+    observation = bounded(args.observation, 320) if args.observation is not None else ""
+    next_test = bounded(args.next_test, 320) if args.next_test is not None else ""
+    return title, observation, next_test
+
+
+def get_signal(db, signal_id):
+    signal = db.execute("SELECT * FROM signals WHERE id = ?", (signal_id,)).fetchone()
+    if signal is None:
+        raise ValueError("No signal with that ID")
+    return dict(signal)
+
+
+def triage(db, args):
+    title, observation, next_test = details(args)
+    if not any((title, observation, next_test)):
+        raise ValueError("Supply a title, observation or next test")
+    with db:
+        db.execute("""
+            UPDATE signals
+            SET title = coalesce(nullif(title, ''), ?),
+                observation = coalesce(nullif(observation, ''), ?),
+                next_test = coalesce(nullif(next_test, ''), ?)
+            WHERE id = ?
+        """, (title, observation, next_test, args.id))
+        return get_signal(db, args.id)
+
+
 def brief(signal, case):
+    missing = [key.replace("_", " ") for key in ("title", "observation", "next_test") if not signal[key]]
+    if missing:
+        raise ValueError("Add these details with triage before preparing a brief: " + ", ".join(missing))
     context = f"{signal['observation']}\nNext test: {signal['next_test']}"
     sources = [{"label": signal["title"], "url": signal["url"]}]
     if case:
@@ -101,12 +134,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     commands = parser.add_subparsers(dest="command", required=True)
-    add = commands.add_parser("capture", help="save an owner or research lead to the local queue")
+    add = commands.add_parser("capture", help="save a link and any available details")
     add.add_argument("url")
-    add.add_argument("--title", required=True)
-    add.add_argument("--channel", choices=CHANNELS, required=True)
-    add.add_argument("--observation", required=True)
-    add.add_argument("--next-test", required=True)
+    add.add_argument("--channel", choices=CHANNELS, default="owner")
+    edit = commands.add_parser("triage", help="fill in missing details without overwriting captured notes")
+    edit.add_argument("id", type=int)
+    for entry in (add, edit):
+        entry.add_argument("--title")
+        entry.add_argument("--observation")
+        entry.add_argument("--next-test")
     commands.add_parser("list", help="list captured leads as JSON")
     proposal = commands.add_parser("brief", help="print a payload for composer-decisions__add")
     proposal.add_argument("id", type=int)
@@ -116,13 +152,12 @@ def main():
         with closing(database(args.db)) as db:
             if args.command == "capture":
                 result = capture(db, args)
+            elif args.command == "triage":
+                result = triage(db, args)
             elif args.command == "list":
                 result = [dict(row) for row in db.execute("SELECT * FROM signals ORDER BY id DESC")]
             else:
-                signal = db.execute("SELECT * FROM signals WHERE id = ?", (args.id,)).fetchone()
-                if signal is None:
-                    raise ValueError("No signal with that ID")
-                result = brief(signal, args.case)
+                result = brief(get_signal(db, args.id), args.case)
     except (ValueError, sqlite3.Error) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))
