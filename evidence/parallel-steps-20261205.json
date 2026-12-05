@@ -166,5 +166,70 @@
     "One hosted attempt. Delays demonstrate scheduling, not application speed or savings.",
     "Cancellation behaviour comes from documentation.",
     "An independent human learner replay is pending."
-  ]
+  ],
+  "local_reviewed_replay": {
+    "source_commit": "49526e70f0b808d517b0e65d97ebee5a301ca675",
+    "replay_sha256": "7e71514bcf8fae17e130c5e43a113a4313db3672cb278348939598771a8d4784",
+    "negative_control": "Artifact test before build produced ENOENT",
+    "node": "v22.23.4",
+    "stepWindows": {
+      "serial": [
+        {
+          "task": "lint",
+          "startMs": 1796430736865,
+          "endMs": 1796430738966
+        },
+        {
+          "task": "test",
+          "startMs": 1796430739107,
+          "endMs": 1796430741508
+        },
+        {
+          "task": "build",
+          "startMs": 1796430741674,
+          "endMs": 1796430744276
+        }
+      ],
+      "parallel": [
+        {
+          "task": "lint",
+          "startMs": 1796430744450,
+          "endMs": 1796430746551
+        },
+        {
+          "task": "test",
+          "startMs": 1796430744453,
+          "endMs": 1796430746854
+        },
+        {
+          "task": "build",
+          "startMs": 1796430744451,
+          "endMs": 1796430747054
+        }
+      ],
+      "mixed": [
+        {
+          "task": "lint",
+          "startMs": 1796430747483,
+          "endMs": 1796430749584
+        },
+        {
+          "task": "build",
+          "startMs": 1796430747483,
+          "endMs": 1796430750084
+        },
+        {
+          "task": "test-dist",
+          "startMs": 1796430750226,
+          "endMs": 1796430750877
+        }
+      ]
+    },
+    "serialMs": 7411,
+    "parallelMs": 2604,
+    "parallelOverlapMs": 2098,
+    "lintBuildOverlapMs": 2101,
+    "buildToTestGapMs": 142,
+    "artifactSha256": "116bf63a1825571fc2d02ad4dde29a5d9fd7e72c533e97cdbed31069ebc19dd7"
+  }
 }
