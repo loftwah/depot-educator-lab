@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "repository": "loftwah/depot-educator-lab",
+  "owner": "Dean Lofts",
+  "observed_melbourne": "2026-12-05T11:26:30+11:00",
+  "input_sha256": {
+    ".depot/workflows/parallel-steps.yml": "df4bb3130778264b6509d7607ec40ab79a625a279fd86ac8e3727ca6080fa02a",
+    "examples/parallel-steps/fixture.mjs": "b1f1cdd85d7e3ba1732775473fff922272ca434ed932791894315ae1c995e79d",
+    "examples/parallel-steps/package-lock.json": "2397e199a45d1b929351af14058c74b89903d3fb98fa2264e6da0e3fc53385b3",
+    "examples/parallel-steps/package.json": "04a6db40a287a74efbf199f4824840ba071ea4df59bc2491cbe69179f38d9fba",
+    "examples/parallel-steps/replay.sh": "5d551ffca7cfbb3708e481b8726a874ee6249d8bbc6784b60d31e85bd352c00d"
+  },
+  "local": {
+    "command": "bash examples/parallel-steps/replay.sh",
+    "environment": "macOS arm64, npm 10.9.9",
+    "negative_control": "Artifact test before build produced ENOENT",
+    "node": "v22.23.4",
+    "stepWindows": {
+      "serial": [
+        {
+          "task": "lint",
+          "startMs": 1796430366261,
+          "endMs": 1796430368362
+        },
+        {
+          "task": "test",
+          "startMs": 1796430368533,
+          "endMs": 1796430370935
+        },
+        {
+          "task": "build",
+          "startMs": 1796430371075,
+          "endMs": 1796430373677
+        }
+      ],
+      "parallel": [
+        {
+          "task": "lint",
+          "startMs": 1796430373903,
+          "endMs": 1796430376003
+        },
+        {
+          "task": "test",
+          "startMs": 1796430373901,
+          "endMs": 1796430376302
+        },
+        {
+          "task": "build",
+          "startMs": 1796430373908,
+          "endMs": 1796430376510
+        }
+      ],
+      "mixed": [
+        {
+          "task": "lint",
+          "startMs": 1796430376804,
+          "endMs": 1796430378905
+        },
+        {
+          "task": "build",
+          "startMs": 1796430376803,
+          "endMs": 1796430379405
+        },
+        {
+          "task": "test-dist",
+          "startMs": 1796430379653,
+          "endMs": 1796430380304
+        }
+      ]
+    },
+    "serialMs": 7416,
+    "parallelMs": 2609,
+    "parallelOverlapMs": 2095,
+    "lintBuildOverlapMs": 2101,
+    "buildToTestGapMs": 248,
+    "artifactSha256": "116bf63a1825571fc2d02ad4dde29a5d9fd7e72c533e97cdbed31069ebc19dd7"
+  },
+  "hosted": {
+    "base_commit": "7322ccf05a3fd37f52ea24cfbdc211a788531c88",
+    "applied_source_commit": "76f33497cc4291fd4662599490bd7cf77df3ba93",
+    "source_note": "Provider records the base checkout SHA. Depot CLI applied the five changed lab files as a patch.",
+    "git_binary_patch_sha256": "9c2da8e25c26b152fba3bf36179f01216d4347174e44db1a66aa46b7cc7518b5",
+    "run_id": "f603t6w52h",
+    "workflow_id": "pxwz4t27r8",
+    "attempt_id": "fth9kk1wnd",
+    "status": "finished",
+    "runner": "depot-ubuntu-24.04",
+    "depot_cli": "2.103.36",
+    "depot_worker": "v0.0.245",
+    "npm": "10.9.9",
+    "created_utc": "2026-12-05T00:26:09Z",
+    "started_utc": "2026-12-05T00:26:09Z",
+    "finished_utc": "2026-12-05T00:26:30Z",
+    "elapsed_seconds_at_provider_resolution": 21,
+    "authorised_incremental_cap_usd": 0.05,
+    "allocated_actual_charge_usd": null,
+    "checks": {
+      "output_snapshot": "Lint step output absent in its sibling",
+      "merged_output": "lint=pass available after the join",
+      "negative_control": "ENOENT from the early test confirmed by the next required step",
+      "continued_expected_failure": "Job finished and mixed branch ran after the expected failure"
+    },
+    "cli_follow_log_sha256": "77574146703bd04ffdf8c4381f3eea52b290147862fbeb3b70bc80f339b4c674",
+    "node": "v22.23.5",
+    "stepWindows": {
+      "serial": [
+        {
+          "task": "lint",
+          "startMs": 1796430375955,
+          "endMs": 1796430378057
+        },
+        {
+          "task": "test",
+          "startMs": 1796430378131,
+          "endMs": 1796430380534
+        },
+        {
+          "task": "build",
+          "startMs": 1796430380607,
+          "endMs": 1796430383210
+        }
+      ],
+      "parallel": [
+        {
+          "task": "lint",
+          "startMs": 1796430383447,
+          "endMs": 1796430385550
+        },
+        {
+          "task": "test",
+          "startMs": 1796430383407,
+          "endMs": 1796430385809
+        },
+        {
+          "task": "build",
+          "startMs": 1796430383433,
+          "endMs": 1796430386035
+        }
+      ],
+      "mixed": [
+        {
+          "task": "lint",
+          "startMs": 1796430386468,
+          "endMs": 1796430388570
+        },
+        {
+          "task": "build",
+          "startMs": 1796430386468,
+          "endMs": 1796430389071
+        },
+        {
+          "task": "test-dist",
+          "startMs": 1796430389204,
+          "endMs": 1796430389855
+        }
+      ]
+    },
+    "serialMs": 7255,
+    "parallelMs": 2628,
+    "parallelOverlapMs": 2103,
+    "lintBuildOverlapMs": 2102,
+    "buildToTestGapMs": 133,
+    "artifactSha256": "116bf63a1825571fc2d02ad4dde29a5d9fd7e72c533e97cdbed31069ebc19dd7"
+  },
+  "limits": [
+    "One hosted attempt. Delays demonstrate scheduling, not application speed or savings.",
+    "Cancellation behaviour comes from documentation.",
+    "An independent human learner replay is pending."
+  ]
+}

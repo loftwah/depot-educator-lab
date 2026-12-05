@@ -5,6 +5,7 @@ set -euo pipefail
 example_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 PARALLEL_LAB_DIR=$(mktemp -d "${TMPDIR:-/tmp}/depot-parallel.XXXXXXXX")
 export PARALLEL_LAB_DIR
+export npm_config_cache="$PARALLEL_LAB_DIR/npm-cache"
 trap 'rm -rf -- "$PARALLEL_LAB_DIR"' EXIT
 cp -- "$example_dir"/{package.json,package-lock.json,fixture.mjs} "$PARALLEL_LAB_DIR/"
 cd -- "$PARALLEL_LAB_DIR"
@@ -35,7 +36,10 @@ if PHASE=negative npm run --silent test:dist >early-test.log 2>&1; then
   printf '%s\n' 'Expected the artifact test to fail before build' >&2
   exit 1
 fi
-grep -q "ENOENT.*result.txt" early-test.log
+if ! grep -q "ENOENT.*result.txt" early-test.log; then
+  cat early-test.log >&2
+  exit 1
+fi
 printf '%s\n' 'test:dist before build: ENOENT (expected)' >&2
 
 export PHASE=mixed
