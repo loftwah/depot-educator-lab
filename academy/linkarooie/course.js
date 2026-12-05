@@ -1,0 +1,152 @@
+(() => {
+  const get = id => document.getElementById(id);
+  const data = JSON.parse(get('release-data').textContent);
+  const store = 'depot-academy-linkarooie-v1';
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(store)) || {}; } catch { /* private or file origin */ }
+  let unit;
+  let transfer = false;
+
+  function persist() {
+    try { localStorage.setItem(store, JSON.stringify(progress)); } catch { /* keep this session usable */ }
+  }
+
+  function saveText(name, value) {
+    const href = URL.createObjectURL(new Blob([value], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  }
+
+  function drawNavigation() {
+    get('unit-list').replaceChildren(...units.map(item => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + item.id;
+      a.textContent = item.title;
+      if (item === unit) a.setAttribute('aria-current', 'step');
+      if (progress[item.id]?.transfer?.pass) {
+        a.append(' ✓');
+        a.setAttribute('aria-label', item.title + ', completed');
+      }
+      li.append(a);
+      return li;
+    }));
+    const complete = units.filter(item => progress[item.id]?.transfer?.pass).length;
+    get('progress').textContent = `${complete} of ${units.length} checkpoints complete`;
+    get('reset').hidden = Object.keys(progress).length === 0;
+  }
+
+  function draw() {
+    const record = progress[unit.id] || {};
+    const previous = transfer ? record.transfer : record.practice;
+    get('task').textContent = unit.task;
+    get('input').textContent = transfer ? unit.transferInput : unit.input;
+    get('hint-text').textContent = unit.hint;
+    get('hint').open = false;
+    get('choices').replaceChildren(...unit.options.map(([id, title], index) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'decision';
+      input.value = id;
+      input.required = index === 0;
+      input.checked = previous?.choice === id;
+      label.append(input, title);
+      return label;
+    }));
+    get('provider-ledger').hidden = unit.id !== 'provider';
+    get('ledger').replaceChildren(...academyChecks.providerRows.filter(row => transfer ? +row[0] > 3 : +row[0] <= 3).map(row => {
+      const tr = document.createElement('tr');
+      row.map((value, index) => index === 6 ? (value / 100).toFixed(2) : value).forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.append(td);
+      });
+      return tr;
+    }));
+    get('feedback').textContent = previous?.note || '';
+    get('feedback').dataset.pass = String(Boolean(previous?.pass));
+    get('transfer').hidden = transfer || !record.practice?.pass;
+    get('advance').hidden = !record.transfer?.pass || unit === units.at(-1);
+    get('handoff').hidden = !record.practice?.pass;
+    drawNavigation();
+  }
+
+  function show(next, focus = false) {
+    unit = next;
+    const evidence = data.units?.[unit.id] || {};
+    transfer = false;
+    for (const id of ['role', 'trigger', 'stakes', 'practitioner', 'reviewer', 'prompt', 'next']) {
+      if (id === 'prompt') get(id).value = unit[id];
+      else get(id).textContent = unit[id];
+    }
+    get('case-title').textContent = unit.title;
+    get('diagram').hidden = unit.id !== 'ci';
+    get('proof').hidden = unit.id !== 'ci' || !data.source;
+    get('transcript').textContent = data.transcript || '';
+    if (data.source) get('proof-link').href = data.source;
+    get('manual').textContent = evidence.manual || 'Run the same exercise offline from the Academy checkout. Node 22 or later.';
+    get('command').textContent = evidence.command || `node examples/linkarooie-academy/replay.cjs ${unit.id}`;
+    get('expected').textContent = unit.expect;
+    get('recovery').textContent = unit.recover;
+    get('source').href = evidence.source || 'https://github.com/loftwah/depot-educator-lab/tree/main/examples/linkarooie-academy';
+    get('copy-status').textContent = '';
+    draw();
+    if (focus) get('case-title').focus();
+  }
+
+  function route(focus) {
+    const next = units.find(item => '#' + item.id === location.hash);
+    if (next || !unit) show(next || units[0], focus);
+  }
+
+  get('attempt').addEventListener('submit', event => {
+    event.preventDefault();
+    const choice = new FormData(event.currentTarget).get('decision');
+    const result = academyChecks.result(unit.id, choice, transfer);
+    const key = transfer ? 'transfer' : 'practice';
+    const record = progress[unit.id] ||= {};
+    const note = result.pass ? `Check passed. ${result.out}` : `Try again. ${result.out} ${unit.recover}`;
+    record[key] = { choice, pass: result.pass, output: result.out, note, attempts: (record[key]?.attempts || 0) + 1 };
+    if (key === 'practice' && !result.pass) delete record.transfer;
+    persist();
+    get('feedback').dataset.pass = String(result.pass);
+    get('feedback').textContent = note;
+    get('transfer').hidden = transfer || !record.practice?.pass;
+    get('advance').hidden = !record.transfer?.pass || unit === units.at(-1);
+    get('handoff').hidden = !record.practice?.pass;
+    drawNavigation();
+  });
+
+  get('transfer').addEventListener('click', () => {
+    transfer = true;
+    draw();
+    get('choices').querySelector('input').focus();
+  });
+  get('advance').addEventListener('click', () => { location.hash = units[units.indexOf(unit) + 1].id; });
+  get('reset').addEventListener('click', () => {
+    if (!confirm('Clear your attempts and receipts for this course on this device?')) return;
+    progress = {};
+    persist();
+    show(unit, true);
+  });
+  get('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(get('prompt').value);
+      get('copy-status').textContent = 'Prompt copied.';
+    } catch {
+      get('prompt').focus();
+      get('prompt').select();
+      get('copy-status').textContent = 'Prompt selected. Use Command+C or Ctrl+C to copy.';
+    }
+  });
+  get('export').addEventListener('click', () => saveText('linkarooie-handoff.json', JSON.stringify({
+    academy: 'linkarooie-v1', mode: 'browser practice', source: data.source,
+    savedAt: new Date().toISOString(), checkpoints: progress,
+  }, null, 2) + '\n'));
+  window.addEventListener('hashchange', () => route(true));
+  route(false);
+})();

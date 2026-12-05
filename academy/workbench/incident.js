@@ -47,7 +47,7 @@ const releaseRecord = {
   'lost-log': {
     owner: 'Product integrations', kind: 'Practice support log', file: 'build-events.log',
     rows: ['b-0042  started for customer-a', 'page    reloaded', 'status request timed out', 'b-0042  still running'],
-    results: ['restore b-0042\ncheck log access: customer-a', 'new build started\nb-0042 still running', 'public log URL\nCustomer access boundary lost'],
+    results: ['restore b-0042\ncheck log access: customer-a', 'tab title and time saved\nOriginal build ID unidentified', 'replacement build started\nb-0042 still unresolved'],
     keep: 'Original build and access check retained',
   },
   'agent-green': {

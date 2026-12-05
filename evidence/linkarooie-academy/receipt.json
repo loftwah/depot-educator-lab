@@ -1,0 +1,40 @@
+{
+  "baseline": "1fa8ec22456a0346446d341623691c9e2c325057",
+  "environment": "macOS, Chrome 158.0.8127.108, freshly signed-out and offline contexts",
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "export_sha256": "1357873573ab039c827dd4e92f4cb112675336a9d41b11ad30f0a77eb7bdb419",
+  "release_desk_export_sha256": "d9322747eff68c499fe999f54dfa1f14bbc5fcc4f1cc7b210dcbdd1441a9b7be",
+  "source_sha256": {
+    "academy/linkarooie/checks.js": "71845864b66a56df5b395ecd3ce23f9dd36ec3de66db84d8c563c4bb5832fe11",
+    "academy/linkarooie/course.css": "0d0aaaefc9d24f01b1d4245e6eb99ee529d9a21d30c9e3b8198273d9f9b3dfd3",
+    "academy/linkarooie/course.js": "b4153748ea99d65ddfea7cc77c7f4cd1cd87f4344e28368e705f334c62365217",
+    "academy/linkarooie/index.html": "bbe5fe4e854408977f800f74a5885b64bfab50a790dad1122e180d80951c1b24",
+    "academy/linkarooie/release.json": "175b84efecc109e04d42173a96af3a63fb195b858b8737eacb2192002d4760ae",
+    "academy/linkarooie/three-deliveries.webp": "83fa2907b3cc72c5d0aeb570a83647c7d51d5d5c592832fec235ca829ac10fe1",
+    "academy/linkarooie/units.js": "8e79bb12c5621bf8560a7350ad59c4c3305d0b882c39c1053041ad89b88623bb"
+  },
+  "captures": {
+    "desktop-1440.png": "718b99373c8093c7d0b7295a93cac260bcf935e862617e82894404d37de764a7",
+    "mobile-390.png": "96209e6679566bb567521bef27abee061e3aad4fa6807b3a5c78affb81874193",
+    "release-desk-after.png": "3c4ac9f6cc5ef9a3bb3a0c0d41d99ea2fec544dcf288598e03c9c15e9d0ff91e",
+    "release-desk-before.png": "26c5b269ea758d5957102347ada0a031bcb402740dfd7a75f0de8cd427c814ec",
+    "worker-handoff.png": "97e91c54d62e4a957b04848f1935db201e9d5f6fa77920bedaacae47e93f744f",
+    "wrong-attempt.png": "cb7026c3dbb9bf69c380416bd2a90cf3da36b40c06d711fc34a63ea780c4a0b2"
+  },
+  "observations": [
+    "Desktop keyboard selected count every delivery: Fern 3; counting by type: Fern 1; logical event repair: Fern 2, Moss 1.",
+    "Transfer C: Fern 3, Moss 1. Real worker transcript and exact pin were readable.",
+    "All six checkpoints preserved wrong decision, correct retry and changed case; progress survived reload.",
+    "Clipboard readback matched the focused prompt exactly. The downloaded JSON reported 3 tries and a correct transfer.",
+    "390px file opened with networking disabled, fit the viewport and accepted a result. Clipboard failure selected the full prompt.",
+    "Release Desk lost-log choices matched action in HTTP and file editions. Production-before capture reproduced the defect."
+  ],
+  "limits": "Agent replay. Independent learner and facilitator results, provider tenants and managed BI integrations are separate."
+}

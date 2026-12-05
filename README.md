@@ -8,7 +8,9 @@ I want to think of some way more realistic use cases and what their actual custo
 
 ## Depot Academy
 
-[Download the Academy](https://github.com/loftwah/depot-educator-lab/releases/download/academy-release-desk-v1/depot-academy-release-desk.html) and open it in your browser. Start with the CI project, then take a job at the [release desk](docs/RELEASE_DESK.md).
+[Open The extra event](https://maestro.loftwah.com/depot-academy/linkarooie.html) · [Download the offline labs](https://github.com/loftwah/depot-educator-lab/releases/tag/linkarooie-academy-v1) · [Facilitate a workshop](docs/LINKAROOIE_WORKSHOPS.md) · [Review the evidence](docs/LINKAROOIE_ACADEMY.md)
+
+The [original Release Desk](https://maestro.loftwah.com/depot-academy/#release-desk) is also available.
 
 From a checkout, build the same offline workbench with `python3 scripts/export_workbench.py depot-academy.html`.
 
