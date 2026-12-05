@@ -776,3 +776,79 @@ footer p {
     display: none;
   }
 }
+
+.practice-lab {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin-top: 1rem;
+}
+
+.practice-lab p {
+  color: var(--muted);
+  margin: .45rem 0 .65rem;
+}
+
+.practice-lab form {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.practice-field {
+  display: grid;
+  gap: .3rem;
+  margin-bottom: .65rem;
+}
+
+.practice-field input {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.practice-lab details {
+  margin-top: .6rem;
+}
+
+.practice-lab summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 650;
+}
+
+#recorded-run label {
+  display: block;
+  margin: .55rem 0 .23rem;
+}
+
+#recorded-run select {
+  padding: .25rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+#recorded-timeline .timeline-title,
+#recorded-timeline .scale {
+  color: var(--muted);
+}
+
+#recorded-timeline .track {
+  background: #e5e8f5;
+}
+
+#recorded-timeline .bar,
+#recorded-timeline .track-row .bar {
+  background: #5446c3;
+}
+
+#recorded-timeline .timing-text {
+  font-size: .72rem;
+}

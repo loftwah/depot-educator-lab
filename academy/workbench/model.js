@@ -92,3 +92,42 @@ function runExperiment(id, value) {
   const [host, time] = hosts.reduce((first, candidate) => candidate[1] < first[1] ? candidate : first);
   return 'Host ' + host + ' drains first · ' + time + ' minutes';
 }
+
+const shardFiles = new Map([
+  ['auth', 50], ['billing', 38], ['cache', 12], ['health', 10], ['queue', 8], ['users', 6],
+]);
+
+function assessShards(values) {
+  const shards = values.map(value => value.split(',').map(name => name.trim()).filter(Boolean));
+  const names = shards.flat();
+  const missing = [...shardFiles.keys()].filter(name => !names.includes(name));
+  const repeated = [...new Set(names.filter((name, index) => names.indexOf(name) !== index))];
+  const unknown = [...new Set(names.filter(name => !shardFiles.has(name)))];
+  const errors = [];
+  if (missing.length) errors.push('Missing: ' + missing.join(', '));
+  if (repeated.length) errors.push('Repeated: ' + repeated.join(', '));
+  if (unknown.length) errors.push('Unknown: ' + unknown.join(', '));
+  if (errors.length) return {pass: false, feedback: 'Check the file list.', output: errors.join('\n')};
+  const seconds = shards.map(files => files.reduce((total, name) => total + shardFiles.get(name), 0));
+  const last = Math.max(...seconds);
+  return {
+    pass: last <= 70,
+    feedback: last > 70 ? 'Every file ran. Move some work off the slowest shard.' : 'Every file ran once. Both shards met the target.',
+    output: 'Shard 1: ' + seconds[0] + 's\nShard 2: ' + seconds[1] + 's\nLast finish: ' + last + 's',
+  };
+}
+
+function assessRunnerSize(values) {
+  const [deadline, budget] = values.map(Number);
+  const sizes = [[2, 150, 1], [4, 72, 2], [8, 61, 4], [16, 59, 8]];
+  const entries = sizes.map(([cpus, elapsed, centsPerMinute]) => ({
+    cpus, elapsed, cents: elapsed * centsPerMinute / 60,
+  }));
+  const fits = entries.filter(entry => entry.elapsed <= deadline && entry.cents <= budget);
+  const best = fits.reduce((cheapest, entry) => !cheapest || entry.cents < cheapest.cents ? entry : cheapest, null);
+  return {
+    pass: Boolean(best),
+    feedback: best ? 'Lowest cost that meets both limits: ' + best.cpus + ' CPUs.' : 'No runner meets both limits. Check which limit is binding.',
+    output: entries.map(entry => entry.cpus + ' CPUs · ' + entry.elapsed + 's · ' + entry.cents.toFixed(2) + ' cents').join('\n'),
+  };
+}

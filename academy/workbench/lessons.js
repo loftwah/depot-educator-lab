@@ -68,6 +68,16 @@ const lessons = [
     proof: 'auth 50s     billing 38s\ncache 12s    health 10s\nqueue 8s     users 6s',
     sources: [['Iris’s seven-job trial', 'https://depot.dev/blog/splitting-a-real-test-suite-with-depot'], ['Split tests by timing', 'https://depot.dev/docs/ci/how-to-guides/split-tests']],
     command: choicesRun('shards'),
+    practice: {
+      title: 'Move a test file',
+      brief: 'Give each shard a comma-separated list. Run every file once and finish both shards within 70 seconds.',
+      fields: [
+        { label: 'Shard 1', value: 'auth, billing, cache' },
+        { label: 'Shard 2', value: 'health, queue, users' },
+      ],
+      action: 'Check my split',
+      example: 'Shard 1: auth, health → 60s\nShard 2: billing, cache, queue, users → 64s',
+    },
   }, {
     id: 'xcode', title: 'Xcode 26 compilation cache',
     note: "On Depot macOS GitHub Actions runners, Xcode 26 builds get compilation caching automatically when the default connection is enabled. The runner supplies XCODE_XCCONFIG_FILE. A job’s own config wins. Set DEPOT_XCODE_CACHE_ENABLED to 0 on a job or workflow to opt out.",
@@ -134,6 +144,16 @@ const lessons = [
     proof: '2 CPUs    150s   US$0.025\n4 CPUs     72s   US$0.024\n8 CPUs     61s   US$0.041\n16 CPUs    59s   US$0.079',
     sources: [['Runner sizing benchmarks', 'https://depot.dev/blog/how-to-choose-the-right-ci-runner-size']],
     command: choicesRun('size'),
+    practice: {
+      title: 'Set a time limit and a budget',
+      brief: 'Try 75 seconds at 3 US cents. Then shorten the deadline and see what fits.',
+      fields: [
+        { label: 'Deadline in seconds', value: 75, min: 1, max: 300 },
+        { label: 'Budget in US cents', value: 3, min: 0, max: 100, step: '.01' },
+      ],
+      action: 'Compare runners',
+      example: '75s at 3 cents → 4 CPUs\n62s at 5 cents → 8 CPUs\n60s at 5 cents → no runner',
+    },
   }, {
     id: 'jane', title: 'Jane · Cost and time',
     note: "Jane had more than 250 developers. Depot reports 55% lower GitHub Actions spend and a 20% build-time decrease from a single-line change. One is the wider bill. The other is a build measurement.",
@@ -173,6 +193,15 @@ const lessons = [
     proof: 'Baseline: install → lint → build → test\nSame inputs, assertions and artifact.',
     sources: [['Provider run receipt', parallelRun], ['Runner canary dataset', lab + '/blob/ff99d6c719ce07f908517912506b1429e00b721f/examples/enterprise-delivery/runner-canary.csv']],
     command: 'bash examples/parallel-steps/replay.sh',
+    practice: {
+      title: 'Write your trial',
+      brief: 'Name the workflow where you’d try this and record how much time needs to come off before the change earns its place.',
+      fields: [
+        { label: 'Workflow or required check', value: '', placeholder: 'PR verification' },
+        { label: 'Minimum seconds saved', value: 15, min: 1, max: 3600 },
+      ],
+      action: 'Include in my trial plan',
+    },
   },
 ];
 

@@ -4,11 +4,13 @@ const byId = id => document.getElementById(id);
 const navigation = byId('lesson-list');
 const form = byId('form');
 const timeline = byId('timeline');
+const recorded = JSON.parse(byId('recorded-run').dataset.steps);
 const storageKey = 'depot-academy.practice.v1';
 let passed = new Set();
 let current;
 let lastLesson;
 let editedYaml = false;
+let trialDetails;
 
 function getSavedPasses(value) {
   try {
@@ -158,6 +160,10 @@ function selectLesson({ focus = false } = {}) {
   byId('command').textContent = current.command || '';
   byId('tools').textContent = current.command?.startsWith('bash') ? 'Bash, Node 22 and npm' : 'Python 3.11 or newer';
   byId('copy-status').textContent = '';
+  const run = byId('recorded-run');
+  run.hidden = !current.chart || !Object.keys(recorded).length;
+  run.open = false;
+  if (!run.hidden) drawRecorded();
   byId('context').hidden = !current.chart;
   byId('context').open = false;
   byId('editor').hidden = !current.chart;
@@ -166,6 +172,9 @@ function selectLesson({ focus = false } = {}) {
   editedYaml = false;
   byId('attempt').hidden = false;
   byId('save-plan').hidden = current.id !== 'capstone' || !passed.has('capstone');
+  const lab = byId('practice-lab');
+  lab.hidden = !current.practice;
+  if (current.practice) drawPractice(current.practice);
   const experiment = byId('experiment');
   experiment.hidden = !current.experiment;
   if (current.experiment) {
@@ -178,25 +187,33 @@ function selectLesson({ focus = false } = {}) {
   if (focus) focusExercise();
 }
 
-function drawTimeline(steps) {
-  const title = element('div', 'Practice timeline · modelled seconds', 'timeline-title');
+function drawTimeline(steps, target = timeline, plottedSeconds = 6) {
+  const measured = target !== timeline;
+  const title = element('div', measured ? 'Depot CI · recorded seconds' : 'Practice timeline · modelled seconds', 'timeline-title');
   const rows = steps.map(([name, start, end]) => {
     const row = element('div', '', 'track-row');
 
     const track = element('span', '', 'track');
     track.setAttribute('aria-hidden', 'true');
     const bar = element('span', '', 'bar');
-    bar.style.left = (start / 6 * 100) + '%';
-    bar.style.width = ((end - start) / 6 * 100) + '%';
+    bar.style.left = (start / plottedSeconds * 100) + '%';
+    bar.style.width = ((end - start) / plottedSeconds * 100) + '%';
     track.append(bar);
-    row.append(element('span', name), track, element('span', `${start}–${end}s`, 'timing-text'));
+    const elapsed = measured ? (end - start).toFixed(3) + 's' : `${start}–${end}s`;
+    row.append(element('span', name), track, element('span', elapsed, 'timing-text'));
     return row;
   });
   const scale = element('div', '', 'scale');
-  for (const time of ['0 s', '2 s', '4 s', '6 s']) scale.append(element('span', time));
-  timeline.replaceChildren(title, ...rows, scale);
-  timeline.hidden = false;
+  const ticks = measured ? ['0 s', '2 s', '4 s', '6 s', '8 s'] : ['0 s', '2 s', '4 s', '6 s'];
+  for (const time of ticks) scale.append(element('span', time));
+  target.replaceChildren(title, ...rows, scale);
+  target.hidden = false;
 }
+
+function drawRecorded() {
+  drawTimeline(recorded[byId('recorded-phase').value], byId('recorded-timeline'), 8);
+}
+byId('recorded-phase').addEventListener('change', drawRecorded);
 
 function showSavedState() {
   const completed = passed.has(current.id);
@@ -255,15 +272,73 @@ byId('next').addEventListener('click', () => {
   const next = courseOrder[courseOrder.indexOf(current) + 1];
   location.hash = next ? next.id : 'course';
 });
+function drawPractice(spec) {
+  byId('practice-title').textContent = spec.title;
+  byId('practice-brief').textContent = spec.brief;
+  byId('practice-check').textContent = spec.action;
+  byId('worked-example').open = false;
+  byId('worked-example').hidden = true;
+  byId('practice-example').textContent = spec.example || '';
+  byId('practice-fields').replaceChildren(...spec.fields.map(({label, value, placeholder, min, max, step}, index) => {
+    const group = element('div', '', 'practice-field');
+    const field = element('input');
+    field.id = 'practice-value-' + index;
+    field.name = field.id;
+    field.required = true;
+    field.type = min === undefined ? 'text' : 'number';
+    field.value = value;
+    if (placeholder) field.placeholder = placeholder;
+    if (min === undefined) field.maxLength = 200;
+    else {
+      field.min = min;
+      field.max = max;
+      if (step) field.step = step;
+    }
+    const name = element('label', label);
+    name.htmlFor = field.id;
+    group.append(name, field);
+    return group;
+  }));
+  if (current.id === 'capstone' && trialDetails) {
+    byId('practice-value-0').value = trialDetails.workflow;
+    byId('practice-value-1').value = trialDetails.seconds;
+  }
+}
+
+byId('practice-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const values = [...new FormData(event.currentTarget).values()].map(value => value.trim());
+  let result;
+  if (current.id === 'shards') result = assessShards(values);
+  else if (current.id === 'sizing') result = assessRunnerSize(values);
+  else if (!values[0]) {
+    byId('practice-value-0').focus();
+    return;
+  } else {
+    trialDetails = { workflow: values[0], seconds: values[1] };
+    byId('feedback').textContent = passed.has('capstone') ? 'Trial plan ready to download.' : 'Plan saved. Check your scheduling decision to unlock the download.';
+    byId('output').textContent = values[0] + ' · save at least ' + values[1] + 's';
+    return;
+  }
+  byId('worked-example').hidden = !current.practice.example;
+  showResult(result.pass, result.feedback, result.output);
+  if (current.id === 'sizing' && !result.pass) byId('badge').textContent = 'No match';
+});
+
 function showExperiment() {
   byId('experiment-output').textContent = runExperiment(current.id, Number(byId('experiment-choice').value));
 }
 byId('experiment-choice').addEventListener('change', showExperiment);
 byId('save-plan').addEventListener('click', () => {
+  const workflow = byId('practice-value-0').value.trim();
+  const seconds = byId('practice-value-1');
+  if (workflow && !seconds.reportValidity()) return;
   const plan = [
     '# CI trial plan',
     '',
     '- Repository and commit:',
+    '- Workflow or required check: ' + workflow,
+    '- Minimum seconds saved: ' + (workflow ? seconds.value : ''),
     '- Who waits for this check:',
     '- Baseline: install → lint → build → test',
     '- Candidate: keep one install; run lint beside build → test',
