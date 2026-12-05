@@ -41,7 +41,7 @@
     "hints": ["Stay in the example directory for npm commands.", "The scratch-copy assertion is meant to reject a path. The original route is preserved.", "Use npm run dev to try the known profile, then try /profiles/unknown and the link back."],
     "expected": "The original route compiles, TS2322 rejects the unregistered scratch route, and Vite builds.",
     "recovery": "Stop the development server you started. The compiler probe cleans up its scratch copy.",
-    "files": ["examples/tanstack-linkarooie/package.json","examples/tanstack-linkarooie/verify-route-contract.mjs","examples/tanstack-linkarooie/verify-browser.mjs",".depot/workflows/enterprise-tanstack.yml"],
+    "files": ["examples/tanstack-linkarooie/README.md","examples/tanstack-linkarooie/package.json","examples/tanstack-linkarooie/verify-route-contract.mjs","examples/tanstack-linkarooie/verify-browser.mjs",".depot/workflows/enterprise-tanstack.yml"],
     "sources": ["https://depot.dev/docs/ci/quickstart","https://tanstack.com/router/latest/docs/installation/manual","https://playwright.dev/docs/browsers"],
     "evidence": ["evidence/enterprise-tanstack-trial-20261204.json","evidence/linkarooie-browser-20261205/receipt.json"]
   },
