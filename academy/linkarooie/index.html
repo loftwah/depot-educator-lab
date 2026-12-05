@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practice diagnosing a duplicate event and taking a release from the PR to the report.">
+<title>The extra event · Independent Depot Academy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="course.css">
+<script defer src="checks.js"></script>
+<script defer src="units.js"></script>
+<script defer src="course.js"></script>
+</head>
+<body>
+<a class="skip" href="#case-title">Skip to exercise</a>
+<header class="masthead">
+  <a href="#ci" class="wordmark">Depot Academy <small>Independent lab</small></a>
+  <nav aria-label="Resources">
+    <a href="https://github.com/loftwah/depot-educator-lab/releases">Offline downloads</a>
+    <a href="https://github.com/loftwah/depot-educator-lab/issues/49">GitHub evidence</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="course-title">
+    <div>
+      <h1 id="course-title">The extra event<span>.</span></h1>
+      <p>A green pull request. Three deliveries. A customer’s daily total is one too high. Find what the check missed and take the release as far as the evidence allows.</p>
+      <a class="primary" href="#case-title">Start the case</a>
+    </div>
+    <figure>
+      <img src="three-deliveries.webp" width="1672" height="941" alt="Three deliveries, two events. Illustrated tickets A, A and B feed into a ledger.">
+      <figcaption>AI-generated course artwork</figcaption>
+    </figure>
+  </section>
+  <div class="desk">
+    <nav class="stations" aria-label="Course steps">
+      <h2>From PR to release</h2>
+      <ol id="unit-list"></ol>
+      <p id="progress"></p>
+      <button type="button" id="reset" hidden>Clear my progress</button>
+    </nav>
+    <section class="paper" aria-labelledby="case-title">
+      <div class="case-top">
+        <span id="role"></span>
+        <span>Browser practice · synthetic inputs</span>
+      </div>
+      <h2 id="case-title" tabindex="-1"></h2>
+      <p id="trigger"></p>
+      <p id="stakes"></p>
+      <div class="role-notes">
+        <p><strong>At the keyboard</strong><br><span id="practitioner"></span></p>
+        <p><strong>At review</strong><br><span id="reviewer"></span></p>
+      </div>
+      <details id="diagram">
+        <summary>Follow a delivery</summary>
+        <figure>
+          <ol class="diagram">
+            <li><b>Kafka</b><code>A → A → B</code></li>
+            <li><b>Worker</b><code>tenant + event ID</code></li>
+            <li><b>Postgres</b><code>ids [A, B] · count 2</code></li>
+            <li><b>BI handoff</b><code>Fern 2 · Moss 1</code></li>
+          </ol>
+          <figcaption>The integration test ends at Postgres. The BI exercise starts with a separate synthetic report.</figcaption>
+        </figure>
+      </details>
+      <pre id="input" class="terminal"></pre>
+      <details id="provider-ledger" hidden>
+        <summary>Read the attempt ledger</summary>
+        <div class="table-scroll" role="region" tabindex="0" aria-label="Provider attempt ledger">
+          <table><thead><tr><th>Change</th><th>Cache</th><th>Lane</th><th>Queue s</th><th>Run s</th><th>Outcome</th><th>USD</th></tr></thead>
+          <tbody id="ledger"></tbody></table>
+        </div>
+      </details>
+      <form id="attempt">
+        <fieldset>
+          <legend id="task"></legend>
+          <div id="choices"></div>
+        </fieldset>
+        <div class="actions">
+          <button class="primary" id="check" type="submit">Run the check</button>
+          <button type="button" id="transfer" hidden>Try a fresh case</button>
+          <button type="button" id="advance" hidden>Next step</button>
+        </div>
+      </form>
+      <p id="feedback" role="status" aria-atomic="true"></p>
+      <details id="hint"><summary>Show a hint</summary><p id="hint-text"></p></details>
+      <div class="handoff" id="handoff" hidden>
+        <strong>What to hand over</strong>
+        <p id="next"></p>
+        <button id="export" type="button">Download my receipt</button>
+      </div>
+      <details class="local">
+        <summary>Run it yourself</summary>
+        <p id="manual"></p>
+        <pre class="terminal" id="command"></pre>
+        <p id="expected"></p>
+        <p id="recovery"></p>
+        <p><a id="source" href="https://github.com/loftwah/depot-educator-lab">Open source and receipts</a></p>
+      </details>
+      <details>
+        <summary>Use an agent at this step</summary>
+        <label for="prompt">Read-only tutor prompt</label>
+        <textarea id="prompt" readonly rows="5"></textarea>
+        <button id="copy" type="button">Copy prompt</button>
+        <span id="copy-status" role="status"></span>
+      </details>
+      <details id="proof">
+        <summary>Read the actual worker run</summary>
+        <pre id="transcript" class="terminal"></pre>
+        <a id="proof-link">Open the exact source revision</a>
+      </details>
+    </section>
+  </div>
+</main>
+<footer><p>Dean Lofts’s independent practice lab. AI assisted with the artwork and course production. Provider examples and decisions use labelled fixtures.</p></footer>
+<script type="application/json" id="release-data">{}</script>
+</body>
+</html>

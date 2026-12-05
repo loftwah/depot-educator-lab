@@ -1,0 +1,79 @@
+const test = require('node:test');
+const { equal, deepEqual, match } = require('node:assert/strict');
+const checks = require('../academy/linkarooie/checks.js');
+
+test('the same learner check rejects the bug and false greens before accepting the repair', () => {
+  for (const strategy of ['all', 'type', 'global']) equal(checks.result('ci', strategy).pass, false);
+  equal(checks.result('ci', 'logical').pass, true);
+  match(checks.result('ci', 'logical', true).out, /Fern: 3.*Moss: 1/);
+});
+
+test('provider assessment includes billed attempts and accepts holding the incumbent', () => {
+  const pilot = checks.economics(checks.providerRows.filter(row => +row[0] <= 3));
+  deepEqual(pilot, {decision: 'pilot', base: {seconds: 600, cents: 200, successes: 3},
+    candidate: {seconds: 450, cents: 210, successes: 3}});
+  equal(checks.result('provider', 'keep', true).pass, true);
+  const unknown = structuredClone(checks.providerRows);
+  unknown[0][6] = undefined;
+  equal(checks.economics(unknown).decision, 'evidence-gap');
+});
+
+test('green is retained as a fact while distinct controls hold promotion', () => {
+  const packet = checks.packet;
+  equal(checks.review(packet), '');
+  const mutations = [
+    ['build', 'revision', 'release-41', /required check/],
+    ['build', 'suite', 'compile', /required check/],
+    ['sonar', 'revision', 'release-41', /quality gate/],
+    ['snyk', 'status', 'unavailable', /mandatory dependency/],
+    ['snyk', 'expires', '2026-12-05', /expired/],
+    ['change', 'digest', packet.lastGood.digest, /active approval/],
+    ['change', 'environment', 'production', /environment/],
+    ['change', 'approver', packet.candidate.requester, /independent approval/],
+    ['identity', 'role', 'viewer', /workload identity/],
+    ['identity', 'expires', '2026-12-05', /workload identity/],
+  ];
+  for (const [part, field, value, message] of mutations) {
+    const wrong = structuredClone(packet);
+    wrong[part][field] = value;
+    match(checks.review(wrong), message);
+    equal(wrong.build.passed, true);
+  }
+});
+
+test('BI, runtime and hosting use independent acceptance boundaries', () => {
+  const report = {revision: 'report-42', rows: [{tenant: 'fern', count: 2}]};
+  equal(checks.reconcile(checks.deliveries.slice(0, 4), report, 'fern', 'report-42'), '');
+  match(checks.reconcile(checks.deliveries.slice(0, 4), report, 'fern', 'report-43'), /Refresh/);
+  equal(checks.result('bi', 'grain').pass, true);
+  equal(checks.result('bi', 'ship', true).pass, false);
+  equal(checks.result('bi', 'access', true).pass, true);
+  const candidate = checks.packet.candidate;
+  match(checks.rollout(candidate, {...candidate, ...checks.packet.lastGood}), /different release/);
+  equal(checks.result('rollout', 'promote').pass, false);
+  equal(checks.result('rollout', 'promote', true).pass, true);
+  const expected = {revision:'1', href:'/work', kind:'worker', arch:'isolate', environment:'preview'};
+  const receipt = {...expected, promoters:['owner'], planEnvironment:'preview'};
+  equal(checks.hosting(expected, receipt), '');
+  match(checks.hosting(expected, {...receipt, arch:'amd64'}), /runtime contract/);
+  match(checks.hosting(expected, {...receipt, promoters:['owner','other']}), /promotion owner/);
+  equal(checks.result('hosting', 'preview').pass, true);
+  equal(checks.result('hosting', 'replan', true).pass, true);
+});
+
+test('each vanished-log call shows the consequence of the selected action', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const read = file => fs.readFileSync(require.resolve('../academy/workbench/' + file), 'utf8');
+  const { quiz, shown } = vm.runInNewContext(
+    read('arcade-cases.js') + '\n' + read('incident.js') +
+    '\n({ quiz: arcadeCases.find(c => c.id === "lost-log"), shown: releaseRecord["lost-log"] })'
+  );
+  equal(quiz.answer, 0);
+  match(quiz.options[0][0], /original build ID/);
+  match(quiz.options[1][0], /tab title/);
+  match(quiz.options[2][0], /replacement build ID/);
+  match(shown.results[0], /restore b-0042\ncheck log access/);
+  match(shown.results[1], /title and time saved\nOriginal build ID unidentified/);
+  match(shown.results[2], /replacement build started\nb-0042 still unresolved/);
+});
