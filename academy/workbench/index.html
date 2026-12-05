@@ -152,10 +152,14 @@
         <a id="checkpoint-source" href="#parallel">Open the lab</a>
       </div>
       <div id="repair-guide" class="repair-guide">
-        <section class="proof-context" aria-labelledby="proof-context-title">
-          <h2 id="proof-context-title">What changed</h2>
-          <p>The app reports how long a job took from queue to finish. We changed its elapsed-time calculation to start the clock when work began. That local edit was part of the first Depot run.</p>
-        </section>
+        <figure class="repair-illustration" aria-labelledby="proof-context-title">
+          <img src="art/missing-eight-seconds.webp" width="1672" height="941" decoding="async" alt="An illustrated cutaway of a timing machine reveals an amber queue feeding a green running track.">
+          <figcaption>
+            <h2 id="proof-context-title">The missing eight seconds</h2>
+            <p>A developer waits 20 seconds for a job. The app reports 12. Use the timestamps below to find where the clock started.</p>
+            <p>The local edit changed the elapsed-time calculation in the first Depot run.</p>
+          </figcaption>
+        </figure>
         <section class="proof-context" aria-labelledby="proof-log-title">
           <h2 id="proof-log-title">Find the failure in Depot</h2>
           <p>In <code>Educator lab working-tree proof</code>, open job <code>proof</code> and its last step, <code>Run the same assertion; propagate failure</code>. The step runs <code>python3 scripts/proof.py job</code>. Look for this test name and assertion in the output.</p>
@@ -169,8 +173,8 @@ AssertionError: 12 != 20</code></pre>
           <p><a href="https://github.com/loftwah/depot-educator-lab/blob/03b5b912997c475cc98de7ca6e825584eee2f0f0/examples/working-tree-proof/test_app.py#L6-L12"><code>examples/working-tree-proof/test_app.py</code></a> calls the function with three timestamps. Zero is when the job was queued, eight is when it started and twenty is when it finished.</p>
           <pre><code>self.assertEqual(elapsed_seconds(0, 8, 20), 20)</code></pre>
           <div class="time-proof">
-            <div class="time-track" role="img" aria-label="Eight seconds waiting, then twelve seconds running"><span>8s waiting</span><span>12s running</span></div>
-            <div class="time-edges" aria-hidden="true"><span>Queued</span><span>Started</span><span>Finished</span></div>
+            <div class="time-track" role="img" aria-label="Job queued at zero seconds, started at eight and finished at twenty. Eight seconds waiting, then twelve seconds running."><span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>8s waiting</span><span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m5 2 9 6-9 6z"/></svg>12s running</span></div>
+            <div class="time-edges" aria-hidden="true"><span>0s</span><span>8s</span><span>20s</span></div>
           </div>
           <p>These numbers come from the test fixture.</p>
         </section>

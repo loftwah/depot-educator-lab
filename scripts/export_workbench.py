@@ -17,6 +17,8 @@ def export():
         return f"data:{media_type};base64,{encoded}"
 
     html = (root / "index.html").read_text()
+    repair_art = "art/missing-eight-seconds.webp"
+    html = html.replace(f'src="{repair_art}"', f'src="{data_url(repair_art, "image/webp")}"')
     receipt = json.loads((root.parents[1] / "evidence/parallel-steps-20261205.json").read_text())
     phases = {}
     for phase, windows in receipt["hosted"]["stepWindows"].items():
