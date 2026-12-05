@@ -32,6 +32,11 @@ test('green is retained as a fact while distinct controls hold promotion', () =>
     ['change', 'approver', packet.candidate.requester, /independent approval/],
     ['identity', 'role', 'viewer', /workload identity/],
     ['identity', 'expires', '2026-12-05', /workload identity/],
+    ['identity', 'expires', undefined, /workload identity/],
+    ['snyk', 'expires', undefined, /expired/],
+    ['change', 'approver', undefined, /independent approval/],
+    ['change', 'starts', undefined, /active approval/],
+    ['change', 'expires', undefined, /active approval/],
   ];
   for (const [part, field, value, message] of mutations) {
     const wrong = structuredClone(packet);

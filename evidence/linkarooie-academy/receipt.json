@@ -9,10 +9,10 @@
     390,
     844
   ],
-  "export_sha256": "878cc35651ddbc840127216fc331664c86febf49fd23450301ff48321a28dd9e",
-  "release_desk_export_sha256": "c5c49fd3cd0fc49f9d0012e9559fca85eb519004aadfb18d00a732f81091d965",
+  "export_sha256": "1357873573ab039c827dd4e92f4cb112675336a9d41b11ad30f0a77eb7bdb419",
+  "release_desk_export_sha256": "d9322747eff68c499fe999f54dfa1f14bbc5fcc4f1cc7b210dcbdd1441a9b7be",
   "source_sha256": {
-    "academy/linkarooie/checks.js": "09159ddfff9a10f2c7378d65d1859010af814b5385061006e5d953c4d18a0fec",
+    "academy/linkarooie/checks.js": "71845864b66a56df5b395ecd3ce23f9dd36ec3de66db84d8c563c4bb5832fe11",
     "academy/linkarooie/course.css": "0d0aaaefc9d24f01b1d4245e6eb99ee529d9a21d30c9e3b8198273d9f9b3dfd3",
     "academy/linkarooie/course.js": "b4153748ea99d65ddfea7cc77c7f4cd1cd87f4344e28368e705f334c62365217",
     "academy/linkarooie/index.html": "bbe5fe4e854408977f800f74a5885b64bfab50a790dad1122e180d80951c1b24",

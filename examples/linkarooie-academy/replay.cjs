@@ -1,13 +1,21 @@
-const { result } = require('../../academy/linkarooie/checks.js');
+const { providerRows, result } = require('../../academy/linkarooie/checks.js');
 const units = require('../../academy/linkarooie/units.js');
-const [, , id = 'ci', choice, mode] = process.argv;
+const [, , id = 'ci', argument, mode] = process.argv;
+const previewTransfer = argument === '--transfer' && !mode;
+const choice = previewTransfer ? undefined : argument;
 const unit = units.find(item => item.id === id);
 if (!unit || (choice && !unit.options.some(([key]) => key === choice)) ||
     (mode && mode !== 'transfer')) {
-  console.error('Usage: node examples/linkarooie-academy/replay.cjs <ci|provider|controls|bi|rollout|hosting> [choice] [transfer]');
+  console.error('Usage: node examples/linkarooie-academy/replay.cjs <ci|provider|controls|bi|rollout|hosting> [--transfer | choice [transfer]]');
   process.exitCode = 2;
 } else if (!choice) {
-  console.log(unit.input, '\n' + unit.task);
+  console.log(previewTransfer ? unit.transferInput : unit.input, '\n' + unit.task);
+  if (id === 'provider') {
+    console.log('change,cache,lane,queue_s,run_s,outcome,cost_usd');
+    for (const row of providerRows.filter(row => previewTransfer ? +row[0] > 3 : +row[0] <= 3)) {
+      console.log([...row.slice(0, -1), (row[6] / 100).toFixed(2)].join(','));
+    }
+  }
   for (const [key, title] of unit.options) console.log(key + ' — ' + title);
 } else {
   const check = result(id, choice, mode === 'transfer');

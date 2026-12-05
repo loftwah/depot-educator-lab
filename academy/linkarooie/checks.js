@@ -31,19 +31,21 @@ const academyChecks = (() => {
     lastGood: { revision: 'release-41', digest: digest('b') },
   };
 
+  const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+
   function review(p, today = '2026-12-06') {
     const { candidate, build, sonar, snyk, wiz, identity, change } = p;
     if (!build.passed || build.suite !== 'analytics-replay' ||
         build.revision !== candidate.revision || build.digest !== candidate.digest) return 'Rerun the required check for this revision and digest.';
     if (sonar.revision !== candidate.revision || sonar.status !== 'pass') return 'Developer: rerun the mandatory quality gate on this revision.';
     if (snyk.digest !== candidate.digest || !['pass', 'exception'].includes(snyk.status)) return 'Security: obtain the mandatory dependency result for this image.';
-    if (snyk.status === 'exception' && (snyk.owner !== 'security' || snyk.expires <= today)) return 'Security: remediate or replace the expired or unowned exception.';
+    if (snyk.status === 'exception' && (snyk.owner !== 'security' || !validDate(snyk.expires) || snyk.expires <= today)) return 'Security: remediate or replace the expired or unowned exception.';
     if (wiz.environment !== candidate.environment || !['pass', 'advisory'].includes(wiz.status)) return 'Cloud security: reconcile the exposure result with this environment.';
     if (identity.role !== 'staging-deployer' || identity.environment !== candidate.environment ||
-        identity.expires <= today) return 'Platform: obtain a current workload identity scoped to this environment.';
+        !validDate(identity.expires) || identity.expires <= today) return 'Platform: obtain a current workload identity scoped to this environment.';
     if (!change.approved || change.digest !== candidate.digest || change.environment !== candidate.environment ||
-        change.starts > today || change.expires <= today) return 'Change manager: obtain an active approval for this digest and environment.';
-    if (change.role !== 'change-manager' || change.approver === candidate.requester) return 'Change manager: obtain independent approval from an entitled reviewer.';
+        !validDate(change.starts) || !validDate(change.expires) || change.starts > today || change.expires <= today) return 'Change manager: obtain an active approval for this digest and environment.';
+    if (change.role !== 'change-manager' || !change.approver || !candidate.requester || change.approver === candidate.requester) return 'Change manager: obtain independent approval from an entitled reviewer.';
     return '';
   }
 
