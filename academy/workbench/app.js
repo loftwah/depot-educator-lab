@@ -205,11 +205,12 @@ function focusExercise() {
   byId('exercise').scrollIntoView({block: 'start'});
 }
 
-function selectCourse() {
+function selectCourse({ focus = false } = {}) {
   byId('course').hidden = false;
   byId('lesson-layout').hidden = true;
   const target = location.hash.startsWith('#mission-') ? 'mission-detail' : location.hash.slice(1);
-  const desk = ['release-desk', 'missions', 'mission-detail', 'arcade'].includes(target);
+  const linkedCase = arcadeCases.find(item => location.hash === '#case/' + item.id);
+  const desk = Boolean(linkedCase) || ['release-desk', 'missions', 'mission-detail', 'arcade'].includes(target);
   byId('release-desk').hidden = !desk;
   if (desk) {
     byId('course-overview').hidden = true;
@@ -235,7 +236,12 @@ function selectCourse() {
     section.append(list);
     return section;
   }));
-  if (focus && desk) focusCourse(target);
+  if (focus && linkedCase) {
+    openCase(linkedCase, 'nine', false);
+    focusCourse('arcade-case-title');
+  } else if (focus && desk) {
+    focusCourse(target);
+  }
 }
 
 function focusCourse(id) {
@@ -251,7 +257,7 @@ function focusCourse(id) {
 function selectLesson({ focus = false } = {}) {
   current = lessons.find(lesson => '#' + lesson.id === location.hash);
   if (!current) {
-    selectCourse();
+    selectCourse({ focus });
     return;
   }
   byId('course').hidden = true;
