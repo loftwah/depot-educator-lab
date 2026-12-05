@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-05T15:48:43.114Z",
-  "revision": "a76b15ffdb9fe36fcf7c005d3c2d5f0b6122584f",
+  "observedAt": "2026-12-05T15:51:28.251Z",
+  "revision": "0442ac3baa7eaeecb27fe11593a5d2c3e7041558",
   "fixtureClean": true,
   "lane": "local",
   "node": "v22.23.4",
@@ -16,7 +16,8 @@
     {
       "stage": "regression",
       "sourceSha256": "74635e8065d2c48122a7f8e6272c10fd04bfd57df2c63b2a0ae4d562306dae93",
-      "buildMs": 276,
+      "typecheck": "passed",
+      "buildMs": 89,
       "assets": [
         {
           "name": "assets/index-DnA4fMlT.js",
@@ -49,7 +50,7 @@
             },
             {
               "file": "regression-desktop-keyboard-wrong-link.png",
-              "sha256": "b1e556cb7c815e96021c11841b34ecd742e474fe99bb25ed6e905faee6e85c88"
+              "sha256": "be1ed88fc47cd65ee37a729b4afc81f7724a76c35812e2b662c8cfdbba34f3d6"
             }
           ],
           "destinations": {
@@ -76,7 +77,7 @@
             },
             {
               "file": "regression-mobile-touch-wrong-link.png",
-              "sha256": "0450b114307d847140fa2ebc5de52499d526847ab9fbaba63e2d29df53209d8d"
+              "sha256": "7228cfd6a39231f424f7d8e685430ae48b873966a2fdd15c438117782582ec96"
             }
           ],
           "destinations": {
@@ -91,7 +92,8 @@
     {
       "stage": "recovery",
       "sourceSha256": "0a65dfbcd152582fb2f79aca178ff71aa30bb20ad3bea077c76602b9fe982476",
-      "buildMs": 55,
+      "typecheck": "passed",
+      "buildMs": 47,
       "assets": [
         {
           "name": "assets/index-D4hs9mye.js",
@@ -125,7 +127,7 @@
             },
             {
               "file": "recovery-desktop-keyboard-profile.png",
-              "sha256": "b1e556cb7c815e96021c11841b34ecd742e474fe99bb25ed6e905faee6e85c88"
+              "sha256": "f193e2ffadb376789b95114e59733e6014e61c10ad0229c4398238b532bc13fc"
             }
           ],
           "destinations": {
@@ -152,7 +154,7 @@
             },
             {
               "file": "recovery-mobile-touch-profile.png",
-              "sha256": "0450b114307d847140fa2ebc5de52499d526847ab9fbaba63e2d29df53209d8d"
+              "sha256": "856a478b5add9aa98b639834f4d8d8b840a5840a8589ec2a4cca05034680e647"
             }
           ],
           "destinations": {
@@ -166,7 +168,8 @@
     {
       "stage": "transfer",
       "sourceSha256": "33bc56f5c50e5a20f17ea005a148d71d4c99c794a508514a75f7c502a0023082",
-      "buildMs": 116,
+      "typecheck": "passed",
+      "buildMs": 47,
       "assets": [
         {
           "name": "assets/index-DrpIGolK.js",
@@ -199,7 +202,7 @@
             },
             {
               "file": "transfer-desktop-keyboard-wrong-link.png",
-              "sha256": "b1e556cb7c815e96021c11841b34ecd742e474fe99bb25ed6e905faee6e85c88"
+              "sha256": "54874acf07d40ae710984a4b836d9af05b225892e742b9ee160a6ef42af88713"
             }
           ],
           "destinations": {
@@ -226,7 +229,7 @@
             },
             {
               "file": "transfer-mobile-touch-wrong-link.png",
-              "sha256": "0450b114307d847140fa2ebc5de52499d526847ab9fbaba63e2d29df53209d8d"
+              "sha256": "85bea5946b51c7b64bd8925ea5e66182fe5f5f0c10be3000bb5a19988b2347cb"
             }
           ],
           "destinations": {
