@@ -6,7 +6,7 @@ const projectKey = 'depot-academy.project.v1';
 const projectSteps = {
   repair: {
     name: 'Fix the check',
-    task: 'Eight seconds went missing. Change the return line and run the same assertion.',
+    task: 'Follow the failed check from the job log to the test, then fix the return line.',
     lab: 'https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md',
     link: 'Read the local proof',
     fields: [{ label: 'app.py · return line', initial: 'return finished_at - started_at', limit: 96 }],
@@ -62,6 +62,11 @@ function projectRoute() {
     const id = hash.slice('#project/'.length);
     if (projectStages.includes(id) || id === 'export') return id;
   }
+  if (hash === '#project') return nextProjectStage();
+  return null;
+}
+
+function nextProjectStage() {
   return projectStages.find(id => !projectPassed(id)) || 'export';
 }
 
@@ -85,10 +90,12 @@ function checkRepair([line]) {
     const actual = input[left] - input[right];
     return {text: input.name + ': ' + actual + (actual === input.expected ? ' = ' : ' != ') + input.expected, pass: actual === input.expected};
   });
+  const pass = rows.every(row => row.pass);
   return {
-    pass: rows.every(row => row.pass),
+    pass,
     output: rows.map(row => row.text).join('\n'),
-    feedback: 'Elapsed time includes the wait. The browser runs a small model of the fixture.',
+    feedback: pass ? '20 = 20. Subtracting the queue timestamp includes the eight seconds of waiting.'
+      : 'Look at the queue-time case first. With these inputs, the answer should include both the wait and the run.',
   };
 }
 
@@ -121,7 +128,8 @@ function saveProject() {
 }
 
 function updateProjectProgress() {
-  const complete = projectStages.every(projectPassed);
+  const next = nextProjectStage();
+  const complete = next === 'export';
   for (const id of [...projectStages, 'export']) {
     const done = id === 'export' ? complete : projectPassed(id);
     const label = byId('checkpoint-' + id);
@@ -131,7 +139,12 @@ function updateProjectProgress() {
     if (id === activeProject) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
   }
-  byId('project-link').textContent = complete ? 'Your project' : 'The project';
+  const projectLink = byId('project-link');
+  projectLink.href = '#project/' + next;
+  projectLink.textContent = complete ? 'Your project' : 'The project';
+  const start = byId('start-project');
+  start.href = projectLink.getAttribute('href');
+  start.textContent = complete ? 'Open your project' : next === 'repair' ? 'Start with one failed run' : 'Continue the project';
 }
 
 function showProjectResult(result) {
@@ -195,11 +208,20 @@ function fillProjectEditor(spec, answer) {
 function renderProject(triggeredByHash = false) {
   if (byId('course').hidden) return;
   activeProject = projectRoute();
+  byId('course-overview').hidden = Boolean(activeProject);
+  byId('project').hidden = !activeProject;
+  byId('course-path').hidden = Boolean(activeProject);
   updateProjectProgress();
+  if (!activeProject) {
+    if (triggeredByHash) focusCourse(location.hash === '#course-path');
+    return;
+  }
   const spec = projectSteps[activeProject];
   const workspace = document.querySelector('.project-workspace');
   workspace.hidden = !spec;
   byId('project-export').hidden = Boolean(spec);
+  byId('repair-guide').hidden = activeProject !== 'repair';
+  byId('repair-replay').hidden = activeProject !== 'repair';
   const source = byId('checkpoint-source');
   source.hidden = !spec;
   if (spec) {
@@ -232,11 +254,7 @@ function renderProject(triggeredByHash = false) {
       : canExport ? 'Your repaired Python, workflow and shard split are ready.'
         : 'From the source checkout, run python3 scripts/export_workbench.py academy.html and open academy.html.';
   }
-  if (triggeredByHash && location.hash.startsWith('#project/')) {
-    const target = byId('project-checkpoint');
-    target.focus({preventScroll: true});
-    target.scrollIntoView({block: 'start'});
-  }
+  if (triggeredByHash) focusCourse();
 }
 
 byId('project-form').addEventListener('submit', event => {
@@ -363,4 +381,4 @@ function projectDownload() {
 
 byId('download-project').addEventListener('click', projectDownload);
 window.addEventListener('hashchange', () => renderProject(true));
-renderProject();
+renderProject(location.hash === '#course-path');

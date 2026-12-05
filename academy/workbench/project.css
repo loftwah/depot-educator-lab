@@ -17,7 +17,7 @@
   color: var(--project-text);
 }
 
-#project, #course-path {
+#course-overview, #project, #course-path {
   width: min(84rem, calc(100% - 2 * clamp(1rem, 4vw, 4.25rem)));
   margin-inline: auto;
 }
@@ -25,13 +25,13 @@
 .project-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(16rem, .65fr);
-  align-items: end;
+  align-items: center;
   gap: clamp(1.5rem, 6vw, 6rem);
   padding: clamp(2rem, 5vw, 4.35rem) 0 clamp(1.5rem, 3.4vw, 3rem);
 }
 
 .project-intro h1 {
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(3rem, 6.4vw, 6rem);
   line-height: .91;
   margin: 0 0 1.05rem;
 }
@@ -41,25 +41,117 @@
 }
 
 .project-intro p {
-  max-width: 47ch;
+  max-width: 55ch;
   color: var(--project-muted);
   font-size: clamp(.98rem, 1.52vw, 1.2rem);
   margin: 0;
 }
 
-.project-intro p code {
-  color: var(--project-red);
-  white-space: nowrap;
+.project-intro p + p {
+  margin-top: .75rem;
 }
 
-.time-proof {
-  padding-bottom: .25rem;
+.overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.4rem;
+  grid-column: 1 / -1;
+}
+
+.overview-actions .primary {
+  background: var(--project-mint);
+  color: #131026;
+  text-decoration: none;
+}
+
+.ci-map, .proof-context {
   min-width: 0;
+  background: var(--project-panel);
+  border: 1px solid var(--project-line);
+  border-radius: 8px;
+  padding: clamp(.85rem, 2vw, 1.4rem);
 }
 
-.project-intro .time-caption {
-  margin: 0 0 .4rem;
-  font: .78rem/1.4 var(--mono);
+.ci-map {
+  border-top: 3px solid var(--project-violet);
+}
+
+.ci-map h2, .course-brief h2 {
+  font: 600 clamp(1.35rem, 2.15vw, 1.85rem)/1.15 Barlow, system-ui, sans-serif;
+  margin: 0 0 .5rem;
+}
+
+.ci-map p, .course-brief p, .course-brief ol, .proof-context p {
+  color: var(--project-muted);
+  font-size: .96rem;
+  margin: 0;
+}
+
+.course-brief, .repair-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.course-brief {
+  border-top: 1px solid var(--project-line);
+  padding-block: 1.5rem;
+}
+
+.course-brief ol {
+  padding-inline-start: 1.2rem;
+}
+
+#project {
+  padding-top: clamp(1rem, 3vw, 2.5rem);
+}
+
+.repair-guide {
+  margin: 0 0 1.1rem;
+}
+
+.proof-context h2 {
+  color: var(--project-text);
+  font-size: 1.03rem;
+  margin: 0 0 .43rem;
+}
+
+.proof-context code {
+  overflow-wrap: anywhere;
+}
+
+.proof-context pre {
+  background: var(--project-bg);
+  border-radius: 5px;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: .55rem .7rem;
+  margin: .65rem 0;
+}
+
+.proof-context p + p, .proof-context .time-proof {
+  margin-top: .55rem;
+}
+
+.proof-context > a {
+  display: inline-block;
+  margin-top: .45rem;
+  font-size: .86rem;
+}
+
+.repair-replay {
+  margin-top: 1rem;
+}
+
+.repair-replay summary {
+  cursor: pointer;
+  color: var(--project-violet);
+}
+
+.repair-replay summary + p {
+  margin-top: .6rem;
 }
 
 .time-track {
@@ -91,10 +183,6 @@
 
 .course a:not(.primary) {
   color: var(--project-violet);
-}
-
-.time-proof a {
-  font-size: .88rem;
 }
 
 .project-stages {
@@ -162,7 +250,7 @@
   margin-bottom: .8rem;
 }
 
-.checkpoint-heading h2 {
+.checkpoint-heading h1 {
   font: 600 clamp(1.65rem, 2.6vw, 2.5rem)/1.15 Barlow, system-ui, sans-serif;
   margin: 0 0 .2rem;
 }
@@ -304,7 +392,7 @@
   justify-content: space-between;
 }
 
-.project-output h3 {
+.project-output h2 {
   margin: 0;
   font-size: 1rem;
 }
@@ -344,7 +432,7 @@
   border: 1px solid var(--project-line);
 }
 
-.project-export h3 {
+.project-export h2 {
   margin: 0 0 .2rem;
 }
 
@@ -389,7 +477,7 @@
 }
 
 @media (max-width: 800px) {
-  .project-intro {
+  .project-intro, .course-brief, .repair-guide {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
@@ -424,5 +512,15 @@
     align-items: start;
     flex-direction: column;
     gap: .35rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .top {
+    height: auto;
+    min-height: 3.5rem;
+    padding-block: .65rem;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
   }
 }
