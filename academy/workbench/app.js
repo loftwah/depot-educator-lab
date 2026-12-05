@@ -91,8 +91,8 @@ function selectCourse() {
   }));
 }
 
-function focusCourse(focusPath = false) {
-  const target = byId(focusPath ? 'course-path' : byId('project').hidden ? 'course' : 'project-checkpoint');
+function focusCourse(section) {
+  const target = byId(section || (byId('project').hidden ? 'course' : 'project-checkpoint'));
   target.focus({preventScroll: true});
   target.scrollIntoView({block: 'start'});
 }
@@ -354,6 +354,17 @@ document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   if (current) focusExercise();
   else focusCourse();
+});
+byId('entry-check').addEventListener('submit', event => {
+  event.preventDefault();
+  const answer = new FormData(event.currentTarget).get('first-look');
+  const feedback = {
+    queue: 'Start with the queue. The check ran for 90 seconds both times. Check how many runners were free and when the next job started.',
+    cpu: 'The check ran for 90 seconds both times. The extra minutes came before it started. Look at the queue first.',
+    tests: 'The check ran for 90 seconds both times. Compare when the runner picked it up.',
+  };
+  byId('entry-result').textContent = feedback[answer];
+  byId('entry-next').hidden = answer !== 'queue';
 });
 navigation.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
