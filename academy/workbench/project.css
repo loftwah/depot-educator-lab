@@ -31,7 +31,7 @@
 }
 
 .project-intro h1 {
-  font-size: clamp(3rem, 6.4vw, 6rem);
+  font-size: clamp(2.65rem, 5.1vw, 5rem);
   line-height: .91;
   margin: 0 0 1.05rem;
 }
@@ -56,7 +56,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: .85rem 1.4rem;
-  grid-column: 1 / -1;
+  margin-top: 1rem;
 }
 
 .overview-actions .primary {
@@ -77,30 +77,169 @@
   border-top: 3px solid var(--project-violet);
 }
 
-.ci-map h2, .course-brief h2 {
+.ci-map h2, .entry-case h2, .entry-roles h2 {
   font: 600 clamp(1.35rem, 2.15vw, 1.85rem)/1.15 Barlow, system-ui, sans-serif;
   margin: 0 0 .5rem;
 }
 
-.ci-map p, .course-brief p, .course-brief ol, .proof-context p {
+.ci-map p, .entry-case p, .entry-roles p, .proof-context p {
   color: var(--project-muted);
   font-size: .96rem;
   margin: 0;
 }
 
-.course-brief, .repair-guide {
+.entry-case, .repair-guide {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.course-brief {
+.entry-case, .entry-roles {
   border-top: 1px solid var(--project-line);
   padding-block: 1.5rem;
+  scroll-margin: 1rem;
 }
 
-.course-brief ol {
-  padding-inline-start: 1.2rem;
+.entry-case {
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: clamp(1rem, 5vw, 5rem);
+}
+
+.entry-case p + p {
+  margin-top: .7rem;
+}
+
+.entry-case-work {
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 1.4rem);
+  border: 1px solid var(--project-line);
+  border-radius: 10px;
+  background: var(--project-panel);
+}
+
+.entry-run-table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: start;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-run-table caption {
+  text-align: start;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: .3rem;
+}
+
+.entry-run-table th, .entry-run-table td {
+  text-align: start;
+  padding: .2rem .25rem .2rem 0;
+}
+
+.entry-run-table thead th:nth-child(2) {
+  color: var(--project-violet);
+}
+
+.entry-run-table thead th:nth-child(3) {
+  color: var(--project-mint);
+}
+
+.entry-bar {
+  display: grid;
+  height: .55rem;
+  margin: .1rem 0 .55rem;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.entry-bar-previous {
+  grid-template-columns: 30fr 90fr 450fr;
+}
+
+.entry-bar-current {
+  grid-template-columns: 480fr 90fr;
+}
+
+.entry-bar i {
+  background: var(--project-violet);
+}
+
+.entry-bar i + i {
+  background: var(--project-mint);
+}
+
+#entry-check fieldset {
+  border: 0;
+  margin: .8rem 0;
+  padding: 0;
+}
+
+#entry-check legend {
+  font-weight: 700;
+  margin: 0 0 .3rem;
+  padding: 0;
+}
+
+#entry-check label {
+  display: flex;
+  align-items: start;
+  gap: .6rem;
+  margin: .1rem 0;
+  padding: .32rem 0;
+  cursor: pointer;
+}
+
+#entry-check input {
+  accent-color: var(--project-violet);
+  margin: .34rem 0 0;
+}
+
+#entry-check button {
+  background: var(--project-mint);
+  color: var(--project-bg);
+}
+
+#entry-result:not(:empty) {
+  margin-top: .45rem;
+}
+
+.entry-reveal {
+  border-top: 1px solid var(--project-line);
+  margin-top: .7rem;
+  padding-top: .7rem;
+}
+
+.entry-reveal summary {
+  color: var(--project-violet);
+  cursor: pointer;
+}
+
+.entry-reveal summary + p {
+  margin-top: .45rem;
+}
+
+.entry-role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 1.65rem;
+  margin-top: 1rem;
+}
+
+.entry-role-grid section {
+  border-top: 1px solid var(--project-line);
+  padding-top: .65rem;
+}
+
+.entry-role-grid h3 {
+  margin: 0 0 .35rem;
+  font-size: 1.02rem;
+}
+
+.entry-role-grid a {
+  display: block;
+  margin-top: .35rem;
+  font-size: .88rem;
 }
 
 #project {
@@ -477,7 +616,7 @@
 }
 
 @media (max-width: 800px) {
-  .project-intro, .course-brief, .repair-guide {
+  .project-intro, .entry-case, .entry-role-grid, .repair-guide {
     grid-template-columns: 1fr;
     gap: 1rem;
   }

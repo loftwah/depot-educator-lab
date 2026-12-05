@@ -141,10 +141,7 @@ function updateProjectProgress() {
   }
   const projectLink = byId('project-link');
   projectLink.href = '#project/' + next;
-  projectLink.textContent = complete ? 'Your project' : 'The project';
-  const start = byId('start-project');
-  start.href = projectLink.getAttribute('href');
-  start.textContent = complete ? 'Open your project' : next === 'repair' ? 'Start with one failed run' : 'Continue the project';
+  projectLink.textContent = complete ? 'Your project' : 'Patch lab';
 }
 
 function showProjectResult(result) {
@@ -213,7 +210,8 @@ function renderProject(triggeredByHash = false) {
   byId('course-path').hidden = Boolean(activeProject);
   updateProjectProgress();
   if (!activeProject) {
-    if (triggeredByHash) focusCourse(location.hash === '#course-path');
+    const section = ['#course-path', '#start-case', '#by-role', '#maestro-pr'].find(hash => hash === location.hash);
+    if (triggeredByHash) focusCourse(section?.slice(1));
     return;
   }
   const spec = projectSteps[activeProject];
@@ -381,4 +379,4 @@ function projectDownload() {
 
 byId('download-project').addEventListener('click', projectDownload);
 window.addEventListener('hashchange', () => renderProject(true));
-renderProject(location.hash === '#course-path');
+renderProject(Boolean(location.hash));
