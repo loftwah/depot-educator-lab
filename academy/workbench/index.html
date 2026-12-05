@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Depot CI exercises and run receipts from Dean Lofts's independent Depot Educator Lab.">
-<title>Depot Academy · Build through a red check</title>
+<title>Depot Academy · Learn Depot CI</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="project.css">
@@ -18,24 +18,42 @@
 <a class="skip" href="#exercise">Skip to content</a>
 <header class="top">
   <a class="brand" href="#course"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Depot Academy</a>
-  <nav class="top-nav" aria-label="Academy"><a href="#course" id="project-link">The project</a><a href="#course-path">All lessons</a><a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a></nav>
+  <nav class="top-nav" aria-label="Academy"><a href="#course">Start here</a><a href="#project/repair" id="project-link">The project</a><a href="#course-path">All lessons</a><a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a></nav>
 </header>
 <noscript><p class="no-js">Practice needs JavaScript. <a href="https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md">Run the first check locally.</a></p></noscript>
 <main id="course" class="course" tabindex="-1" hidden>
-  <div id="project">
-    <script type="application/json" id="project-files">{}</script>
+  <div id="course-overview">
     <section class="project-intro" aria-labelledby="course-title">
       <div>
-        <h1 id="course-title">Build through<br>a red check<span>.</span></h1>
-        <p>Depot came back with <code>12 != 20</code>. Put the line back. Same commit, same test, passed.</p>
+        <h1 id="course-title">Learn Depot CI<span>.</span></h1>
+        <p>Can I run the check I already trust on Depot, see what went wrong and fix it before I push?</p>
+        <p>This is for developers who can run a test locally and want to understand what happens when CI runs it. You can do the exercises in your browser without a Depot account.</p>
       </div>
-      <div class="time-proof">
-        <p class="time-caption">The test fixture</p>
-        <div class="time-track" role="img" aria-label="Eight seconds waiting, then twelve seconds running"><span>8s waiting</span><span>12s running</span></div>
-        <div class="time-edges" aria-hidden="true"><span>Queued</span><span>Started</span><span>Finished</span></div>
-        <a href="https://github.com/loftwah/depot-educator-lab/blob/main/evidence/depot-trial-20261204.json">Open the Depot trial receipt</a>
-      </div>
+      <section class="ci-map" aria-labelledby="ci-map-title">
+        <h2 id="ci-map-title">What Depot does</h2>
+        <p>CI runs your checks automatically so you can catch a bad change before it gets merged.</p>
+        <p>Depot CI runs GitHub Actions-style YAML workflows on Depot. A workflow groups jobs, and each job runs steps such as checkout and tests. Read the job log to see what each step did.</p>
+        <p><a href="https://depot.dev/docs/ci/quickstart">Depot CI quickstart</a></p>
+      </section>
     </section>
+    <section class="course-brief" aria-labelledby="course-brief-title">
+      <div>
+        <h2 id="course-brief-title">Why one small test?</h2>
+        <p>Before changing how CI runs the work, we wanted to see whether Depot would catch a known bad edit. We ran the same four Python tests twice from the same commit. The first <code>depot ci run</code> included a one-line change from the local checkout. For the second, we put the line back.</p>
+      </div>
+      <div>
+        <h2>What you’ll do</h2>
+        <ol>
+          <li>Follow a failed job from the log to the line of code.</li>
+          <li>Fix the line and rerun the same check.</li>
+          <li>Move independent steps in parallel, split the tests and download your project.</li>
+        </ol>
+      </div>
+      <div class="overview-actions"><a id="start-project" class="primary" href="#project/repair">Start with one failed run</a><a href="#course-path">Browse all lessons</a></div>
+    </section>
+  </div>
+  <div id="project" hidden>
+    <script type="application/json" id="project-files">{}</script>
     <nav class="project-stages" aria-label="Project checkpoints">
       <a href="#project/repair"><span>01</span><strong>Fix the check</strong><small id="checkpoint-repair">To do</small></a>
       <a href="#project/schedule"><span>02</span><strong>Move the work</strong><small id="checkpoint-schedule">To do</small></a>
@@ -45,10 +63,39 @@
     <section id="project-checkpoint" aria-labelledby="checkpoint-title" class="project-checkpoint" tabindex="-1">
       <div class="checkpoint-heading">
         <div>
-          <h2 id="checkpoint-title">Fix the check</h2>
+          <h1 id="checkpoint-title">Fix the check</h1>
           <p id="checkpoint-task"></p>
         </div>
         <a id="checkpoint-source" href="#parallel">Open the lab</a>
+      </div>
+      <div id="repair-guide" class="repair-guide">
+        <section class="proof-context" aria-labelledby="proof-context-title">
+          <h2 id="proof-context-title">What changed</h2>
+          <p>The app reports how long a job took from queue to finish. We changed its elapsed-time calculation to start the clock when work began. That local edit was part of the first Depot run.</p>
+        </section>
+        <section class="proof-context" aria-labelledby="proof-log-title">
+          <h2 id="proof-log-title">Find the failure in Depot</h2>
+          <p>In <code>Educator lab working-tree proof</code>, open job <code>proof</code> and its last step, <code>Run the same assertion; propagate failure</code>. The step runs <code>python3 scripts/proof.py job</code>. Look for this test name and assertion in the output.</p>
+          <pre><code>FAIL: test_elapsed_includes_queue
+AssertionError: 12 != 20</code></pre>
+          <p>Python reports the value it got first. The app returned 12, and the test expected 20.</p>
+          <a href="https://github.com/loftwah/depot-educator-lab/blob/main/evidence/depot-trial-20261204.json">Compare both Depot runs</a>
+        </section>
+        <section class="proof-context" aria-labelledby="proof-test-title">
+          <h2 id="proof-test-title">Read the test</h2>
+          <p><a href="https://github.com/loftwah/depot-educator-lab/blob/03b5b912997c475cc98de7ca6e825584eee2f0f0/examples/working-tree-proof/test_app.py#L6-L12"><code>examples/working-tree-proof/test_app.py</code></a> calls the function with three timestamps. Zero is when the job was queued, eight is when it started and twenty is when it finished.</p>
+          <pre><code>self.assertEqual(elapsed_seconds(0, 8, 20), 20)</code></pre>
+          <div class="time-proof">
+            <div class="time-track" role="img" aria-label="Eight seconds waiting, then twelve seconds running"><span>8s waiting</span><span>12s running</span></div>
+            <div class="time-edges" aria-hidden="true"><span>Queued</span><span>Started</span><span>Finished</span></div>
+          </div>
+          <p>These numbers come from the test fixture.</p>
+        </section>
+        <section class="proof-context" aria-labelledby="proof-fix-title">
+          <h2 id="proof-fix-title">Work out where the time went</h2>
+          <p>The editor shows the changed return line from <code>examples/working-tree-proof/app.py</code>. It subtracts <code>8</code> from <code>20</code>, which leaves out the wait. Change which timestamp it subtracts. Keep the assertion at 20 and run the check again.</p>
+          <p>The browser checks the arithmetic. The replay starter runs the same Python suite Depot ran.</p>
+        </section>
       </div>
       <div class="project-workspace">
         <form id="project-form" class="project-editor">
@@ -59,16 +106,22 @@
           </div>
         </form>
         <section id="project-output" class="project-output" aria-labelledby="project-result-title">
-          <div class="project-output-head"><h3 id="project-result-title">Check output</h3><span id="project-run-state"></span></div>
+          <div class="project-output-head"><h2 id="project-result-title">Check output</h2><span id="project-run-state"></span></div>
           <p id="project-feedback" role="status"></p>
           <pre id="project-console"></pre>
           <div id="project-chart" class="project-chart" aria-hidden="true" hidden></div>
           <a class="primary" id="project-next" href="#project/schedule" hidden>Next checkpoint</a>
         </section>
       </div>
+      <details id="repair-replay" class="proof-context repair-replay">
+        <summary>Replay the full test suite locally</summary>
+        <p><a href="https://github.com/loftwah/depot-educator-lab/archive/c37a570fda9bb975ddb90f034a0480dc666bdfbb.zip">Download the replay starter</a>. Open a terminal in the extracted folder with Python 3.11 or newer and Git installed.</p>
+        <pre><code>python3 scripts/proof.py run</code></pre>
+        <p>Expect pass, fail, pass. The replay starts with the original line, makes the one-line edit in a scratch repo, then restores it. Each run uses the same tests.</p>
+      </details>
       <section id="project-export" class="project-export" hidden>
         <div>
-          <h3>Your project files</h3>
+          <h2>Your project files</h2>
           <p id="project-export-status"></p>
         </div>
         <div class="export-links">

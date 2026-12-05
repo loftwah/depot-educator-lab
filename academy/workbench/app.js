@@ -69,7 +69,7 @@ function focusExercise() {
   byId('exercise').scrollIntoView({block: 'start'});
 }
 
-function selectCourse(focus) {
+function selectCourse() {
   byId('course').hidden = false;
   byId('lesson-layout').hidden = true;
   byId('modules').replaceChildren(...modules.map(module => {
@@ -89,13 +89,10 @@ function selectCourse(focus) {
     section.append(list);
     return section;
   }));
-  if (focus && (location.hash === "#course-path" || !location.hash.startsWith("#project/"))) {
-    focusCourse(location.hash === "#course-path");
-  }
 }
 
 function focusCourse(focusPath = false) {
-  const target = byId(focusPath ? 'course-path' : 'course');
+  const target = byId(focusPath ? 'course-path' : byId('project').hidden ? 'course' : 'project-checkpoint');
   target.focus({preventScroll: true});
   target.scrollIntoView({block: 'start'});
 }
@@ -103,7 +100,7 @@ function focusCourse(focusPath = false) {
 function selectLesson({ focus = false } = {}) {
   current = lessons.find(lesson => '#' + lesson.id === location.hash);
   if (!current) {
-    selectCourse(focus);
+    selectCourse();
     return;
   }
   byId('course').hidden = true;
@@ -374,7 +371,7 @@ window.addEventListener('storage', event => {
     if (!byId('output').textContent) showSavedState();
     byId('save-plan').hidden = current.id !== 'capstone' || !passed.has('capstone');
   } else {
-    selectCourse(false);
+    selectCourse();
   }
 });
 window.addEventListener('hashchange', () => selectLesson({focus: true}));
