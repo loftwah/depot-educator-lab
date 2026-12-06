@@ -152,3 +152,8 @@ footer { color: var(--subtle); font-size: .86rem; padding-block: 1.5rem; }
 @media print {
   #attempt .actions { display: none; }
 }
+
+@media (max-width: 300px) {
+  .stations ol { grid-template-columns: minmax(0, 1fr); }
+  .stations a { overflow-wrap: anywhere; }
+}
