@@ -148,7 +148,10 @@
     const key = transfer ? 'transfer' : 'practice';
     const record = progress[unit.id] ||= {};
     const note = result.pass ? `Check passed. ${result.out}` : `Try again. ${result.out} ${unit.recover}`;
-    record[key] = { choice, pass: result.pass, output: result.out, note, attempts: (record[key]?.attempts || 0) + 1 };
+    record[key] = {
+      choice, pass: result.pass, output: result.out, note, attempts: (record[key]?.attempts || 0) + 1,
+      ...(result.evidence ? { evidence: result.evidence } : {}),
+    };
     if (key === 'practice' && !result.pass) delete record.transfer;
     persist();
     get('feedback').dataset.pass = String(result.pass);

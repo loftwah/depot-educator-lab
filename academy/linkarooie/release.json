@@ -16,7 +16,7 @@
       "command": "node examples/linkarooie-academy/replay.cjs controls hold\nnode examples/linkarooie-academy/replay.cjs controls release transfer"
     },
     "bi": {
-      "command": "node examples/linkarooie-academy/replay.cjs bi grain\nnode examples/linkarooie-academy/replay.cjs bi access transfer"
+      "command": "node examples/linkarooie-academy/replay.cjs bi grain\nnode examples/linkarooie-academy/replay.cjs bi access transfer\nnode examples/linkarooie-academy/replay.cjs bi --verify"
     },
     "rollout": {
       "manual": "Use Python 3.11+ from the pinned DevOps Refresher checkout. The cloud records are synthetic.",
