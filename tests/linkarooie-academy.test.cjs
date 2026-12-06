@@ -66,6 +66,32 @@ test('BI, runtime and hosting use independent acceptance boundaries', () => {
   equal(checks.result('hosting', 'replan', true).pass, true);
 });
 
+test('BI evidence separates report counts, refresh revision and both viewer scopes', () => {
+  const review = name => checks.biEvidence(checks.biSnapshot(name));
+  const wrong = review('wrong-count');
+  deepEqual(wrong.expected, { fern: 2, moss: 1 });
+  equal(wrong.metricsMatch, false);
+  equal(wrong.accessMatches, true);
+  const stale = review('stale');
+  equal(stale.metricsMatch, true);
+  equal(stale.refreshMatches, false);
+  const swapped = review('swapped');
+  equal(swapped.report.rows.reduce((total, row) => total + row.count, 0), 3);
+  deepEqual(swapped.visible.fern, [{ tenant: 'moss', count: 2 }]);
+  equal(swapped.metricsMatch, false);
+  equal(swapped.accessMatches, false);
+  for (const name of ['wrong-count', 'stale', 'swapped', 'transfer-leak']) equal(review(name).decision, 'hold');
+  equal(review('repaired').decision, 'release');
+  const incomplete = checks.biSnapshot('repaired');
+  incomplete.report.rows.pop();
+  equal(checks.biEvidence(incomplete).metricsMatch, false);
+  const transfer = review('transfer');
+  deepEqual(transfer.expected, { fern: 3, moss: 1 });
+  deepEqual(transfer.visible.moss, [{ tenant: 'moss', count: 1 }]);
+  equal(transfer.decision, 'release');
+  equal(checks.result('bi', 'access', true).evidence.decision, 'hold');
+});
+
 test('each vanished-log call shows the consequence of the selected action', () => {
   const fs = require('node:fs');
   const vm = require('node:vm');

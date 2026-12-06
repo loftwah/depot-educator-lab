@@ -101,6 +101,44 @@ const academyChecks = (() => {
     return '';
   }
 
+  const biCases = {
+    'wrong-count': { counts: [3, 1] },
+    stale: { counts: [2, 1], revision: 'release-41' },
+    swapped: { counts: [1, 2], visibility: { fern: ['moss'], moss: ['fern'] } },
+    repaired: { counts: [2, 1] },
+    'transfer-leak': { counts: [3, 1], transfer: true, visibility: { fern: ['fern', 'moss'], moss: ['moss'] } },
+    transfer: { counts: [3, 1], transfer: true },
+  };
+  const tenants = ['fern', 'moss'];
+
+  function biSnapshot(name) {
+    const fixture = biCases[name];
+    return {
+      rows: deliveries.slice(0, fixture.transfer ? 5 : 4),
+      acceptedRevision: 'release-42',
+      report: {
+        revision: fixture.revision ?? 'release-42',
+        rows: tenants.map((tenant, index) => ({ tenant, count: fixture.counts[index] })),
+      },
+      visibility: fixture.visibility ?? { fern: ['fern'], moss: ['moss'] },
+    };
+  }
+
+  function biEvidence(snapshot) {
+    const expected = analytics('logical', snapshot.rows);
+    const visible = Object.fromEntries(tenants.map(tenant => [tenant,
+      snapshot.report.rows.filter(row => snapshot.visibility[tenant].includes(row.tenant))]));
+    const metricsMatch = snapshot.report.rows.length === tenants.length &&
+      tenants.every(tenant => snapshot.report.rows.some(row => row.tenant === tenant && row.count === expected[tenant]));
+    const refreshMatches = snapshot.report.revision === snapshot.acceptedRevision;
+    const accessMatches = tenants.every(tenant => visible[tenant].length === 1 && visible[tenant][0].tenant === tenant);
+    return {
+      expected, report: snapshot.report, acceptedRevision: snapshot.acceptedRevision, visible,
+      metricsMatch, refreshMatches, accessMatches,
+      decision: metricsMatch && refreshMatches && accessMatches ? 'release' : 'hold',
+    };
+  }
+
   function rollout(candidate, served) {
     if (candidate.revision !== served.revision || candidate.digest !== served.digest) return 'Hold: service answered with a different release.';
     if (!served.ready || served.status !== 200 || served.via !== 'service') return 'Hold: verify readiness and traffic through the service.';
@@ -137,10 +175,12 @@ const academyChecks = (() => {
         return { pass: choice === (reason ? 'hold' : 'release'), out: reason || 'Promote release-42 to staging. Record release-41 as the rollback.' };
       }
       case 'bi': {
-        const report = { revision: 'release-42', rows: [{ tenant: 'fern', count: 3 }] };
-        if (transfer) report.rows = [{ tenant: 'fern', count: 3 }, { tenant: 'moss', count: 1 }];
-        const reason = reconcile(deliveries.slice(0, transfer ? 5 : 4), report, 'fern', 'release-42');
-        return { pass: choice === (transfer ? 'access' : 'grain'), out: reason };
+        const snapshot = biSnapshot(transfer ? 'transfer-leak' : 'wrong-count');
+        const evidence = biEvidence(snapshot);
+        const report = { revision: evidence.report.revision, rows: evidence.visible.fern };
+        const reason = reconcile(snapshot.rows, report, 'fern', evidence.acceptedRevision);
+        const answer = evidence.decision === 'release' ? 'ship' : !evidence.accessMatches ? 'access' : 'grain';
+        return { pass: choice === answer, out: reason, evidence };
       }
       case 'rollout': {
         const served = { ...build, ready: transfer, status: 200, via: transfer ? 'service' : 'pod' };
@@ -159,6 +199,6 @@ const academyChecks = (() => {
         throw new Error('Unknown exercise: ' + unit);
     }
   }
-  return { analytics, deliveries, economics, providerRows, review, packet, reconcile, rollout, hosting, result };
+  return { analytics, deliveries, economics, providerRows, review, packet, reconcile, biCases, biSnapshot, biEvidence, rollout, hosting, result };
 })();
 if (typeof module !== 'undefined') module.exports = academyChecks;

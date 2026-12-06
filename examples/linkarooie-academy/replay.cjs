@@ -4,7 +4,10 @@ const [, , id = 'ci', argument, mode] = process.argv;
 const previewTransfer = argument === '--transfer' && !mode;
 const choice = previewTransfer ? undefined : argument;
 const unit = units.find(item => item.id === id);
-if (!unit || (choice && !unit.options.some(([key]) => key === choice)) ||
+if (id === 'bi' && argument === '--verify' && !mode) {
+  const { verifyBi } = require('./verify-bi.cjs');
+  console.log(JSON.stringify(verifyBi(), null, 2));
+} else if (!unit || (choice && !unit.options.some(([key]) => key === choice)) ||
     (mode && mode !== 'transfer')) {
   console.error('Usage: node examples/linkarooie-academy/replay.cjs <ci|provider|controls|bi|rollout|hosting> [--transfer | choice [transfer]]');
   process.exitCode = 2;
