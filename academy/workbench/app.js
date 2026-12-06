@@ -6,6 +6,24 @@ const form = byId('form');
 const timeline = byId('timeline');
 const recorded = JSON.parse(byId('recorded-run').dataset.steps);
 const storageKey = 'depot-academy.practice.v1';
+const appearanceKey = 'depot-academy:solid-controls';
+const solidControl = byId('workbench-solid');
+
+function setSolidControls(solid) {
+  document.documentElement.toggleAttribute('data-course-solid', solid);
+  solidControl.setAttribute('aria-pressed', String(solid));
+}
+
+try { setSolidControls(localStorage.getItem(appearanceKey) === 'true'); }
+catch { setSolidControls(false); }
+solidControl.hidden = false;
+solidControl.addEventListener('click', () => {
+  const solid = solidControl.getAttribute('aria-pressed') !== 'true';
+  setSolidControls(solid);
+  try { localStorage.setItem(appearanceKey, String(solid)); }
+  catch { /* Keep the selected appearance for this visit. */ }
+});
+
 let passed = new Set();
 let current;
 let editedYaml = false;
