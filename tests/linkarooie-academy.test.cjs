@@ -90,6 +90,13 @@ test('BI evidence separates report counts, refresh revision and both viewer scop
   deepEqual(transfer.visible.moss, [{ tenant: 'moss', count: 1 }]);
   equal(transfer.decision, 'release');
   equal(checks.result('bi', 'access', true).evidence.decision, 'hold');
+  for (const [name, choice, decision] of [
+    ['stale', 'refresh', 'hold'], ['swapped', 'access', 'hold'], ['repaired', 'ship', 'release'],
+  ]) {
+    equal(checks.biResult(name, choice).pass, true);
+    equal(checks.biResult(name, choice).evidence.decision, decision);
+    equal(checks.biResult(name, 'grain').pass, false);
+  }
 });
 
 test('each vanished-log call shows the consequence of the selected action', () => {
