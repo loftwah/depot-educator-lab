@@ -95,9 +95,15 @@
     const record = progress[unit.id] || {};
     const report = biCase.value;
     const previous = report ? record.reports?.[report] : transfer ? record.transfer : record.practice;
+    const evidence = report ? biInput(report) : transfer ? unit.transferInput : unit.input;
     get('task').textContent = unit.task;
     get('bi-report').hidden = unit.id !== 'bi' || transfer;
-    get('input').textContent = report ? biInput(report) : transfer ? unit.transferInput : unit.input;
+    get('input').textContent = evidence;
+    copyRevision += 1;
+    const prompt = get('prompt');
+    prompt.value = unit.id === 'bi' ? `${unit.prompt}\n\n${evidence}` : unit.prompt;
+    prompt.setSelectionRange(0, 0);
+    get('copy-status').textContent = '';
     get('event-trays').hidden = unit.id !== 'ci' || transfer;
     if (directExercise) {
       const diagram = get('diagram');
@@ -136,14 +142,12 @@
   }
 
   function show(next, focus = false) {
-    copyRevision += 1;
     unit = next;
     const evidence = data.units?.[unit.id] || {};
     transfer = false;
     biCase.value = '';
-    for (const id of ['role', 'trigger', 'stakes', 'practitioner', 'reviewer', 'prompt', 'next']) {
-      if (id === 'prompt') get(id).value = unit[id];
-      else get(id).textContent = unit[id];
+    for (const id of ['role', 'trigger', 'stakes', 'practitioner', 'reviewer', 'next']) {
+      get(id).textContent = unit[id];
     }
     get('case-title').textContent = unit.title;
     get('diagram').hidden = unit.id !== 'ci';
@@ -155,7 +159,6 @@
     get('expected').textContent = unit.expect;
     get('recovery').textContent = unit.recover;
     get('source').href = evidence.source || 'https://github.com/loftwah/depot-educator-lab/tree/main/examples/linkarooie-academy';
-    get('copy-status').textContent = '';
     draw();
     if (focus) get('case-title').focus();
   }

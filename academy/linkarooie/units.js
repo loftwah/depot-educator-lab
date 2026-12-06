@@ -66,7 +66,7 @@ const units = [
     next: 'Hand the report owner the counts, refresh revision and viewer-role decision.',
     practitioner: 'Compare SELECT COUNT(DISTINCT event_id) grouped by tenant with the report revision and viewer rows.',
     reviewer: 'Hold on a stale refresh or an unexpected tenant row. Ask the model owner to rerun the viewer check.',
-    prompt: 'Using only the supplied event rows and report record, reconcile counts by tenant and event ID. Check refresh revision and viewer rows separately. Return the smallest evidence table that explains the hold.',
+    prompt: 'Using only the supplied event rows and report record, reconcile counts by tenant and event ID. Check refresh revision and viewer rows separately. Return the smallest evidence table. Give the report owner a two-sentence release/hold decision with the evidence needed to reverse it.',
   },
   {
     id: 'rollout', title: 'Find what is serving', role: 'On-call platform engineer',
