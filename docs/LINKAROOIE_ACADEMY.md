@@ -1,6 +1,6 @@
 # The extra event
 
-[Open the course](https://maestro.loftwah.com/depot-academy/linkarooie.html) · [Offline edition](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v10/linkarooie-academy.html) · [Programme evidence](https://github.com/loftwah/depot-educator-lab/issues/49)
+[Open the course](https://maestro.loftwah.com/depot-academy/linkarooie.html) · [Offline edition](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v11/linkarooie-academy.html) · [Programme evidence](https://github.com/loftwah/depot-educator-lab/issues/49)
 
 Fern receives A, A, B. Its database stores A and B, but its daily report reads three. Follow that count from the merge check to the report. Each checkpoint asks for a decision, shows the consequence, offers a changed case and exports a handoff. The browser replays practice inputs. The Java worker’s Kafka and Postgres results have their own transcript.
 
