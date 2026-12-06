@@ -157,3 +157,18 @@ footer { color: var(--subtle); font-size: .86rem; padding-block: 1.5rem; }
   .stations ol { grid-template-columns: minmax(0, 1fr); }
   .stations a { overflow-wrap: anywhere; }
 }
+:root[data-direct-exercise] { --canvas: #f4f4f5; }
+[data-direct-exercise] .wordmark small { display: none; }
+[data-direct-exercise] .desk, #course-overview { max-width: 50rem; margin-inline: auto; }
+[data-direct-exercise] .desk { display: block; padding-top: 1rem; }
+#course-overview {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#course-overview .stations { position: static; margin-top: 1rem; }
+#course-overview .stations h2, #course-overview .hero .primary { display: none; }
+#course-overview .hero { padding-bottom: 1rem; }
+#course-overview nav[aria-label="Resources"] { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; }

@@ -6,6 +6,20 @@
   try { progress = JSON.parse(localStorage.getItem(store)) || {}; } catch { /* private or file origin */ }
   let unit;
   let transfer = false;
+  const requestedUnit = () => units.find(item => '#' + item.id === location.hash);
+  const directExercise = Boolean(requestedUnit());
+  const overview = get('course-overview');
+  if (directExercise) {
+    document.documentElement.dataset.directExercise = '';
+    overview.hidden = false;
+    overview.append(
+      document.querySelector('.stations'),
+      document.querySelector('.hero'),
+      document.querySelector('.masthead nav'),
+    );
+    get('local-summary').after(get('role-notes'));
+    document.querySelector('.paper').append(get('diagram'));
+  }
 
   const appearanceKey = 'depot-academy:solid-controls';
   const solidControl = get('course-solid');
@@ -61,6 +75,12 @@
     get('task').textContent = unit.task;
     get('input').textContent = transfer ? unit.transferInput : unit.input;
     get('event-trays').hidden = unit.id !== 'ci' || transfer;
+    if (directExercise) {
+      const diagram = get('diagram');
+      diagram.hidden = unit.id !== 'ci' || transfer;
+      if (diagram.hidden) get('event-trays').before(get('input'));
+      else diagram.append(get('input'));
+    }
     get('hint-text').textContent = unit.hint;
     get('hint').open = false;
     get('choices').replaceChildren(...unit.options.map(([id, title], index) => {
@@ -116,7 +136,8 @@
   }
 
   function route(focus) {
-    const next = units.find(item => '#' + item.id === location.hash);
+    const next = requestedUnit();
+    if (directExercise && next) overview.open = false;
     if (next || !unit) show(next || units[0], focus);
   }
 
@@ -166,4 +187,5 @@
   }, null, 2) + '\n'));
   window.addEventListener('hashchange', () => route(true));
   route(false);
+  if (directExercise) get('case-title').focus({ preventScroll: true });
 })();
