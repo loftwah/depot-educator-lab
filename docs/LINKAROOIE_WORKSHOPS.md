@@ -1,6 +1,6 @@
 # Facilitate The extra event
 
-[Participant course](https://maestro.loftwah.com/depot-academy/linkarooie.html#ci) · [Download and open offline](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v10/linkarooie-academy.html) · [Replay record](https://github.com/loftwah/depot-educator-lab/issues/2)
+[Participant course](https://maestro.loftwah.com/depot-academy/linkarooie.html#ci) · [Download and open offline](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v11/linkarooie-academy.html) · [Replay record](https://github.com/loftwah/depot-educator-lab/issues/2)
 
 Give participants the course link and the case to start with. Ask them to keep the handoff JSON and one sentence proving why they made the call. Keep this facilitator sheet out of the unaided attempt. The browser needs JavaScript. The offline HTML works without connectivity. For the fast command-line route, use Node 22+. For application proof, use a disposable Spring checkout with Git, Java 21 and Docker. The first Gradle and image fetch needs a connection.
 
