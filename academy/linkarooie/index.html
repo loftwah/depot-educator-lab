@@ -57,7 +57,7 @@
       <h2 id="case-title" tabindex="-1"></h2>
       <p id="trigger"></p>
       <p id="stakes"></p>
-      <div class="role-notes">
+      <div class="role-notes" id="role-notes">
         <p><strong>At the keyboard</strong><br><span id="practitioner"></span></p>
         <p><strong>At review</strong><br><span id="reviewer"></span></p>
       </div>
@@ -104,7 +104,7 @@
         <button id="export" type="button">Download my receipt</button>
       </div>
       <details class="local">
-        <summary>Run it yourself</summary>
+        <summary id="local-summary">Run it yourself</summary>
         <p id="manual"></p>
         <pre class="terminal" id="command"></pre>
         <p id="expected"></p>
@@ -125,6 +125,9 @@
       </details>
     </section>
   </div>
+  <details id="course-overview" hidden>
+    <summary>From PR to release</summary>
+  </details>
 </main>
 <footer><p>Dean Lofts’s independent practice lab. AI assisted with the artwork and course production. Provider examples and decisions use labelled fixtures.</p></footer>
 <script type="application/json" id="release-data">{}</script>
