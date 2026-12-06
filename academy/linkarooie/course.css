@@ -70,6 +70,8 @@ input[type=radio] { margin-top: .36rem; accent-color: var(--blue); }
 details, .handoff { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .6rem; }
 summary { cursor: pointer; font-weight: 700; padding-block: .25rem; }
 textarea { display: block; margin: .4rem 0; width: 100%; resize: vertical; padding: .6rem; border: 1px solid #888ba3; border-radius: 6px; color: var(--ink); }
+#event-trays { max-width: 31rem; margin-block: .9rem; }
+#event-trays img { border: 1px solid var(--line); }
 .diagram { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: .6rem 0 0; padding: 0; gap: .6rem; }
 .diagram li { border: 1px solid var(--line); padding: .45rem .5rem; border-radius: 6px; }
 .diagram b, .diagram code { display: block; overflow-wrap: anywhere; }

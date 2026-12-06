@@ -18,8 +18,13 @@ def export():
     code = "\n".join((COURSE / name).read_text() for name in ("checks.js", "units.js", "course.js"))
     if "</script" in code.lower():
         raise ValueError("Unexpected closing script tag")
-    artwork = base64.b64encode((COURSE / "three-deliveries.webp").read_bytes()).decode()
-    html = html.replace('src="three-deliveries.webp"', f'src="data:image/webp;base64,{artwork}"')
+    for attribute, filename, media_type in (
+        ("src", "three-deliveries.webp", "image/webp"),
+        ("src", "linkarooie-trays-v1.png", "image/png"),
+        ("href", "linkarooie-trays-v1.excalidraw", "application/json"),
+    ):
+        encoded = base64.b64encode((COURSE / filename).read_bytes()).decode()
+        html = html.replace(f'{attribute}="{filename}"', f'{attribute}="data:{media_type};base64,{encoded}"')
     data = json.dumps(json.loads((COURSE / "release.json").read_text())).replace("<", r"\u003c")
     html = html.replace('id="release-data">{}</script>', f'id="release-data">{data}</script>')
     return html.replace("</body>", f"<script>\n{code}\n</script>\n</body>")

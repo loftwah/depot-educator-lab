@@ -44,6 +44,7 @@
     const previous = transfer ? record.transfer : record.practice;
     get('task').textContent = unit.task;
     get('input').textContent = transfer ? unit.transferInput : unit.input;
+    get('event-trays').hidden = unit.id !== 'ci' || transfer;
     get('hint-text').textContent = unit.hint;
     get('hint').open = false;
     get('choices').replaceChildren(...unit.options.map(([id, title], index) => {
