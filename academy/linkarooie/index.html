@@ -73,6 +73,14 @@
           <figcaption>The integration test ends at Postgres. The BI exercise starts with a separate synthetic report.</figcaption>
         </figure>
       </details>
+      <label id="bi-report" hidden>Report
+        <select id="bi-case">
+          <option value="">Practice</option>
+          <option value="stale">Refresh revision</option>
+          <option value="swapped">Tenant visibility</option>
+          <option value="repaired">Repaired report</option>
+        </select>
+      </label>
       <pre id="input" class="terminal"></pre>
       <figure id="event-trays" hidden>
         <img src="linkarooie-trays-v1.png" width="1175" height="696" alt="Deliveries in order: Fern A, Fern A, Fern B, Moss A.">

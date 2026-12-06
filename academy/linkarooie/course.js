@@ -6,6 +6,7 @@
   try { progress = JSON.parse(localStorage.getItem(store)) || {}; } catch { /* private or file origin */ }
   let unit;
   let transfer = false;
+  const biCase = get('bi-case');
   let copyRevision = 0;
   const requestedUnit = () => units.find(item => '#' + item.id === location.hash);
   const directExercise = Boolean(requestedUnit());
@@ -70,11 +71,33 @@
     get('reset').hidden = Object.keys(progress).length === 0;
   }
 
+  function biInput(name) {
+    const snapshot = academyChecks.biSnapshot(name);
+    const evidence = academyChecks.biEvidence(snapshot);
+    const count = rows => rows.map(row => `${row.tenant}: ${row.count}`).join(' · ');
+    const events = tenant => [...new Set(snapshot.rows.filter(row => row[0] === tenant).map(row => row[1]))].join(', ');
+    return [
+      `Worker rows for Fern: ${events('fern')}`, `Worker rows for Moss: ${events('moss')}`,
+      `Accepted revision: ${snapshot.acceptedRevision}`,
+      `Report, ${snapshot.report.revision}: ${count(snapshot.report.rows)}`,
+      `Fern viewer: ${count(evidence.visible.fern)}`,
+      `Moss viewer: ${count(evidence.visible.moss)}`,
+    ].join('\n');
+  }
+
+  function drawActions(record) {
+    get('transfer').hidden = transfer || Boolean(biCase.value) || !record.practice?.pass;
+    get('advance').hidden = !record.transfer?.pass || unit === units.at(-1);
+    get('handoff').hidden = !record.practice?.pass && !record.reports;
+  }
+
   function draw() {
     const record = progress[unit.id] || {};
-    const previous = transfer ? record.transfer : record.practice;
+    const report = biCase.value;
+    const previous = report ? record.reports?.[report] : transfer ? record.transfer : record.practice;
     get('task').textContent = unit.task;
-    get('input').textContent = transfer ? unit.transferInput : unit.input;
+    get('bi-report').hidden = unit.id !== 'bi' || transfer;
+    get('input').textContent = report ? biInput(report) : transfer ? unit.transferInput : unit.input;
     get('event-trays').hidden = unit.id !== 'ci' || transfer;
     if (directExercise) {
       const diagram = get('diagram');
@@ -84,7 +107,8 @@
     }
     get('hint-text').textContent = unit.hint;
     get('hint').open = false;
-    get('choices').replaceChildren(...unit.options.map(([id, title], index) => {
+    const options = report ? [...unit.options, ['refresh', 'Refresh the accepted model']] : unit.options;
+    get('choices').replaceChildren(...options.map(([id, title], index) => {
       const label = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'radio';
@@ -107,9 +131,7 @@
     }));
     get('feedback').textContent = previous?.note || '';
     get('feedback').dataset.pass = String(Boolean(previous?.pass));
-    get('transfer').hidden = transfer || !record.practice?.pass;
-    get('advance').hidden = !record.transfer?.pass || unit === units.at(-1);
-    get('handoff').hidden = !record.practice?.pass;
+    drawActions(record);
     drawNavigation();
   }
 
@@ -118,6 +140,7 @@
     unit = next;
     const evidence = data.units?.[unit.id] || {};
     transfer = false;
+    biCase.value = '';
     for (const id of ['role', 'trigger', 'stakes', 'practitioner', 'reviewer', 'prompt', 'next']) {
       if (id === 'prompt') get(id).value = unit[id];
       else get(id).textContent = unit[id];
@@ -146,24 +169,25 @@
   get('attempt').addEventListener('submit', event => {
     event.preventDefault();
     const choice = new FormData(event.currentTarget).get('decision');
-    const result = academyChecks.result(unit.id, choice, transfer);
-    const key = transfer ? 'transfer' : 'practice';
+    const report = biCase.value;
+    const result = report ? academyChecks.biResult(report, choice) : academyChecks.result(unit.id, choice, transfer);
+    const key = report || (transfer ? 'transfer' : 'practice');
     const record = progress[unit.id] ||= {};
+    const attempts = report ? (record.reports ||= {}) : record;
     const note = result.pass ? `Check passed. ${result.out}` : `Try again. ${result.out} ${unit.recover}`;
-    record[key] = {
-      choice, pass: result.pass, output: result.out, note, attempts: (record[key]?.attempts || 0) + 1,
+    attempts[key] = {
+      choice, pass: result.pass, output: result.out, note, attempts: (attempts[key]?.attempts || 0) + 1,
       ...(result.evidence ? { evidence: result.evidence } : {}),
     };
     if (key === 'practice' && !result.pass) delete record.transfer;
     persist();
     get('feedback').dataset.pass = String(result.pass);
     get('feedback').textContent = note;
-    get('transfer').hidden = transfer || !record.practice?.pass;
-    get('advance').hidden = !record.transfer?.pass || unit === units.at(-1);
-    get('handoff').hidden = !record.practice?.pass;
+    drawActions(record);
     drawNavigation();
   });
 
+  biCase.addEventListener('change', draw);
   get('transfer').addEventListener('click', () => {
     transfer = true;
     draw();

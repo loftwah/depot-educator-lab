@@ -16,7 +16,15 @@
 [hidden] { display: none !important; }
 body { margin: 0; }
 a { color: var(--blue); text-underline-offset: .22em; }
-button, textarea, input { font: inherit; }
+button, textarea, input, select { font: inherit; }
+#bi-case {
+  min-height: 44px;
+  margin-inline-start: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: inherit;
+}
 button { cursor: pointer; }
 button, .primary {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
@@ -151,7 +159,7 @@ footer { color: var(--subtle); font-size: .86rem; padding-block: 1.5rem; }
   #course-solid[aria-pressed="true"] { border: 2px solid Highlight; }
 }
 @media print {
-  #attempt .actions { display: none; }
+  #attempt .actions, #bi-report { display: none; }
 }
 
 @media (max-width: 300px) {

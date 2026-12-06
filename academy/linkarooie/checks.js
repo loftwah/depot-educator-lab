@@ -139,6 +139,22 @@ const academyChecks = (() => {
     };
   }
 
+  function biResult(name, choice) {
+    const snapshot = biSnapshot(name);
+    const evidence = biEvidence(snapshot);
+    const report = { revision: evidence.report.revision, rows: evidence.visible.fern };
+    const reason = reconcile(snapshot.rows, report, 'fern', evidence.acceptedRevision);
+    let answer = 'grain';
+    if (!evidence.refreshMatches) answer = 'refresh';
+    else if (!evidence.accessMatches) answer = 'access';
+    else if (evidence.decision === 'release') answer = 'ship';
+    return {
+      pass: choice === answer,
+      out: reason || `Fern: ${evidence.expected.fern} · Moss: ${evidence.expected.moss} · ${report.revision}.`,
+      evidence,
+    };
+  }
+
   function rollout(candidate, served) {
     if (candidate.revision !== served.revision || candidate.digest !== served.digest) return 'Hold: service answered with a different release.';
     if (!served.ready || served.status !== 200 || served.via !== 'service') return 'Hold: verify readiness and traffic through the service.';
@@ -174,14 +190,8 @@ const academyChecks = (() => {
         const reason = review(candidate);
         return { pass: choice === (reason ? 'hold' : 'release'), out: reason || 'Promote release-42 to staging. Record release-41 as the rollback.' };
       }
-      case 'bi': {
-        const snapshot = biSnapshot(transfer ? 'transfer-leak' : 'wrong-count');
-        const evidence = biEvidence(snapshot);
-        const report = { revision: evidence.report.revision, rows: evidence.visible.fern };
-        const reason = reconcile(snapshot.rows, report, 'fern', evidence.acceptedRevision);
-        const answer = evidence.decision === 'release' ? 'ship' : !evidence.accessMatches ? 'access' : 'grain';
-        return { pass: choice === answer, out: reason, evidence };
-      }
+      case 'bi':
+        return biResult(transfer ? 'transfer-leak' : 'wrong-count', choice);
       case 'rollout': {
         const served = { ...build, ready: transfer, status: 200, via: transfer ? 'service' : 'pod' };
         const reason = rollout(build, served);
@@ -199,6 +209,6 @@ const academyChecks = (() => {
         throw new Error('Unknown exercise: ' + unit);
     }
   }
-  return { analytics, deliveries, economics, providerRows, review, packet, reconcile, biCases, biSnapshot, biEvidence, rollout, hosting, result };
+  return { analytics, deliveries, economics, providerRows, review, packet, reconcile, biCases, biSnapshot, biEvidence, biResult, rollout, hosting, result };
 })();
 if (typeof module !== 'undefined') module.exports = academyChecks;
