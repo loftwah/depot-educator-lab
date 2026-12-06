@@ -6,6 +6,7 @@
   try { progress = JSON.parse(localStorage.getItem(store)) || {}; } catch { /* private or file origin */ }
   let unit;
   let transfer = false;
+  let copyRevision = 0;
   const requestedUnit = () => units.find(item => '#' + item.id === location.hash);
   const directExercise = Boolean(requestedUnit());
   const overview = get('course-overview');
@@ -113,6 +114,7 @@
   }
 
   function show(next, focus = false) {
+    copyRevision += 1;
     unit = next;
     const evidence = data.units?.[unit.id] || {};
     transfer = false;
@@ -175,13 +177,17 @@
     show(unit, true);
   });
   get('copy').addEventListener('click', async () => {
+    const revision = ++copyRevision;
+    const prompt = get('prompt');
+    const status = get('copy-status');
     try {
-      await navigator.clipboard.writeText(get('prompt').value);
-      get('copy-status').textContent = 'Prompt copied.';
+      await navigator.clipboard.writeText(prompt.value);
+      if (revision === copyRevision) status.textContent = 'Prompt copied.';
     } catch {
-      get('prompt').focus();
-      get('prompt').select();
-      get('copy-status').textContent = 'Prompt selected. Use Command+C or Ctrl+C to copy.';
+      if (revision !== copyRevision) return;
+      prompt.focus();
+      prompt.select();
+      status.textContent = 'Prompt selected. Use Command+C or Ctrl+C to copy.';
     }
   });
   get('export').addEventListener('click', () => saveText('linkarooie-handoff.json', JSON.stringify({
