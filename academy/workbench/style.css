@@ -79,13 +79,21 @@ button:disabled {
 }
 
 .top {
-  height: 4.25rem;
+  min-height: 4.25rem;
   background: var(--white);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(1rem,3vw,3rem);
+  gap: 1rem;
+  padding: .25rem clamp(1rem,3vw,3rem);
+}
+
+.top-identity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
 }
 
 .brand {
@@ -541,7 +549,7 @@ footer p {
     grid-template-columns: minmax(0,1fr);
   }
   .top {
-    height: 3.5rem;
+    min-height: 3.5rem;
   }
   footer {
     display: block;
@@ -624,6 +632,53 @@ footer p {
   gap: clamp(.6rem, 2vw, 1.65rem);
   font-weight: 640;
   font-size: .88rem;
+}
+
+.top-nav > a, #workbench-solid {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+#workbench-solid {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #696e85;
+  border-radius: .45rem;
+  padding: 0 .65rem;
+  white-space: nowrap;
+}
+
+#workbench-solid[aria-pressed="true"] {
+  background: var(--blue-light);
+  border-color: var(--blue);
+}
+
+@media (min-width: 960px) and (min-height: 650px) {
+  :root { scroll-padding-top: 4.75rem; }
+  .top {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+  }
+}
+
+@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+  @media (min-width: 960px) and (min-height: 650px) and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+    :root:not([data-course-solid]) .top {
+      background: rgb(255 255 255 / 94%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  #workbench-solid[aria-pressed="true"] { border-color: Highlight; }
+}
+
+@media print {
+  #workbench-solid { display: none; }
 }
 
 .course {
@@ -1167,10 +1222,9 @@ footer p {
 #release-desk .mission-detail .primary:hover, #release-desk .arcade-case .primary:hover { background: #332ca5; }
 .release-back { margin: 1.5rem 0 0; }
 
-@media (max-width: 550px) {
+@media (max-width: 959px) {
   .top {
     display: block;
-    height: auto;
   }
 
   .brand {
@@ -1178,24 +1232,32 @@ footer p {
   }
 
   .top-nav {
-    gap: clamp(.55rem, 2.5vw, 1rem);
+    flex-wrap: wrap;
+    gap: .125rem clamp(.55rem, 2.5vw, 1rem);
     font-size: .82rem;
     border-top: 1px solid var(--line);
   }
 
   .top-nav > a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
     white-space: nowrap;
   }
 }
 
-@media (max-width: 355px) {
+@media (max-width: 600px) {
+  .top-identity .brand {
+    gap: .5rem;
+    font-size: 1rem;
+  }
+
   .top-nav {
-    flex-wrap: wrap;
-    gap: 0 .42rem;
-    font-size: .76rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 .5rem;
+  }
+
+  .top-nav > a {
+    white-space: normal;
+    line-height: 1.25;
   }
 }
 
