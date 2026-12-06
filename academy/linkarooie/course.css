@@ -98,3 +98,57 @@ footer { color: var(--subtle); font-size: .86rem; padding-block: 1.5rem; }
   .paper { border: 0; padding: 0; }
   .hero img { width: 50%; }
 }
+
+.course-controls {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .45rem .85rem;
+  margin-bottom: .9rem;
+}
+.course-controls h2 { margin: 0; }
+#course-solid {
+  border-color: #9a99b4;
+  color: white;
+  background: #2b2b46;
+}
+#course-solid[aria-pressed="true"] {
+  border-color: var(--mint);
+  box-shadow: inset 0 0 0 1px var(--mint);
+}
+.stations a { min-height: 44px; display: inline-flex; align-items: center; }
+#attempt .actions {
+  padding: .55rem;
+  border: 1px solid #888ba3;
+  border-radius: 9px;
+  background: #f3f2fb;
+}
+#choices label { min-height: 44px; }
+@media (min-width: 761px) and (min-height: 680px) {
+  .stations {
+    position: sticky;
+    top: .75rem;
+    max-height: calc(100svh - 1.5rem);
+    overflow: auto;
+  }
+}
+@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+    :root:not([data-course-solid]) .stations {
+      background: rgb(32 33 58 / 95%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    :root:not([data-course-solid]) #attempt .actions {
+      background: rgb(243 242 251 / 94%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  }
+}
+@media (forced-colors: active) {
+  #course-solid[aria-pressed="true"] { border: 2px solid Highlight; }
+}
+@media print {
+  #attempt .actions { display: none; }
+}
