@@ -7,6 +7,22 @@
   let unit;
   let transfer = false;
 
+  const appearanceKey = 'depot-academy:solid-controls';
+  const solidControl = get('course-solid');
+  function setSolid(solid) {
+    document.documentElement.toggleAttribute('data-course-solid', solid);
+    solidControl.setAttribute('aria-pressed', String(solid));
+  }
+  try { setSolid(localStorage.getItem(appearanceKey) === 'true'); }
+  catch { setSolid(false); }
+  solidControl.hidden = false;
+  solidControl.addEventListener('click', () => {
+    const solid = solidControl.getAttribute('aria-pressed') !== 'true';
+    setSolid(solid);
+    try { localStorage.setItem(appearanceKey, String(solid)); }
+    catch { /* the active page still uses the selected appearance */ }
+  });
+
   function persist() {
     try { localStorage.setItem(store, JSON.stringify(progress)); } catch { /* keep this session usable */ }
   }
