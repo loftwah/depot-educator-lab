@@ -11,6 +11,7 @@
   const requestedUnit = () => units.find(item => '#' + item.id === location.hash);
   const directExercise = Boolean(requestedUnit());
   const overview = get('course-overview');
+  const courseTitle = get('course-title');
   if (directExercise) {
     document.documentElement.dataset.directExercise = '';
     overview.hidden = false;
@@ -22,6 +23,13 @@
     get('local-summary').after(get('role-notes'));
     document.querySelector('.paper').append(get('diagram'));
   }
+
+  document.querySelector('.wordmark').addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (directExercise) overview.open = true;
+    courseTitle.focus();
+  });
 
   const appearanceKey = 'depot-academy:solid-controls';
   const solidControl = get('course-solid');
