@@ -52,6 +52,8 @@ The signed-out production read-back after deployment on 8 December 2026:
 
 `/build.json` on both `maestro.loftwah.com` and `composer.loftwah.com` returned `app-composer`, commit `e43e8b06` and `sourceCommittedAt` `2026-12-08T15:29:29+11:00`.
 
+Off-GitHub recovery copy: [`DURABILITY.md`](DURABILITY.md) records the WSL and R2 bundle, SHA-256, tags and restore refs.
+
 Live route results:
 
 | Route | Status | Notes |
