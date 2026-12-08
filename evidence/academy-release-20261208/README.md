@@ -33,7 +33,42 @@ The Academy is now an independent educational product with a shared **Production
 
 After captures: [`after/home-1440.png`](after/home-1440.png), [`after/home-390.png`](after/home-390.png), [`after/paths-1440.png`](after/paths-1440.png), [`after/library-1440.png`](after/library-1440.png), [`after/lab-1440.png`](after/lab-1440.png), [`after/lab-390.png`](after/lab-390.png), [`after/course-1440.png`](after/course-1440.png), [`after/course-390.png`](after/course-390.png), [`after/workbench-1440.png`](after/workbench-1440.png), [`after/workbench-390.png`](after/workbench-390.png), [`after/article-1440.png`](after/article-1440.png), [`after/article-390.png`](after/article-390.png).
 
-All captures are 1440 × 900 or 390 × 844 CSS pixels. The exported pages were inspected from the local application at source revision recorded below.
+Live production captures: [`live/home-1440.png`](live/home-1440.png), [`live/home-390.png`](live/home-390.png), [`live/paths-1440.png`](live/paths-1440.png), [`live/library-1440.png`](live/library-1440.png), [`live/workshops-1440.png`](live/workshops-1440.png), [`live/lab-1440.png`](live/lab-1440.png), [`live/course-1440.png`](live/course-1440.png), [`live/course-390.png`](live/course-390.png), [`live/workbench-repair-1440.png`](live/workbench-repair-1440.png), [`live/article-1440.png`](live/article-1440.png), [`live/article-chart-1440.png`](live/article-chart-1440.png), [`live/article-video-1440.png`](live/article-video-1440.png), [`live/article-390.png`](live/article-390.png).
+
+All captures are 1440 × 900 or 390 × 844 CSS pixels. The `after/` set was inspected from the local application; the `live/` set was taken from the deployed production hosts after release.
+
+## Production release
+
+The signed-out production read-back after deployment on 8 December 2026:
+
+| Field | Value |
+| --- | --- |
+| Academy host | `maestro.loftwah.com` (Composer mirror also serves the same public assets) |
+| Source commit | `e43e8b0626d7e69f0eff753626d5c974da6a5c35` |
+| Worker deployment version | `ddf3e550-3d07-4715-8935-3144fab55e1c` |
+| Worker deployment created | `2026-12-08T04:31:25Z` |
+| Depot release | `https://github.com/loftwah/depot-educator-lab/releases/tag/academy-release-20261208` at `2ad96bb` |
+| App Composer merge | [#2276](https://github.com/loftwah/app-composer/pull/2276), merge commit `e43e8b06` |
+
+`/build.json` on both `maestro.loftwah.com` and `composer.loftwah.com` returned `app-composer`, commit `e43e8b06` and `sourceCommittedAt` `2026-12-08T15:29:29+11:00`.
+
+Live route results:
+
+| Route | Status | Notes |
+| --- | --- | --- |
+| `/depot-academy/` | 200 | Landing, Atlas mark, failure map and recent evidence render |
+| `/depot-academy/paths` | 200 | Five paths render |
+| `/depot-academy/library` | 200 | Searchable library renders |
+| `/depot-academy/workshops` | 200 | Facilitator kits render |
+| `/depot-academy/resilience-lab` | 200 | Continuity decision renders |
+| `/depot-academy/linkarooie` | 200 | `#ci` title `Catch the duplicate`, visible `h1` |
+| `/depot-academy/linkarooie#bi` | 200 | Title `Reconcile the report`, visible `h1`, both diagrams load |
+| `/depot-academy/linkarooie.html` | 307 | Redirects to canonical extensionless route on both hosts |
+| `/depot-academy/workbench#project/repair` | 200 | Deep link opens “Fix the check” |
+| `/articles/ci-production-infrastructure` | 200 | 1,706 words, cover, charts, table, video and downloads resolve |
+| Maestro `/articles/ci-production-infrastructure` | 302 | Redirects to the Composer canonical host |
+
+Article media read-back on production: cover JPEG 313,298 bytes; 90-day timeline SVG 11,182 bytes; failure-domain SVG 4,089 bytes; MP4 2,424,082 bytes with `video/mp4`; WebVTT 914 bytes; transcript 1,211 bytes; CSVs, summary JSON, source-to-claim and fact-check files all 200. The chart is lazy-loaded and renders at 1200 × 840 intrinsic size once scrolled into view. The briefing played in Chromium with `duration` 55.89s, `readyState` 4 and 9 caption cues. No horizontal overflow at 1440 or 390 on the landing, course or article. The only console error was the Cloudflare Insights beacon blocked by the browser extension, not an application failure.
 
 ## Design and reference record
 
@@ -75,8 +110,8 @@ This is an agent provisional assessment against #114's rubric, not owner accepta
 - No matched Depot reliability dataset or denominator exists in the pack; no vendor superiority claim is made.
 - The December incidents do not have published detailed RCAs in the captured records.
 - The video narration is local macOS synthetic speech, not an ElevenLabs Workspace performance. The deployed Studio narration path required an owner session that was unavailable in this run. The transcript records this.
-- Real browser checks used local Chromium/WebKit contexts. Physical iPhone, Safari, screen-reader and independent learner/facilitator replay remain open.
-- The source checks ran on the local worktree; the live release revision and Worker identity must be read back after deployment.
+- Real browser checks used local Chromium/WebKit contexts against both the local build and the live production hosts. Physical iPhone, Safari, screen-reader and independent learner/facilitator replay remain open.
+- The production read-back verifies routes, rendered content, media delivery, playback and captions. It does not claim an owner review or a pass by an independent accessibility auditor.
 
 ## Reproduce
 
@@ -98,4 +133,4 @@ python3 scripts/export_linkarooie.py linkarooie-academy.html
 python3 scripts/export_workbench.py depot-academy.html
 ```
 
-The release receipt with the exact production Worker and Composer revisions belongs in the owning issue/PR after deployment, not in this pre-release evidence file.
+The production read-back above records the exact source commit and Worker deployment version for this release. The pre-deployment local checks are recorded separately and are not a substitute for that read-back.
