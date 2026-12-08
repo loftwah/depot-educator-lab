@@ -8,11 +8,13 @@ I want to think of some way more realistic use cases and what their actual custo
 
 ## Depot Academy
 
-[Open The extra event](https://maestro.loftwah.com/depot-academy/linkarooie.html) · [Download the offline labs](https://github.com/loftwah/depot-educator-lab/releases/tag/linkarooie-academy-v1) · [Facilitate a workshop](docs/LINKAROOIE_WORKSHOPS.md) · [Review the evidence](docs/LINKAROOIE_ACADEMY.md)
+[Open Depot Academy](https://maestro.loftwah.com/depot-academy/) · [Follow a learning path](https://maestro.loftwah.com/depot-academy/paths) · [Try the CI resilience lab](https://maestro.loftwah.com/depot-academy/resilience-lab) · [Read the library](https://maestro.loftwah.com/depot-academy/library)
 
-The [original Release Desk](https://maestro.loftwah.com/depot-academy/#release-desk) is also available.
+The flagship investigation is [Your CI pipeline is part of your production infrastructure](https://composer.loftwah.com/articles/ci-production-infrastructure), with the [primary-source evidence pack](evidence/github-actions-reliability-20261208/README.md), a 56-second captioned briefing and a playable continuity lab.
 
-From a checkout, build the same offline workbench with `python3 scripts/export_workbench.py depot-academy.html`.
+[Open The extra event](https://maestro.loftwah.com/depot-academy/linkarooie) · [Facilitate a workshop](docs/LINKAROOIE_WORKSHOPS.md) · [Review the Academy evidence](docs/LINKAROOIE_ACADEMY.md) · [Patch lab](https://maestro.loftwah.com/depot-academy/workbench#project/repair)
+
+From a checkout, build the offline workbench with `python3 scripts/export_workbench.py depot-academy.html` and the Linkarooie lesson with `python3 scripts/export_linkarooie.py linkarooie-academy.html`.
 
 ## What happened
 

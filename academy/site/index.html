@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Depot Academy is an independent learning atlas for people who keep builds, releases and production systems honest. Practise with real scenarios, evidence and no account.">
+  <title>Depot Academy · Learn to keep production honest</title>
+  <link rel="canonical" href="https://maestro.loftwah.com/depot-academy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Depot Academy · Learn to keep production honest">
+  <meta property="og:description" content="Trace the failure, make the decision, carry the evidence. Independent developer education for CI, releases and production reliability.">
+  <meta property="og:url" content="https://maestro.loftwah.com/depot-academy/">
+  <meta property="og:image" content="https://maestro.loftwah.com/depot-academy/assets/ci-control-plane.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/atlas-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/academy.css">
+  <script>
+    const legacy = /^#(project(?:\/|$)|mission-|case\/|course$|start-case$|by-role$|maestro-pr$|parallel$|packages$|astral$|shards$|xcode$|planetscale$|metal$|nominal$|sizing$|jane$|mcp$|capstone$|release-desk$)/;
+    if (legacy.test(location.hash)) location.replace('/depot-academy/workbench' + location.hash + location.search);
+  </script>
+  <script defer src="assets/academy.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="/depot-academy/" aria-label="Depot Academy home">
+        <img src="assets/atlas-mark.svg" alt="" width="42" height="42">
+        <span>Depot Academy<small>Independent learning lab</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/depot-academy/paths">Learn</a>
+        <a href="/depot-academy/library">Library</a>
+        <a href="/depot-academy/workshops">Workshops</a>
+        <a href="/depot-academy/resilience-lab">Resilience lab</a>
+        <a href="https://github.com/loftwah/depot-educator-lab">Source</a>
+      </nav>
+      <details class="nav-menu">
+        <summary><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"></use></svg>Menu</summary>
+        <nav aria-label="Mobile primary">
+          <a href="/depot-academy/paths">Learn</a><a href="/depot-academy/library">Library</a><a href="/depot-academy/workshops">Workshops</a><a href="/depot-academy/resilience-lab">Resilience lab</a><a href="https://github.com/loftwah/depot-educator-lab">Source</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>When CI stops, can you still ship?</h1>
+          <p>Production does not pause for a shared control plane. Learn to trace the dependency, make the release call and hand over evidence another engineer can verify.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="/depot-academy/resilience-lab">Start the resilience investigation<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+            <a class="button" href="/depot-academy/linkarooie#ci">Fix the Linkarooie release</a>
+          </div>
+          <p class="hero-note">No account · browser practice · downloadable receipts · synthetic fixtures labelled</p>
+        </div>
+        <figure class="map-frame">
+          <img src="assets/ci-control-plane.svg" width="1200" height="720" alt="Two CI paths. GitHub Actions runners still wait for GitHub dispatch. Independent orchestration removes that dispatch dependency, but GitHub-backed events and checks can still fail.">
+          <figcaption class="map-caption"><span>Control-plane failure map</span><span>Concept diagram · not a vendor architecture</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Recent reported GitHub Actions incident windows">
+      <div class="container proof-grid">
+        <div class="proof-intro"><strong>Three reported windows in seven days</strong><span>GitHub Status records, 2–8 December 2026. Incident windows are not universal customer downtime.</span></div>
+        <div class="proof-stat fail"><b>40 min</b><span>7 Dec · Actions major outage<br><a href="https://www.githubstatus.com/incidents/53t083fsgv4t">Incident 53t083fsgv4t</a></span></div>
+        <div class="proof-stat"><b>90 min</b><span>4 Dec · delayed starts and stale logs<br><a href="https://www.githubstatus.com/incidents/v78mpshn6902">Incident v78mpshn6902</a></span></div>
+        <div class="proof-stat"><b>4h 25m</b><span>2 Dec · broader incident window; Actions recovered earlier<br><a href="https://www.githubstatus.com/incidents/121bhnw0ptrb">Incident 121bhnw0ptrb</a></span></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="routes-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="routes-title">Start with the work you do.</h2>
+          <p>Each route begins with a decision someone actually owns. Finish with a repaired system, a defensible no-go, or evidence you can take into a review.</p>
+        </div>
+        <ol class="routes">
+          <li class="route-row" data-library-item data-format="path" data-problem="ci" data-search="ci foundations pipeline checks queue runner">
+            <span class="route-node"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#terminal"></use></svg></span>
+            <div class="route-main"><h3>Keep a green build honest</h3><p>Separate queue time from execution, repair the assertion and prove the right revision passed.</p></div>
+            <div class="route-meta"><span>6 checkpoints</span><span>2–3 hours</span><span>Beginner</span></div>
+            <a class="route-link" href="/depot-academy/paths#ci-foundations">Follow the route<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </li>
+          <li class="route-row" data-library-item data-format="path" data-problem="reliability" data-search="production incidents reliability dispatch outage continuity disaster recovery">
+            <span class="route-node"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#alert"></use></svg></span>
+            <div class="route-main"><h3>Deploy when the control plane is down</h3><p>Identify what still works, choose a pre-authorised path and verify the release without pretending every dependency disappeared.</p></div>
+            <div class="route-meta"><span>4 checkpoints</span><span>75 minutes</span><span>Intermediate</span></div>
+            <a class="route-link" href="/depot-academy/paths#reliability">Follow the route<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </li>
+          <li class="route-row" data-library-item data-format="path" data-problem="enterprise" data-search="linkarooie enterprise artifacts security approval rollout bi tenant">
+            <span class="route-node"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg></span>
+            <div class="route-main"><h3>Take Linkarooie from PR to report</h3><p>Repair the duplicate event, hold a mismatched approval, verify the serving digest and reconcile the tenant report.</p></div>
+            <div class="route-meta"><span>6 checkpoints</span><span>3 hours</span><span>Intermediate</span></div>
+            <a class="route-link" href="/depot-academy/linkarooie">Enter the course<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </li>
+          <li class="route-row" data-library-item data-format="path" data-problem="builds" data-search="builds caching docker cold warm dependency cost">
+            <span class="route-node"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"></use></svg></span>
+            <div class="route-main"><h3>Make the build faster without lying</h3><p>Measure cold, warm and invalidated cache states. Keep the workload and acceptance criteria fixed.</p></div>
+            <div class="route-meta"><span>4 checkpoints</span><span>90 minutes</span><span>Intermediate</span></div>
+            <a class="route-link" href="/depot-academy/paths#builds">Follow the route<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="flagship-title">
+      <div class="container section feature-grid">
+        <div>
+          <h2 id="flagship-title">Your CI pipeline is part of your production infrastructure.</h2>
+          <p>GitHub has reported repeated Actions disruptions. The engineering question is not whether a vendor is perfect. It is whether your release path still works when the service you depend on cannot dispatch a job.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://composer.loftwah.com/articles/ci-production-infrastructure">Read the investigation<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
+            <a class="button" href="/depot-academy/resilience-lab">Practise the decision</a>
+          </div>
+        </div>
+        <div class="feature-art"><img src="assets/ci-control-plane.svg" width="1200" height="720" alt="The two CI control-plane paths used in the flagship investigation." loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="learn-title">
+      <div class="container">
+        <div class="section-head"><h2 id="learn-title">Learn by changing something.</h2><p>Every exercise names the scenario, expected result, acceptance criteria and proof. A green browser check is practice evidence, not a hosted customer result.</p></div>
+        <div class="editorial-grid">
+          <article class="editorial-item" data-library-item data-format="lab" data-problem="enterprise" data-search="linkarooie duplicate event exercise ci">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lab"></use></svg>
+            <h3>Catch the duplicate</h3><p>Fern receives A, A, B. The report says three. Repair the metric grain without erasing Moss’s valid event.</p>
+            <a href="/depot-academy/linkarooie#ci">Open the exercise<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </article>
+          <article class="editorial-item" data-library-item data-format="lab" data-problem="reliability" data-search="resilience dispatch outage continuity lab">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"></use></svg>
+            <h3>Choose the path that still works</h3><p>A dispatch outage is in progress. Select the continuity route and export the dependency receipt.</p>
+            <a href="/depot-academy/resilience-lab">Open the lab<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </article>
+          <article class="editorial-item" data-library-item data-format="exercise" data-problem="ci" data-search="working tree patch lab queue time python">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#terminal"></use></svg>
+            <h3>Put the line back</h3><p>The same assertion returns 12 instead of 20. Change the actual calculation, not the expected value.</p>
+            <a href="/depot-academy/workbench#project/repair">Open the patch lab<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </article>
+          <article class="editorial-item" data-library-item data-format="video" data-problem="ci" data-search="depot feedback loop film video">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#video"></use></svg>
+            <h3>Depot in the feedback loop</h3><p>A captioned field film follows the failing check, the one-line repair and the evidence that belongs beside it.</p>
+            <a href="https://composer.loftwah.com/articles/depot-agent-feedback-loop">Watch the film<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
+          </article>
+          <article class="editorial-item" data-library-item data-format="article" data-problem="builds" data-search="depot field guide when should I use depot">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"></use></svg>
+            <h3>When should I use Depot?</h3><p>Pick the slow part of your build or release, then inspect the evidence that supports a trial, a keep decision or a no-go.</p>
+            <a href="https://composer.loftwah.com/depot-field-guide">Read the field guide<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
+          </article>
+          <article class="editorial-item" data-library-item data-format="workshop" data-problem="enterprise" data-search="workshop facilitator linkarooie moss release desk">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#receipt"></use></svg>
+            <h3>Run the release desk</h3><p>A facilitator kit turns the same fixture into a team decision, with roles, reveal cues and a handover template.</p>
+            <a href="/depot-academy/workshops">Open the workshop kit<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-title">
+      <div class="container evidence-box">
+        <div>
+          <h2 id="evidence-title">Inspect the evidence, not the confidence score.</h2>
+          <p>The reliability investigation preserves official incident records, exact IDs, timestamps, checksums and a reproducible analysis. It does not turn status-page windows into an uptime percentage.</p>
+          <div class="downloads">
+            <a class="button dark" href="https://github.com/loftwah/depot-educator-lab/tree/main/evidence/github-actions-reliability-20261208">Open the evidence pack<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
+            <a class="button" href="/depot-academy/library">Browse the library</a>
+          </div>
+        </div>
+        <ol class="evidence-list">
+          <li><b>Source</b><span>GitHub Status API and incident pages; Depot architecture and status sources kept separately scoped.</span></li>
+          <li><b>Method</b><span>Actions component ID, UTC windows, overlapping interval union and explicit pagination limits.</span></li>
+          <li><b>Proof</b><span>Raw snapshots, SHA-256 hashes, CSV/JSON outputs and a standard-library Python replay.</span></li>
+          <li><b>Limit</b><span>Reported incident duration is not universal customer downtime, an SLA or a vendor ranking.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>Depot Academy</strong> is Dean Lofts’s independent learning lab. It is not Depot policy, an official Depot programme or evidence of employment. Browser fixtures are synthetic; provider and production claims keep their own receipts. AI assisted with artwork, analysis and course production.</p>
+      <div class="footer-links"><a href="/depot-academy/paths">Learning paths</a><a href="/depot-academy/library">Library</a><a href="/depot-academy/workshops">Workshops</a><a href="https://github.com/loftwah/depot-educator-lab/issues/114">Quality incident</a><a href="https://github.com/loftwah/depot-educator-lab">Source</a></div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

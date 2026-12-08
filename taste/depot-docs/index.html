@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Depot CI documentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--canvas:#151518;--canvas-ink:#8b8b91;--canvas-ink-strong:#ededf0;--canvas-panel:rgba(28,28,31,.94);--canvas-line:rgba(255,255,255,.1);--canvas-focus:#00aaff}
+:root{--taste-ground:#080808;--taste-panel:#111111;--taste-ink:#eaecf0;--taste-ink-soft:#acaeb1;--taste-line:#1e1f1f;--taste-accent:#00aaff;--taste-sans:'Archivo',sans-serif;--taste-mono:'IBM Plex Mono',monospace;--taste-ease:cubic-bezier(.4,0,.2,1)}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Depot CI documentation
+Source:   https://depot.dev/docs/ci/overview · captured 2026/12/08 AEDT
+Feels:    precise, dense, quietly technical; black surfaces, cool grey text, one electric blue action
+Rules:     - Body 16px/24px at 400 with -0.005em tracking; headings 24px/31px at 500
+          - Ink #eaecf0 and #acaeb1 on #080808; #00aaff appears only on links and active controls
+          - Documentation uses three persistent rails: navigation ≈ 22%, reading column ≈ 48%, page evidence ≈ 18%
+          - Controls use 4–6px radii and 1px #1e1f1f borders; state changes complete in 150ms
+Swaps:    Neue Montreal → Archivo; ABC Favorit Mono → IBM Plex Mono, both open-licence substitutes
+Avoid:    decorative gradients, oversized marketing type inside docs, colour without a state meaning
+-->
+<template id="source" data-name="Source · Depot CI documentation" data-w="720">
+<style>:host{display:block;background:#080808;color:#acaeb1;font:12px/18px var(--taste-sans)}.wrap{padding:24px}img{display:block;width:100%;height:auto;border:1px solid #1e1f1f}p{margin:12px 0 0}</style>
+<div class="wrap"><img src="source.png" alt="Reference capture of Depot CI documentation"><p>Reference only. Not committed; remove before sharing.</p></div>
+</template>
+<template id="palette" data-name="Palette · black, cool grey and signal blue" data-w="640">
+<style>:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font:13px/18px var(--taste-sans)}.wrap{padding:28px}.strip{display:flex;height:112px;overflow:hidden;border:1px solid var(--taste-line)}.strip i{display:block}.keys{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.keys b{display:block;font-weight:500}.keys span{color:var(--taste-ink-soft)}</style>
+<div class="wrap"><div class="strip"><i style="flex:72;background:#080808"></i><i style="flex:14;background:#111111"></i><i style="flex:10;background:#acaeb1"></i><i style="flex:4;background:#00aaff"></i></div><div class="keys"><div><b>#080808</b><span>ground · documentation</span></div><div><b>#111111</b><span>panel · code and rails</span></div><div><b>#ACAEB1</b><span>ink · body copy</span></div><div><b>#00AAFF</b><span>accent · links and focus</span></div></div></div>
+</template>
+<template id="fonts" data-name="Fonts · Archivo and IBM Plex Mono" data-w="560">
+<style>:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans)}.card{padding:28px;display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:end}.aa{font-size:112px;line-height:.8;letter-spacing:-.04em;font-weight:500}.set{font-size:14px;line-height:22px;color:var(--taste-ink-soft);word-break:break-word}.mono{margin-top:8px;font:14px/22px var(--taste-mono);color:var(--taste-accent)}.name{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--taste-line);font-size:12px;color:var(--taste-ink-soft)}</style>
+<div class="card"><div class="aa">Aa</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789<div class="mono">depot ci migrate</div></div><div class="name">Archivo 400/500/600 · IBM Plex Mono 400/500</div></div>
+</template>
+<template id="type-scale" data-name="Type scale · documentation at working size" data-w="720">
+<style>:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans)}.row{display:grid;grid-template-columns:1fr 210px;gap:24px;align-items:baseline;padding:16px 28px;border-top:1px solid var(--taste-line)}.row:first-child{border-top:0;padding-top:28px}.row:last-child{padding-bottom:28px}.label{font:12px/17px var(--taste-mono);color:var(--taste-ink-soft)}</style>
+<div class="row"><span style="font:500 24px/31px var(--taste-sans);letter-spacing:.005em">Switching to Depot CI</span><span class="label">h2 · 500 · 24/31 · .005em</span></div>
+<div class="row"><span style="font:400 16px/24px var(--taste-sans);letter-spacing:-.005em">Depot CI is a programmable CI system for engineers and agents.</span><span class="label">body · 400 · 16/24 · -.005em</span></div>
+<div class="row"><span style="font:400 14px/21px var(--taste-mono);color:var(--taste-accent)">depot ci migrate</span><span class="label">code · 400 · 14/21 · 0</span></div>
+<div class="row"><span style="font:400 12px/18px var(--taste-sans);color:var(--taste-ink-soft)">Copy markdown</span><span class="label">caption · 400 · 12/18 · .01em</span></div>
+</template>
+<template id="signature" data-name="Signature · a command inside a working documentation shell" data-w="960">
+<style>:host{display:block;background:#080808;color:#eaecf0;font:16px/24px var(--taste-sans)}.shell{display:grid;grid-template-columns:180px 1fr 150px;min-height:430px}.nav,.rail{padding:28px 20px;background:#0c0c0c;color:#acaeb1;font-size:13px}.nav b,.rail b{display:block;color:#eaecf0;font-weight:500;margin-bottom:18px}.nav div,.rail div{padding:7px 0;border-bottom:1px solid #1e1f1f}.nav .active{color:#00aaff}.doc{padding:44px 40px}.doc small{font:12px/18px var(--taste-mono);color:#00aaff}.doc h2{font-size:30px;line-height:38px;font-weight:500;margin:12px 0 18px;letter-spacing:.005em}.doc p{color:#acaeb1;max-width:46ch}.command{display:flex;justify-content:space-between;gap:16px;margin-top:24px;padding:14px 16px;background:#111;border:1px solid #1e1f1f;border-radius:6px;font:14px/21px var(--taste-mono)}.command span{color:#00aaff}</style>
+<div class="shell"><aside class="nav"><b>Learn</b><div class="active">Overview</div><div>Quickstart</div><div>Workflows</div><div>Reference</div></aside><article class="doc"><small>CI / QUICKSTART</small><h2>Move one workflow without moving the team.</h2><p>Start with a single job. Keep the same commit, assertions and artifacts while you change where the work runs.</p><div class="command"><span>relay run --workflow build.yml</span><span>Copy</span></div></article><aside class="rail"><b>On this page</b><div>Prepare</div><div>Run</div><div>Verify</div><div>Recover</div></aside></div>
+</template>
+<template id="application" data-name="Application · an original command card" data-w="560">
+<style>:host{display:block;background:#080808;color:#eaecf0;font:16px/24px var(--taste-sans)}.card{margin:28px;padding:24px;border:1px solid #1e1f1f;border-radius:10px;background:#111}.card h3{font-size:20px;line-height:28px;font-weight:500;margin:0 0 8px}.card p{color:#acaeb1;margin:0 0 18px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px/20px var(--taste-mono)}button{font:500 14px/20px var(--taste-sans);color:#080808;background:#00aaff;border:0;border-radius:4px;padding:10px 14px;cursor:pointer}button:focus-visible{outline:2px solid #eaecf0;outline-offset:3px}</style>
+<div class="card"><h3>Run the failing check</h3><p>The command is ready. The expected failure is part of the lesson.</p><div class="row"><span>node verify.cjs --case duplicate</span><button type="button">Run</button></div></div>
+</template>
+</body>
+</html>

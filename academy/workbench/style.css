@@ -108,25 +108,16 @@ button:disabled {
 }
 
 .brand-mark {
-  display: grid;
-  gap: 3px;
-  width: 1.65rem;
-  justify-items: start;
-}
-
-.brand-mark i {
   display: block;
-  height: 3px;
-  background: var(--blue);
-  width: 100%;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
 }
 
-.brand-mark i:nth-child(2) {
-  width: 76%;
-}
-
-.brand-mark i:nth-child(3) {
-  width: 48%;
+.brand {
+  font-family: Barlow, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .015em;
 }
 
 .repo {
@@ -638,6 +629,15 @@ footer p {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
+}
+
+.top-nav > a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.top-nav > a:hover {
+  color: #b93808;
 }
 
 #workbench-solid {

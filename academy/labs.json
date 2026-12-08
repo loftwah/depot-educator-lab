@@ -71,7 +71,7 @@
     "recovery": "Write the boundary chain and mark the first missing record. Change only that layer.",
     "files": ["academy/linkarooie/units.js", "academy/linkarooie/checks.js"],
     "sources": ["https://depot.dev/docs/ci/overview", "https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows"],
-    "evidence": ["academy/linkarooie/dispatch-a-v1.mp4", "academy/linkarooie/dispatch-b-v1.mp4"]
+    "evidence": ["academy/linkarooie/dispatch-a-v1.webm", "academy/linkarooie/dispatch-b-v1.webm"]
   },
   {
     "id": "maestro",

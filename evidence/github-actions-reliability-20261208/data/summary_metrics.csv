@@ -1,0 +1,15 @@
+window,metric,value
+90d,incident_count,28
+90d,unique_affected_utc_days_count,23
+90d,status_union_seconds,218084.57
+90d,status_union_hours,60.579047
+90d,created_to_monitoring_union_seconds,105218.902
+90d,actions_only_count,7
+90d,multi_component_github_count,21
+365d,incident_count,83
+365d,unique_affected_utc_days_count,71
+365d,status_union_seconds,631691.231
+365d,status_union_hours,175.469786
+365d,created_to_monitoring_union_seconds,275703.52
+365d,actions_only_count,31
+365d,multi_component_github_count,52
