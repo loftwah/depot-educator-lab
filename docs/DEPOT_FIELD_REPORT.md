@@ -1,0 +1,106 @@
+# Depot product and launch field report
+
+4 December 2026 AEDT · Independent Depot Educator Lab research · AI-assisted analysis
+
+Review Agents opens its launch video on a failing GitHub check. The article explains how a single invalid changelog date could break a dashboard page. The quickstart lets a reader create a reviewer and inspect the result. Those three pieces give a developer a reason to care, a reason to trust the claim, and something to try. This report examines the public release and tests the surfaces available to the lab. [Launch post](https://depot.dev/blog/now-available-review-agents) · [Video on X](https://x.com/depotdev/status/2128553631633064270) · [Quickstart](https://depot.dev/docs/review-agents/quickstart)
+
+## What the public paths did
+
+- **45 public URLs returned HTTP 200.** The sample covers product docs, launch and customer stories, pricing, support, status, careers, newsletter, feeds, the social preview and a brand asset. The route receipt records the final URL and content type. A response verifies reachability at the time of the visit. [Route receipt](../evidence/depot-field-20261204.json)
+- **The mobile announcement opened the right article.** At 390px, the launch article had no horizontal page overflow. Blog search opened a matching article section, and the contents link scrolled to the internal incident. The phone capture also exposed the signup panel and cookie overlay in the reading path.
+- **The release reached developer and automation channels.** Both RSS feeds parsed and led with the release. The agent index listed Review Agents and the quickstart returned standalone Markdown. The real installed command `depot blog latest` returned the Review Agents post from the feed. [Blog RSS](https://depot.dev/rss.xml) · [Changelog RSS](https://depot.dev/changelog/rss.xml) · [Agent index](https://depot.dev/llms.txt) · [Quickstart Markdown](https://depot.dev/docs/review-agents/quickstart.md)
+- **Dockerfile Explorer accepted an edit and reported invalid input.** `FROM scratch` with `WORKDIR /depot-field-test` produced a `FileOp` for the same path. The deliberately invalid instruction returned an unknown-instruction error on line one. Both ran through the public browser parser. [Explorer](https://depot.dev/dockerfile-explorer) · [How it works](https://depot.dev/blog/dockerfile-explorer)
+- **Two routes had distinct recovery paths.** The docs copy control reached its confirmation state. The automated clipboard read-back did not return the expected content, and the direct Markdown endpoint returned `text/markdown`. The newsletter page displayed its archive fallback, which returned HTTP 200. [Quickstart Markdown](https://depot.dev/docs/review-agents/quickstart.md) · [Newsletter archive](https://newsletter.depot.dev/archive)
+
+## Product coverage
+
+| Surface | Evidence from this pass | Smallest useful runtime test |
+| --- | --- | --- |
+| Depot CI | Read back both prior lab runs through the CLI and Depot connector. The provider shows a failed and a finished run at the same commit. Replayed the fixture locally and verified exits 0, 1, 0. | Submit one reviewed patch to one job, check its run identity and preserve both outcomes. [CI docs](https://depot.dev/docs/ci/overview) · [Trial receipt](../evidence/depot-trial-20261204.json) |
+| GitHub Actions runners | Opened the product docs. No runner job ran during this pass. | Change one eligible job's runner label in an approved repository. Hold the workload, assertions and cache state constant. [Runner docs](https://depot.dev/docs/github-actions/overview) |
+| Container Builds | Opened the BuildKit docs. The installed CLI returned one existing build project. | Build a pinned harmless context for AMD64 and ARM64. Record each digest and smoke-test both variants. [Build docs](https://depot.dev/docs/container-builds/overview) |
+| Cache | Opened the cache docs and inspected CLI help. | Use a disposable cache key. Measure a miss and hit, then change one input and verify invalidation. [Cache docs](https://depot.dev/docs/cache/overview) |
+| Registry | Opened Registry docs and inspected the CLI's repository, image and retention commands. | Push one scratch artifact and pull it by digest through a scoped reader. [Registry docs](https://depot.dev/docs/registry/overview) |
+| Packages | Opened the live docs and verified the installed package configuration helper. | Prime one disposable dependency, take the controlled upstream offline, then try a known cache hit and a deliberate miss. Preserve actual requests and exit codes. [Packages docs](https://depot.dev/docs/packages/overview) |
+| Depot Code and Origin | The CLI and the connector returned no Depot Code repositories in the queried account. The Review Agents and CI references explain the forge choices. | Start with an approved empty fixture or scoped mirror, then confirm ref and branch behaviour. Run an Origin test only where an eligible source is connected. [Depot Code](https://depot.dev/docs/code/overview) · [Forge support](https://depot.dev/docs/review-agents/overview) |
+| Managed Agents | Opened the provider and compute documentation. | Give one approved provider a bounded job in a fixture. Retrieve its patch and assertion and observe the session's terminal state. [Managed Agents docs](https://depot.dev/docs/managed-agents/overview) |
+| Sandboxes | Opened the sandbox docs and checked installed compute CLI help. | Start one small sandbox, write and read a file, stop it and verify teardown. [Sandboxes docs](https://depot.dev/docs/sandboxes/overview) |
+| Review Agents | The CLI listed zero saved agents in the queried account. The article, quickstart, result docs and model-rates page opened. | Run one manual reviewer against a known failing and fixed revision. Read the finding, transcript, time and usage. [Review docs](https://depot.dev/docs/review-agents/overview) |
+| Test results | The CLI could query the prior failed CI attempt. Its plain-text Python output remains the proof for this fixture. | Send a known JUnit report on an approved test job, then check that the failed assertion appears on the intended attempt. [Test results docs](https://depot.dev/docs/ci/observability/depot-ci-test-results) |
+| Managed AWS | Opened the architecture overview. | Evaluate one supported workload in the approved AWS account and record who owns the network, runtime and bill. [Managed docs](https://depot.dev/docs/managed/overview) |
+
+An existing run record verifies the result recorded for that run. Product documentation establishes the supported workflow. Each proposed trial still needs its own evidence. This pass started no new Depot jobs, builds, sandboxes or model runs.
+
+### What the lab can already demonstrate
+
+The one-line working-tree fixture returned `12 != 20` on the same assertion that passed before the edit and after restoration. Those numbers are synthetic fixture values. The prior matching Depot CI trial has its own failed and fixed records. Its fixed run recorded one second queued and eight seconds running, at the resolution of the provider's timestamps. Publish the fixture, actual failed log and provider record together when telling this story. [Replay](P0_PROOF.md) · [Provider trial](../evidence/depot-trial-20261204.json)
+
+### How to try Review Agents
+
+Start with one concern on one repository you have permission to use. An organisation owner can create the agent. For GitHub, Depot Code Access reads source and Depot Checks publishes commit checks if connected. Start with automatic events cleared, choose a named agent and capture the base and head revisions. Keep the prompt focused on introduced defects, ask for file and line, triggering conditions and user impact, and reserve a failing decision for a change the team should hold. An optional advisory finding can appear in a passing review. [Create an agent](https://depot.dev/docs/review-agents/create-agents)
+
+Open the transcript and compare the claim with the command and output it cites. Sandbox commands can use the tools already present in the disposable checkout. The docs say these commands have no network access. A separate coding agent or developer can apply the fix. Run review on the corrected head. A GitHub check becomes a merge gate according to the repository's rules, and model tokens and compute have separate meters. [Results and check states](https://depot.dev/docs/review-agents/review-results) · [Rates](https://depot.dev/docs/review-agents/models-and-pricing)
+
+## How the launch tells the story
+
+The social post names three choices a developer controls and points to a short demonstration. The home banner and blog feature lead to the article. The dated changelog entry gives an operational summary with a setup link. The article introduces the product, explains who makes the merge decision, shows an incident, offers both the dashboard and CLI routes, and puts cost before the feedback invitation. The quickstart takes ownership of setup detail and first-run results. The pricing page carries the rates. [X post](https://x.com/depotdev/status/2128553631633064270) · [Changelog entry](https://depot.dev/changelog/2026-12-03-review-agents) · [Pricing](https://depot.dev/pricing)
+
+The useful incident starts with a placeholder date. The shared dashboard shell tried to format it, so one draft entry had an unexpectedly wide effect. The post puts the exact review prompt next to the explanation, then shows a GitHub failure and the finding in Depot. The article's internal reviewer is named Blast radius. The clip shows an example repository and a reviewer named Bug finder. The footage demonstrates the same failure mechanism through a demo workflow. Treat them as two pieces of evidence with their own labels. [Internal example and figures](https://depot.dev/blog/now-available-review-agents#a-review-agent-we-run-on-our-own-code)
+
+| Piece | Editorial move | What a reader can verify or try |
+| --- | --- | --- |
+| Review Agents launch | Open on availability and operator choices. Give a small input change a visible consequence. | Inspect a finding, read a transcript and create a manual reviewer. |
+| Packages launch | Introduce the problem of splitting one package workflow across several tools. Define private, cache and virtual repositories before setup. | Configure a package manager against the built-in cache and look for the installed package. [Packages launch](https://depot.dev/blog/introducing-depot-packages) |
+| Managed Agents and Sandboxes launch | Tell how requirements from one product informed the shared infrastructure. Describe the two audiences and give each its own entry path. | Connect a supported provider or read the SDK example and choose the route that owns the execution environment. [Launch](https://depot.dev/blog/now-available-managed-agents-and-depot-sandboxes) |
+| CI runner sizing guide | Compare three jobs over five sizes. Show where CPU helps and where the return flattens. | Size one real job against its own timing and memory need. [Sizing guide](https://depot.dev/blog/how-to-choose-the-right-ci-runner-size) |
+| PostHog customer story | Connect slow builds to someone waiting for a fix. Put the customer voice next to numbers. | Inspect the attributed workload results. The piece presents several baselines, so quote the exact measurement if using it. [PostHog story](https://depot.dev/customers/posthog) |
+| Hathora customer story | Show an integration through the workload of the customer's developers. | Identify the isolated build API boundary and the artifact the customer's platform consumes. [Hathora story](https://depot.dev/customers/hathora) |
+
+Read the article and the docs as a pair during launch review. Check the first action, prerequisites, failure state, exact command and output. Depot's editorial director describes an author-led blog process and AI suggestions on completed drafts. Keep the original author draft, factual edits, any AI contribution and the exact copy being reviewed in the production record. A detector can flag text for review. Source history and author confirmation establish how it was written. [Depot's published editorial practice](https://depot.dev/blog/what-technical-writers-do-at-startups#work-with-marketing-no-ai-authored-blog-posts)
+
+One Pangram 4.1 scan of the launch article returned **AI Detected**, estimating 91% AI and 9% human, with an estimated AI range of 80–95%. The scan used the title, headings, paragraphs and steps, with site chrome and code blocks excluded. Pangram reported 749 words scanned. The result describes its classification of that input. It cannot establish the named author's writing or editing process. [Pangram's explanation of its scores](https://www.pangram.com/blog/what-does-your-ai-detection-score-mean)
+
+The newsletter gives engineering perspectives their own recurring channel. Customer stories let a prospective buyer recognise a workload and see a named result. Status, security, pricing and support reduce the effort to qualify the vendor. Public pages establish those paths. Their conversion rates, audience overlap and customer retention require internal evidence. For a lab release, count people who reach the expected result and can explain what they ran. Keep views and clicks as separate distribution signals. [Working Theory](https://depot.dev/newsletter) · [Customer stories](https://depot.dev/customers) · [Status](https://status.depot.dev/) · [Security](https://depot.dev/security)
+
+## Design across the surfaces
+
+The public brand page specifies light `#EAECF0`, dark `#080808`, purple `#A033FF` and blue `#00AAFF`. It supplies horizontal and symbol assets and explains spacing for authorised co-branding. Depot uses an initial capital in prose and lower case for the CLI. The colour values are published brand references. Status colour within a screenshot belongs to the product or forge shown. [Brand assets](https://depot.dev/about/brand-assets)
+
+| Surface | Observed design | Production lesson |
+| --- | --- | --- |
+| Homepage | Large two-line display type, blue-to-purple colour across part of the heading and a filled primary action beside an outline action. The launch has a persistent top-of-page entry. | Give the new release a direct route from the main site. Keep the primary action visually distinct. [Home](https://depot.dev/) |
+| Launch article | Wide purple linework above the article, a table of contents beside the desktop reading column and a date, author and category system. The 1440px layout measured an 824px reading column, 52/54.6px display type and 16/25.6px body type. The 390px heading was 32px. Browser styles identify Neue Montreal, Neue Montreal Text and ABC Favorit Mono for code. Light and dark modes share the hierarchy and use theme-appropriate evidence images. | Treat cover art, navigation and evidence as three distinct jobs. Check the smaller layout with the actual content and overlays. [Launch page](https://depot.dev/blog/now-available-review-agents) |
+| Docs | Section navigation on the left, the task in the centre and a contents rail with Markdown and source actions on the right at desktop width. Product and task titles stay visible. | Make it easy to open the source, copy instructions and jump to the current step. [Docs quickstart](https://depot.dev/docs/review-agents/quickstart) |
+| Social preview | The article declares a 1200×630 social card. The X post carries the 16:9 video as a distinct asset. | Give the article a finished preview and the video a readable still. Compose each requested aspect ratio for its destination. [Article](https://depot.dev/blog/now-available-review-agents) · [Video](https://x.com/depotdev/status/2128553631633064270) |
+
+On a fresh 390px visit the signup block appeared above the article title and the cookie panel overlapped the reading area. A phone check needs that first-visit state. For the lab, put the headline and first useful action before optional signup. Keep type readable in the final crop and make each status clear through words and icons as well as colour.
+
+## Video timeline and assembly
+
+The attached source ran 43.32 seconds at 1920×1080 and 25 fps, with stereo AAC. Ranges come from frame inspection and are approximate. The on-screen text and UI carry the narrative. The track measured approximately −10 LUFS integrated with a +1.1 dBTP decoded peak. The local speech pass produced no coherent transcript. The edit project, production tool, music cue and source stems remain unknown. [Reference video](https://x.com/depotdev/status/2128553631633064270)
+
+| Time | Visible beat | Construction |
+| --- | --- | --- |
+| 00–04 | GitHub check moves from pending to failed, followed by product title. | Isolate one sharp check row against dimmed, blurred context. Let the viewer register the failure before the title. |
+| 04–10 | Instructions, model, reasoning and triggers, then the create button. | Give each crop one setting to show. Use short type and place the cursor where the action happens. |
+| 10–18 | Sandbox, changelog diff, file reads and a render command with an invalid-date error. | Alternate text, code and terminal. Enlarge the exact input and error. Condense the wait in the edit. |
+| 18–24 | Transcript view and a finding tied to a file. | Orient with the result page. Push into the finding and hold it long enough to see the line and cause. |
+| 24–33 | Hand-off to a coding agent, finding retrieved, draft filter added and check rerun. | Cut from a short title to the actual terminal action. Follow the patch that resolves the issue. |
+| 33–40 | Passing review, multiple green checks and repository rules. | Return to the shape of the opening check. Reveal the additional controls after the first story resolves. |
+| 40–43 | Launch title and logo. | End with one offer and a stable final frame. |
+
+For a lab production, capture the working path first and retain the full take. Repeat just the pieces that need a cleaner crop or steadier cursor. Assemble at the real reading speed of the result. Use neutral stage colours, restrained type, a single focus area and purposeful scale changes. Keep the failing assertion and final status sharp. The source's decorative darkness and blur can hide small text on a phone, so review the exported pixels at feed size. Any compressions that change how execution time appears need a label or the uncut reference. Use original lab type, colours and end cards for independent work.
+
+In a timeline editor such as CapCut, put clean screen capture below text and focus masks. Build the film from cuts before adding animation. A signed-out browser or terminal skin can hide unrelated navigation and accounts on capture day. For a close-up, crop to the actual click, line or result. Try one short eased push, then hold the end position while the viewer reads it. Reuse the same framing on the before and after. Render a 16:9 master and compose any required portrait version separately. Use clean voice, quiet natural sound or silence according to the piece. Add music only when commissioned and cleared. Leave one stable last frame with the runnable destination.
+
+## The standard for Depot work in this lab
+
+1. Define the reader's task in one sentence. Open with the real action, symptom or result. Capture the exact input, source revision and visible output.
+2. Build around one cause and consequence. Keep the failure and the smallest fix. Where the story has no failure, show the concrete before and after outcome.
+3. Give the reader a way to verify what happened. A lab evidence pack has the exact commands or clicks, expected output, the relevant receipt, known limits and a recovery step.
+4. Use the smallest set of surfaces that lets the reader find, understand and try the work. A launch can use a short video, an article, docs and a changelog. A guide can use a single runnable path.
+5. Review the whole export at the destination size, with and without sound. Verify captions, code legibility, source links, alt text, page title and sharing preview as applicable. Confirm which assets and credits the independent work can use. [Rights](../RIGHTS.md)
+6. Start the article from the operator's own observations. Record the exact reader-facing revision, editorial disposition and assistance disclosure. Use the lab's existing publication process. [Package checklist](../templates/educational-package.md)
+7. For a performance claim, use a matched workload and report queue, execution and elapsed time separately. Record cache state, failures and attributable cost. Keep fixture, lab trial and customer claims tied to their own sources. [Measurement](MEASUREMENT.md)
+
+For the next rehearsal, shoot the local CI fixture before commissioning any remote comparison. Open on the failed assertion, mark the fixture inputs, reveal the line that removes queue time, restore the line, rerun the same assertion and end on the runnable notes. Keep a continuous proof take and a 30–45 second edited version. Ask a developer who has never seen it to replay the command and explain which numbers belong to the fixture. The clip, the independent replay and a new remote product trial each have their own acceptance state. [Capture instructions](P0_PROOF.md#capture-plan-6090-seconds-actually-uncut) · [Replay report](../templates/replay-report.md)
