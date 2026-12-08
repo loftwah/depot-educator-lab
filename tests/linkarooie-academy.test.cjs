@@ -66,6 +66,32 @@ test('BI, runtime and hosting use independent acceptance boundaries', () => {
   equal(checks.result('hosting', 'replan', true).pass, true);
 });
 
+test('dispatch and capacity use positive records and demand different diagnoses', () => {
+  const gap = checks.dispatchEvidence(checks.dispatchCases['dispatch-gap']);
+  equal(gap.diagnosis, 'dispatch');
+  match(gap.lastPositive, /workflow run 8842/);
+  equal(gap.firstMissing, 'job');
+  const capacity = checks.dispatchEvidence(checks.dispatchCases.capacity);
+  equal(capacity.diagnosis, 'capacity');
+  match(capacity.lastPositive, /job 2210/);
+  equal(capacity.firstMissing, 'available runner');
+  equal(checks.result('dispatch', 'dispatch').pass, true);
+  equal(checks.result('dispatch', 'capacity').pass, false);
+  equal(checks.result('dispatch', 'capacity', true).pass, true);
+  equal(checks.dispatchEvidence(checks.dispatchCases['event-gap']).diagnosis, 'dispatch');
+  equal(checks.dispatchEvidence(checks.dispatchCases['deploy-fail']).diagnosis, 'deploy');
+});
+
+test('the Academy page has two matched openers and a direct dispatch anchor', () => {
+  const html = require('node:fs').readFileSync(require.resolve('../academy/linkarooie/index.html'), 'utf8');
+  match(html, /id="openers"/);
+  match(html, /dispatch-a-v1\.webm/);
+  match(html, /dispatch-b-v1\.webm/);
+  match(html, /dispatch-cta-9x16-v1\.webm/);
+  match(html, /#dispatch/);
+  match(html, /not presented as a verified public post/);
+});
+
 test('BI evidence separates report counts, refresh revision and both viewer scopes', () => {
   const review = name => checks.biEvidence(checks.biSnapshot(name));
   const wrong = review('wrong-count');
@@ -97,6 +123,17 @@ test('BI evidence separates report counts, refresh revision and both viewer scop
     equal(checks.biResult(name, choice).evidence.decision, decision);
     equal(checks.biResult(name, 'grain').pass, false);
   }
+});
+
+test('the workbench uses a second source to teach the same dispatch boundary', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const cases = vm.runInNewContext(fs.readFileSync(require.resolve('../academy/workbench/arcade-cases.js'), 'utf8') + '\narcadeCases');
+  const item = cases.find(row => row.id === 'runner-boundary');
+  equal(item.answer, 1);
+  match(item.question, /no job was created/);
+  match(item.options[1][1], /first missing record is the job/);
+  match(item.source[1], /runner-boundary\.md$/);
 });
 
 test('each vanished-log call shows the consequence of the selected action', () => {

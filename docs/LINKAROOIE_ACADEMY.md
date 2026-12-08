@@ -1,6 +1,6 @@
 # The extra event
 
-[Open the course](https://maestro.loftwah.com/depot-academy/linkarooie.html) · [Offline edition](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v12/linkarooie-academy.html) · [Programme evidence](https://github.com/loftwah/depot-educator-lab/issues/49)
+[Open the course](https://maestro.loftwah.com/depot-academy/linkarooie) · [Offline edition](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v12/linkarooie-academy.html) · [Programme evidence](https://github.com/loftwah/depot-educator-lab/issues/49)
 
 Fern receives A, A, B. Its database stores A and B, but its daily report reads three. Follow that count from the merge check to the report. Each checkpoint asks for a decision, shows the consequence, offers a changed case and exports a handoff. The browser replays practice inputs. The Java worker’s Kafka and Postgres results have their own transcript.
 
@@ -8,6 +8,7 @@ Fern receives A, A, B. Its database stores A and B, but its daily report reads t
 | --- | --- | --- |
 | P0 [#74 CI](https://github.com/loftwah/depot-educator-lab/issues/74) and [#75 course](https://github.com/loftwah/depot-educator-lab/issues/75) | PR author, first visit. Correct Fern’s daily count without dropping B or Moss’s A. Keep red, green and a transfer result. | [Spring worker](https://github.com/loftwah/spring-boot-microservices-lab/pull/3), [pinned transcript](../evidence/linkarooie-worker.txt). Java/Docker integration exercised. |
 | P1 [#9 execution](https://github.com/loftwah/depot-educator-lab/issues/9), [#12 economics](https://github.com/loftwah/depot-educator-lab/issues/12) | CI owner, after the acceptance check. Compare paired attempts, including wasted spend. Send a pilot or keep record. | [AWS Java check and image handoff](https://github.com/loftwah/aws-lab-java/pull/7). Local smoke observed; provider prices and timing in this unit are synthetic. |
+| P1 [#115 dispatch](https://github.com/loftwah/depot-educator-lab/issues/115) | Release on-call, after the runner decision. Name the failed boundary before changing capacity. First case has a workflow run but no job; the transfer reaches a runner and waits. | Two eight-second faceless openings, captions, `checks.js` fixtures and the [vertical CTA](../academy/linkarooie/dispatch-cta-9x16-v1.mp4). Synthetic only; no provider run or real runner was changed. |
 | P1 [#76 controls](https://github.com/loftwah/depot-educator-lab/issues/76), [#50 Spring](https://github.com/loftwah/depot-educator-lab/issues/50) | Release reviewer, after CI. Compare approved and candidate digests. Keep an approval or a hold and rollback target. | [Synthetic packet and verifier](../academy/linkarooie/checks.js). Vendor tenant enforcement remains pending. |
 | P1 [#77 BI](https://github.com/loftwah/depot-educator-lab/issues/77) | Analyst, after the worker. Reconcile model refresh, count and viewer rows. Export the review decision. | Worker evidence plus the local report fixture. Fabric deployment and viewer-role proof remain pending. |
 | P2 [#17 promotion](https://github.com/loftwah/depot-educator-lab/issues/17), [#20 portability](https://github.com/loftwah/depot-educator-lab/issues/20) | On-call engineer, after the digest gate. Detect a false green at the service and verify the last-good image. | [DevOps Refresher rollback and validator](https://github.com/loftwah/devops-refresher/pull/20). Credential-free ECS/EKS decisions exercised; the demo-node-app is a separate workload. |
@@ -23,7 +24,9 @@ The original queue case and CI proof remain at [the Academy index](https://maest
 ```mermaid
 flowchart LR
     A["PR revision + patch"] --> B["GitHub Actions or Depot CI schedules"]
-    B --> C["Runner executes required check"]
+    B --> B2["Workflow run created"]
+    B2 --> B3["Job dispatched to a runner"]
+    B3 --> C["Runner executes required check"]
     C --> D["Builder produces artefact + digest"]
     D --> E["Registry records digest"]
     E --> F["Independent approval binds digest + environment"]

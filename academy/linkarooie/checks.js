@@ -169,8 +169,64 @@ const academyChecks = (() => {
     return '';
   }
 
+  const dispatchCases = {
+    'dispatch-gap': {
+      eventAccepted: true, workflowRun: '8842', jobs: [], availableRunners: 2, deployment: null,
+      note: 'The event and workflow run exist. No job was created, so no runner could have received it.',
+    },
+    capacity: {
+      eventAccepted: true, workflowRun: '8843', jobs: [{ id: '2210', status: 'queued', runner: null }],
+      availableRunners: 0, deployment: 'queued',
+      note: 'The job exists and is waiting. Dispatch succeeded; runner capacity did not.',
+    },
+    'event-gap': {
+      eventAccepted: false, workflowRun: null, jobs: [], availableRunners: 2, deployment: null,
+      note: 'The accepted event is missing, so later workflow and runner records cannot exist.',
+    },
+    'deploy-fail': {
+      eventAccepted: true, workflowRun: '8844', jobs: [{ id: '2211', status: 'completed', runner: 'runner-7' }],
+      availableRunners: 1, deployment: 'failed',
+      note: 'The job reached a runner and completed. The failure is after the runner boundary.',
+    },
+  };
+
+  function dispatchEvidence(item) {
+    const lastPositive = !item.eventAccepted ? null
+      : !item.workflowRun ? 'event accepted'
+        : item.jobs.length === 0 ? `workflow run ${item.workflowRun} created`
+          : item.jobs.every(job => job.runner) ? `job ${item.jobs[0].id} assigned to ${item.jobs[0].runner}`
+            : `job ${item.jobs[0].id} created`;
+    const firstMissing = !item.eventAccepted ? 'accepted event'
+      : !item.workflowRun ? 'workflow run'
+        : item.jobs.length === 0 ? 'job'
+          : item.availableRunners === 0 ? 'available runner'
+            : item.deployment === 'failed' ? 'deployment result' : null;
+    const diagnosis = !item.eventAccepted || !item.workflowRun || item.jobs.length === 0 ? 'dispatch'
+      : item.availableRunners === 0 ? 'capacity'
+        : item.deployment === 'failed' ? 'deploy' : 'unknown';
+    return { lastPositive, firstMissing, diagnosis };
+  }
+
+  function dispatchResult(choice, name = 'dispatch-gap') {
+    const item = dispatchCases[name];
+    const evidence = dispatchEvidence(item);
+    return {
+      pass: choice === evidence.diagnosis,
+      out: evidence.diagnosis === 'dispatch'
+        ? `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. The job never reached a runner.`
+        : evidence.diagnosis === 'capacity'
+          ? `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. Dispatch succeeded; capacity did not.`
+          : evidence.diagnosis === 'deploy'
+            ? `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. The runner boundary passed.`
+            : `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. Choose a named boundary.`,
+      evidence,
+    };
+  }
+
   function result(unit, choice, transfer = false) {
     switch (unit) {
+      case 'dispatch':
+        return dispatchResult(choice, transfer ? 'capacity' : 'dispatch-gap');
       case 'ci': {
         const rows = deliveries.slice(0, transfer ? 5 : 4);
         const counts = analytics(choice, rows);
@@ -209,6 +265,6 @@ const academyChecks = (() => {
         throw new Error('Unknown exercise: ' + unit);
     }
   }
-  return { analytics, deliveries, economics, providerRows, review, packet, reconcile, biCases, biSnapshot, biEvidence, biResult, rollout, hosting, result };
+  return { analytics, deliveries, economics, providerRows, review, packet, reconcile, biCases, biSnapshot, biEvidence, biResult, rollout, hosting, dispatchCases, dispatchEvidence, dispatchResult, result };
 })();
 if (typeof module !== 'undefined') module.exports = academyChecks;

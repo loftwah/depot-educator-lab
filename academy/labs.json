@@ -60,6 +60,20 @@
     "evidence": ["evidence/enterprise-depot-trial-20261204.json","evidence/composer-build-local.json"]
   },
   {
+    "id": "dispatch-boundary",
+    "technical": "Distinguish a job that never reached a runner from a job that reached it and waited for capacity.",
+    "plain": "Do not replace a healthy runner when the job never left the queue.",
+    "prerequisites": ["A browser for the synthetic exercise", "Python 3.11+ only for the local fixture route"],
+    "commands": ["node examples/linkarooie-academy/replay.cjs dispatch"],
+    "alternative": "Open the browser exercise and read the two recorded cases. No provider account or real runner is needed.",
+    "hints": ["Name the last positive record before choosing a fix.", "A missing runner log alone does not prove where the job stopped."],
+    "expected": "Case 8842 is a dispatch gap; case 8843 reaches a runner and is a capacity wait.",
+    "recovery": "Write the boundary chain and mark the first missing record. Change only that layer.",
+    "files": ["academy/linkarooie/units.js", "academy/linkarooie/checks.js"],
+    "sources": ["https://depot.dev/docs/ci/overview", "https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows"],
+    "evidence": ["academy/linkarooie/dispatch-a-v1.mp4", "academy/linkarooie/dispatch-b-v1.mp4"]
+  },
+  {
     "id": "maestro",
     "technical": "Compare App Composer's pinned check/build against a Depot candidate before considering a Cloudflare preview.",
     "plain": "Find whether putting the same build elsewhere makes it easier to ship safely.",

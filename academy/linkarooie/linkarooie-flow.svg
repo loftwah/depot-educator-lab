@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Linkarooie event flow</title>
+  <desc id="desc">Fern receives A, A and B. Moss receives A. A tenant and event ID key stores two Fern events and one Moss event, so the report counts Fern 2 and Moss 1.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker>
+    <style>
+      .title{font:700 24px 'Source Sans 3',Arial,sans-serif;fill:#111827}.label{font:600 17px 'Source Sans 3',Arial,sans-serif;fill:#111827}.small{font:400 15px 'Source Sans 3',Arial,sans-serif;fill:#475467}.mono{font:500 15px 'IBM Plex Mono',monospace;fill:#344054}.lane{fill:#f8fafc;stroke:#d0d5dd;stroke-width:2}.node{fill:#fff;stroke:#98a2b3;stroke-width:2}.event{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.dupe{fill:#fee4e2;stroke:#d92d20;stroke-width:2;stroke-dasharray:6 5}.moss{fill:#d1fadf;stroke:#027a48;stroke-width:2}.key{fill:#fff7ed;stroke:#f79009;stroke-width:2}.route{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#arrow)}.route.moss{stroke:#027a48}.route.key{stroke:#f79009}.count{font:800 34px 'Barlow Condensed','Arial Narrow',sans-serif;fill:#111827}.tag{font:700 13px 'IBM Plex Mono',monospace;fill:#475467}.good{font:700 14px 'IBM Plex Mono',monospace;fill:#027a48}.bad{font:700 14px 'IBM Plex Mono',monospace;fill:#b42318}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="18" fill="#fff"/>
+  <text x="42" y="52" class="title">One delivery can repeat. One logical event should not.</text>
+  <text x="42" y="82" class="small">The key is the pair: tenant + event ID. The daily aggregate moves only when that pair first inserts.</text>
+  <rect class="lane" x="42" y="120" width="1116" height="126" rx="14"/>
+  <text x="64" y="156" class="tag">FERN</text>
+  <rect class="event" x="150" y="146" width="92" height="72" rx="10"/>
+  <text x="196" y="190" text-anchor="middle" class="count">A</text>
+  <rect class="dupe" x="286" y="146" width="92" height="72" rx="10"/>
+  <text x="332" y="190" text-anchor="middle" class="count">A</text>
+  <text x="332" y="214" text-anchor="middle" class="bad">RETRY</text>
+  <rect class="event" x="422" y="146" width="92" height="72" rx="10"/>
+  <text x="468" y="190" text-anchor="middle" class="count">B</text>
+  <path class="route" d="M544 182H638"/>
+  <rect class="key" x="650" y="140" width="210" height="86" rx="10"/>
+  <text x="755" y="174" text-anchor="middle" class="label">First insert wins</text>
+  <text x="755" y="201" text-anchor="middle" class="mono">(fern, A) · (fern, B)</text>
+  <path class="route" d="M872 182H948"/>
+  <rect class="node" x="960" y="140" width="174" height="86" rx="10"/>
+  <text x="1047" y="174" text-anchor="middle" class="label">Fern report</text>
+  <text x="1047" y="205" text-anchor="middle" class="count">2</text>
+  <rect class="lane" x="42" y="274" width="1116" height="126" rx="14"/>
+  <text x="64" y="310" class="tag">MOSS</text>
+  <rect class="moss" x="150" y="300" width="92" height="72" rx="10"/>
+  <text x="196" y="344" text-anchor="middle" class="count">A</text>
+  <path class="route moss" d="M254 336H638"/>
+  <rect class="key" x="650" y="294" width="210" height="86" rx="10"/>
+  <text x="755" y="328" text-anchor="middle" class="label">Separate tenant key</text>
+  <text x="755" y="355" text-anchor="middle" class="mono">(moss, A)</text>
+  <path class="route moss" d="M872 336H948"/>
+  <rect class="node" x="960" y="294" width="174" height="86" rx="10"/>
+  <text x="1047" y="328" text-anchor="middle" class="label">Moss report</text>
+  <text x="1047" y="359" text-anchor="middle" class="count">1</text>
+  <rect x="42" y="442" width="520" height="126" rx="14" fill="#fef3f2" stroke="#fda29b" stroke-width="2"/>
+  <text x="64" y="478" class="bad">APPEALING FALSE GREEN</text>
+  <text x="64" y="508" class="label">Count every delivery</text>
+  <text x="64" y="536" class="small">Fern becomes 3. The retry looks like a new visit.</text>
+  <rect x="592" y="442" width="566" height="126" rx="14" fill="#ecfdf3" stroke="#6ce9a6" stroke-width="2"/>
+  <text x="614" y="478" class="good">ACCEPTED REPAIR</text>
+  <text x="614" y="508" class="label">Count the first tenant/event insert</text>
+  <text x="614" y="536" class="small">Fern stays 2. Moss stays 1. A new C still increments Fern.</text>
+</svg>

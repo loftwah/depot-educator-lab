@@ -85,6 +85,17 @@ const arcadeCases = [
     source: ['Hathora on build history', 'https://depot.dev/customers/hathora'],
   },
   {
+    id: 'runner-boundary', title: 'The healthy runner', shelf: 'The queue',
+    question: 'The event and workflow run exist, but no job was created. The runner pool is healthy. What do you change?',
+    options: [
+      ['Replace the healthy runners first.', 'Capacity cannot repair a job that never reached it.'],
+      ['Name the missing job record before changing capacity.', 'The last positive record is the workflow run. The first missing record is the job.'],
+      ['Retry the deployment.', 'No deployment was requested yet. Retrying it does not create the missing job.'],
+    ],
+    answer: 1, hint: 'Find the first record that should exist and does not.', lesson: 'parallel',
+    source: ['Synthetic maintainer correction', 'https://github.com/loftwah/depot-educator-lab/blob/main/academy/workbench/sources/runner-boundary.md'],
+  },
+  {
     id: 'agent-green', title: 'The green badge', shelf: 'The release',
     question: 'An agent changed the working tree. Which green result would you save before merging?',
     options: [

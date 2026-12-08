@@ -68,7 +68,14 @@
       a.textContent = item.title;
       if (item === unit) a.setAttribute('aria-current', 'step');
       if (progress[item.id]?.transfer?.pass) {
-        a.append(' ✓');
+        const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        check.setAttribute('class', 'icon nav-check');
+        check.setAttribute('viewBox', '0 0 24 24');
+        check.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'm5 12 4.5 4.5L19 7');
+        check.append(path);
+        a.append(check);
         a.setAttribute('aria-label', item.title + ', completed');
       }
       li.append(a);
@@ -112,12 +119,10 @@
     prompt.value = unit.id === 'bi' ? `${unit.prompt}\n\n${evidence}` : unit.prompt;
     prompt.setSelectionRange(0, 0);
     get('copy-status').textContent = '';
-    get('event-trays').hidden = unit.id !== 'ci' || transfer;
     if (directExercise) {
       const diagram = get('diagram');
       diagram.hidden = unit.id !== 'ci' || transfer;
-      if (diagram.hidden) get('event-trays').before(get('input'));
-      else diagram.append(get('input'));
+      if (!diagram.hidden) get('input').before(diagram);
     }
     get('hint-text').textContent = unit.hint;
     get('hint').open = false;
@@ -133,6 +138,7 @@
       label.append(input, title);
       return label;
     }));
+    get('openers').hidden = unit.id !== 'dispatch';
     get('provider-ledger').hidden = unit.id !== 'provider';
     get('ledger').replaceChildren(...academyChecks.providerRows.filter(row => transfer ? +row[0] > 3 : +row[0] <= 3).map(row => {
       const tr = document.createElement('tr');
@@ -151,6 +157,9 @@
 
   function show(next, focus = false) {
     unit = next;
+    document.title = `${unit.title} · Depot Academy`;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', `${unit.title} · Depot Academy`);
     const evidence = data.units?.[unit.id] || {};
     transfer = false;
     biCase.value = '';

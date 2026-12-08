@@ -1,6 +1,6 @@
 # Facilitate The extra event
 
-[Participant course](https://maestro.loftwah.com/depot-academy/linkarooie.html#ci) · [Download and open offline](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v12/linkarooie-academy.html) · [Replay record](https://github.com/loftwah/depot-educator-lab/issues/2)
+[Participant course](https://maestro.loftwah.com/depot-academy/linkarooie#ci) · [Download and open offline](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v12/linkarooie-academy.html) · [Replay record](https://github.com/loftwah/depot-educator-lab/issues/2)
 
 Give participants the course link and the case to start with. Ask them to keep the handoff JSON and one sentence proving why they made the call. Keep this facilitator sheet out of the unaided attempt. The browser needs JavaScript. The offline HTML works without connectivity. For the fast command-line route, use Node 22+. For application proof, use a disposable Spring checkout with Git, Java 21 and Docker. The first Gradle and image fetch needs a connection.
 
@@ -27,7 +27,7 @@ Start at **Catch the duplicate**. Ask for a prediction before showing the run. T
 
 ## B · CI owner and next on-call
 
-Start at **Keep or trial the runner** and then **Find what is serving**. Accept a bounded pilot from the first packet. The second packet is a valid keep decision. If the participant reads only the fastest successful record, point to the cancelled attempt and have them tally the bill. For the delivery handoff, a direct 200 with no ready service still needs a hold. Ask a different on-call operator to read the [EKS replay](https://github.com/loftwah/devops-refresher/pull/20) and show how the service and last-good digest would prove rollback. Ask them to identify the distinct AWS Java workload before borrowing its receipts.
+Start at **Keep or trial the runner**, then **Find the failed boundary** and **Find what is serving**. Accept a bounded pilot from the first packet. The second packet is a valid keep decision. If the participant reads only the fastest successful record, point to the cancelled attempt and have them tally the bill. In the dispatch case, the event and workflow run exist but no job was created; replacing the healthy runner cannot repair that. The transfer reaches a runner and waits for capacity, which is a different diagnosis. For the delivery handoff, a direct 200 with no ready service still needs a hold. Ask a different on-call operator to read the [EKS replay](https://github.com/loftwah/devops-refresher/pull/20) and show how the service and last-good digest would prove rollback. Ask them to identify the distinct AWS Java workload before borrowing its receipts.
 
 ## C · Release reviewer, analyst and hosting owner
 
