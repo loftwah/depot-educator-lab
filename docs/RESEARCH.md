@@ -1,3 +1,5 @@
+> **Historical vendor research, not current brand/role plan (2026/12/10 AEDT UTC+11 / 2026/12/10 UTC).** The dated Depot company/job/customer/competitor analysis below remains source evidence about Depot, including uncertainties, original dates and vendor details. It is **not** the current agenda: first-party work now serves Maestro DevRel, developer entertainment, product education and independent marketing. For active work consult [Maestro programme](MAESTRO_PROGRAMME.md), [creative direction](SOFTWARE_ENTERTAINMENT.md), and [roadmap](ROADMAP.md); don't copy old role interview deliverables into Maestro without a new audience/use-case decision.
+
 # Research: the company, the role and the bets to test
 
 **TL;DR:** The public role centres on useful technical video, runnable resources and engineer-creators. Dean's thesis is to shorten the path from a written change to trusted evidence. Confirm the audience, first customer action, 30/90-day outcomes, Australia eligibility and format-specific AI rules with Depot. [Employer fit](EMPLOYER_FIT.md) turns the sources into a practical proposal; [Start here](START_HERE.md) is the short review path.
