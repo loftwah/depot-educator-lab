@@ -1,3 +1,34 @@
+# Maestro Academy and independent developer education lab
+
+> **Programme decision: 2026/12/10 AEDT (UTC+11) / 2026/12/10 UTC.** **Maestro Academy** is Maestro's first-party education arm. Dean leads **Maestro DevRel, education and marketing independently**, choosing topics, experiments, collaborations, methods and priorities. The old Depot Academy and interim Loftwah Academy names are **historical**, not the current public brand.
+
+## Current release boundary
+
+**The first Maestro Academy release is deliberately empty.** It has a branded shell and navigation, with **zero** published lessons, courses, learning paths, workshops or placeholders. Old learning artefacts stay as source/history and do not appear in build manifests, search, offline bundles or public navigation. Do not present an archived lesson link as a current working Academy destination.
+
+- [Academy source/empty-shell delivery](https://github.com/loftwah/depot-educator-lab/issues/118)
+- [Maestro host, canonical Academy route and legacy redirects](https://github.com/loftwah/app-composer/issues/2280)
+- [Shared neutral Liquid Glass palette and red/blue choice](https://github.com/loftwah/app-composer/issues/2281)
+- [Developer/prosumer audience research](https://github.com/loftwah/app-composer/issues/2282)
+- [Maestro Academy, DevRel and marketing programme](https://github.com/loftwah/app-composer/issues/2295)
+- [Working editorial/marketing charter](docs/MAESTRO_PROGRAMME.md)
+- [Current Academy public surface brief](docs/academy-surface-brief.md)
+
+**Product:** [Maestro](https://maestro.loftwah.com/) (formerly App Composer). The proposed `/maestro-academy/` route and old-path redirects are **pending deployed readback** in #2280; do not assume that route is already working.
+
+## How we work
+
+DevRel follows real engineering questions: investigate, prove, explain, record and share. Teach Cloudflare, GitHub, Depot, AWS and other tools when useful, with accurate source attribution and honest comparisons. No paid vendor or employer is the Academy's parent brand. First-party product tutorials can demonstrate Maestro's bring-your-own-agent approach and genuine Cloudflare deployments. Original articles, video and Share packages can be published independently of the **empty** Academy initial launch when authorised.
+
+Use the existing Maestro **Share + Media Studio + campaign/social workflows + Decisions/Inbox**. Keep one source revision, technical proof, media revision, creative verdict, permission state, destination and delivery/outcome receipt together. See [the production system](docs/SYSTEM.md), [editorial programme #71](https://github.com/loftwah/depot-educator-lab/issues/71) and [Maestro campaign #1770](https://github.com/loftwah/app-composer/issues/1770). This repository remains named `depot-educator-lab` for now to avoid breaking its many existing links; a rename requires dependency and redirect audit.
+
+## Historical independent Depot lab
+
+The existing Depot research, verified experiments, course drafts, film scripts, lessons and released artifacts are preserved for reuse as optional **vendor-specific technical content**, not automatically the Maestro Academy curriculum. The original README is retained verbatim below for context, including older published-route claims that are **not** the current route contract.
+
+<details>
+<summary>Previous Depot Educator Lab README — historical evidence and commands</summary>
+
 # Depot Educator Lab
 
 Let's actually use it for something. Should we try incorporating it in our project somewhere? Why shouldn't I just use GitHub Actions?
@@ -25,3 +56,5 @@ Depot came back with `12 != 20`. Put the line back. Same commit, same test, pass
 [Durable Job Lab](examples/workerd-failover/) · [Parallel steps](examples/parallel-steps/replay.sh) · [CI exercises](examples/ci-decisions/replay.py) · [Depot run receipt](evidence/parallel-steps-20261205.json)
 
 This is Dean Lofts's independent lab. AI helped edit this page.
+
+</details>
