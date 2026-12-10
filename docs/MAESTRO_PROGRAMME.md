@@ -2,6 +2,9 @@
 
 **Owner direction: 2026/12/10 AEDT (UTC+11) / 2026/12/10 UTC.** Coordination: [Maestro programme #2295](https://github.com/loftwah/app-composer/issues/2295). This document describes the programme's present direction; do not treat proposed features or campaigns as delivered.
 
+<!-- maestro-software-entertainment-primary-20261210 -->
+> **Current programme extension (2026/12/10 AEDT UTC+11 / 2026/12/10 UTC):** All Depot-first editorial, creator, education, workshop and studio plans in this repository now serve **Maestro DevRel and original software entertainment**, with Dean independently in charge. Study Fireship's compressed technical storytelling, Monstercat's professional original audio/motion craft, ThePrimeagen's genuine code/live energy and Theo's opinionated product/ecosystem context; do not imitate their distinctive voices, branding or scripts. See the [complete creative direction](SOFTWARE_ENTERTAINMENT.md), [current roadmap](ROADMAP.md) and [first delivered show pilot #2296](https://github.com/loftwah/app-composer/issues/2296). The former Depot employer plan is historical research only; original factual evidence remains accurate. **Initial Maestro Academy is empty**. Standalone DevRel entertainment can ship now through authorised existing Maestro/Share paths.
+
 ## Ownership and intent
 
 Dean runs **developer relations, education and marketing for Maestro independently** and decides what to investigate, teach, create, publish or collaborate on. Maestro is the platform; Maestro Academy is its education arm; Share/Media Studio handle assets and distribution. Depot and other vendors may appear in factual tutorials, technical comparisons and integrations, without implied employment or endorsement.

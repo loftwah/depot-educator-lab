@@ -11,7 +11,7 @@
 - [Shared neutral Liquid Glass palette and red/blue choice](https://github.com/loftwah/app-composer/issues/2281)
 - [Developer/prosumer audience research](https://github.com/loftwah/app-composer/issues/2282)
 - [Maestro Academy, DevRel and marketing programme](https://github.com/loftwah/app-composer/issues/2295)
-- [Working editorial/marketing charter](docs/MAESTRO_PROGRAMME.md)
+- [Working editorial/marketing charter](docs/MAESTRO_PROGRAMME.md) · [Software entertainment creative direction](docs/SOFTWARE_ENTERTAINMENT.md) · [Current Maestro roadmap](docs/ROADMAP.md) · [First show pilot](https://github.com/loftwah/app-composer/issues/2296)
 - [Current Academy public surface brief](docs/academy-surface-brief.md)
 
 **Product:** [Maestro](https://maestro.loftwah.com/) (formerly App Composer). The proposed `/maestro-academy/` route and old-path redirects are **pending deployed readback** in #2280; do not assume that route is already working.
