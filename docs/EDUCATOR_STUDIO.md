@@ -1,3 +1,16 @@
+# Maestro DevRel and software entertainment studio — working direction
+
+**Current owner direction: 2026/12/10 AEDT UTC+11 / 2026/12/10 UTC.** The former Depot educator studio proposal below is **historical**. The production and education stack is now first-party to **Maestro**, run independently by Dean/Loftwah. Reuse the existing [Media Studio](https://github.com/loftwah/composer-media-studio), [Share](https://github.com/loftwah/app-composer/issues/477), [Decisions](https://github.com/loftwah/app-composer/issues/1432), existing direct social connector/workflows, Asset Hunter and Build Desk. There is no reason to invent a company-owned Depot Studio, separate content CMS, extra scheduler or employer approval gate.
+
+Maestro's show is part journalism, part live software engineering, part audiovisual entertainment and part usable product experiment. The media/host personality is authentic and the technical receipts are genuine. For the creative reference mix and concrete acceptance requirements, see [Software Entertainment](SOFTWARE_ENTERTAINMENT.md), [programme](MAESTRO_PROGRAMME.md), [current roadmap](ROADMAP.md) and [first delivery #2296](https://github.com/loftwah/app-composer/issues/2296). Future learning releases go into Maestro Academy only after explicit course decisions; the initial public Academy remains empty.
+
+**Working goal:** pick one real developer task or interesting engineering question, record what genuinely happens, create something entertaining with original music and visual craft, give a useful next action, distribute through existing Maestro channels and observe whether anyone builds, learns or returns. Keep negative results, rights and precise versioned review feedback. Technical, craft, audience and product success must stay separate.
+
+---
+
+<details>
+<summary>Original Depot educator studio proposal (archived for research/transfer ideas)</summary>
+
 # The Depot educator studio — a proposed direction
 
 **TL;DR:** I would use a small work operating system to make my goals, evidence, reviews and blockers easy to find, while delivering useful education in Depot’s existing tools. Approved AI and automation can do repeatable production work under my ownership. Broader studio adoption earns a separate investment decision from observed time saved and better delivery.
@@ -145,3 +158,5 @@ During the first month, I would propose a small protected tooling allowance, for
 Use the [three scorecards](MEASUREMENT.md): technical result, learning/usefulness and production effort. Retention through the actual proof, successful independent replay, the agreed first product action and eligible repeat use are useful signals. Track engineer minutes, total production time, review latency, corrections and stale claims separately. A low-volume result stays uncertain; an attributed link click is not proof that content caused adoption.
 
 **Call to action:** agree the first lesson, the first customer action and the permitted tooling investment. Then run one complete loop and choose the next capability from the observed friction. Confidence: **90%** in this staged design as a sensible approach; the value of a full studio is unproven until it improves real work.
+
+</details>
