@@ -6,6 +6,8 @@
 
 **The first Maestro Academy release is deliberately empty.** It has a branded shell and navigation, with **zero** published lessons, courses, learning paths, workshops or placeholders. Old learning artefacts stay as source/history and do not appear in build manifests, search, offline bundles or public navigation. Do not present an archived lesson link as a current working Academy destination.
 
+Build the current public shell with `make academy-public`. The ZIP contains the rendered page, its stylesheet and the zero-item publication manifest.
+
 - [Academy source/empty-shell delivery](https://github.com/loftwah/depot-educator-lab/issues/118)
 - [Maestro host, canonical Academy route and legacy redirects](https://github.com/loftwah/app-composer/issues/2280)
 - [Shared neutral Liquid Glass palette and red/blue choice](https://github.com/loftwah/app-composer/issues/2281)

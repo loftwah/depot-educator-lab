@@ -2,7 +2,7 @@ PYTHON ?= python3
 RECEIPT ?= evidence/local-starter/receipt.json
 BENCHMARK_CSV ?= examples/enterprise-delivery/benchmark-synthetic.csv
 
-.PHONY: check proof verify-receipt manifest blind-review job enterprise enterprise-benchmark docker-cache help
+.PHONY: academy-public check proof verify-receipt manifest blind-review job enterprise enterprise-benchmark docker-cache help
 help:
 	@$(PYTHON) -c 'print("make check | proof | job | enterprise | enterprise-benchmark BENCHMARK_CSV=path | verify-receipt RECEIPT=path | manifest | blind-review | docker-cache")'
 check:
@@ -25,3 +25,7 @@ blind-review:
 	$(PYTHON) scripts/blind_review.py templates/blind-review.json
 docker-cache:
 	$(PYTHON) examples/docker-cache/replay.py
+
+ACADEMY_EXPORT ?= maestro-academy.zip
+academy-public:
+	$(PYTHON) -B scripts/export_maestro_academy.py "$(ACADEMY_EXPORT)"
