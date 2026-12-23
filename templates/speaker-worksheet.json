@@ -1,0 +1,99 @@
+{
+  "call": "gdg",
+  "revision": 1,
+  "title": "",
+  "summary": "",
+  "abstract": "",
+  "outline": "",
+  "takeaways": "",
+  "story": "",
+  "bio": "",
+  "affiliation": false,
+  "funding": false,
+  "privacy": false,
+  "policy": false,
+  "rights": false,
+  "authorship": false,
+  "provenance": {
+    "title": {
+      "author": null,
+      "origin": null,
+      "reviewed": null,
+      "approved_revision": null,
+      "destination": null,
+      "scope": null
+    },
+    "summary": {
+      "author": null,
+      "origin": null,
+      "reviewed": null,
+      "approved_revision": null,
+      "destination": null,
+      "scope": null
+    },
+    "abstract": {
+      "author": null,
+      "origin": null,
+      "reviewed": null,
+      "approved_revision": null,
+      "destination": null,
+      "scope": null
+    },
+    "outline": {
+      "author": null,
+      "origin": null,
+      "reviewed": null,
+      "approved_revision": null,
+      "destination": null,
+      "scope": null
+    },
+    "takeaways": {
+      "author": null,
+      "origin": null,
+      "reviewed": null,
+      "approved_revision": null,
+      "destination": null,
+      "scope": null
+    },
+    "story": {
+      "author": null,
+      "origin": null,
+      "reviewed": null,
+      "approved_revision": null,
+      "destination": null,
+      "scope": null
+    },
+    "bio": {
+      "author": null,
+      "origin": null,
+      "reviewed": null,
+      "approved_revision": null,
+      "destination": null,
+      "scope": null
+    }
+  },
+  "variants": {
+    "alternate_titles": [],
+    "word_limits": [],
+    "duration_minutes": null
+  },
+  "context": {
+    "audience": null,
+    "level": null,
+    "requirements": [],
+    "track": null,
+    "language": null,
+    "format": null,
+    "co_speaker_consent": null
+  },
+  "evidence": {
+    "source": null,
+    "demo": null,
+    "baseline": null,
+    "measurement": null,
+    "recordings": [],
+    "permissions": []
+  },
+  "reviewer_notes": null,
+  "history": []
+}
