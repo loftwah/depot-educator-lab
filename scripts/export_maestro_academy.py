@@ -10,12 +10,12 @@ MANIFEST = {
     "name": "Maestro Academy",
     "path": "/maestro-academy/",
     "items": [],
-    "files": ["academy.css", "index.html", "publication.json"],
+    "files": ["academy.css", "index.html", "material.js", "publication.json"],
 }
 
 
 def export(destination: Path) -> None:
-    files = {name: (SHELL / name).read_bytes() for name in ("academy.css", "index.html")}
+    files = {name: (SHELL / name).read_bytes() for name in MANIFEST["files"] if name != "publication.json"}
     files["publication.json"] = (json.dumps(MANIFEST, indent=2) + "\n").encode()
     with zipfile.ZipFile(destination, "w") as package:
         for name in sorted(files):
