@@ -4,7 +4,7 @@ BENCHMARK_CSV ?= examples/enterprise-delivery/benchmark-synthetic.csv
 
 .PHONY: academy-public check proof verify-receipt manifest blind-review job enterprise enterprise-benchmark docker-cache help
 help:
-	@$(PYTHON) -c 'print("make check | proof | job | enterprise | enterprise-benchmark BENCHMARK_CSV=path | verify-receipt RECEIPT=path | manifest | blind-review | docker-cache | checkpoint-replay")'
+	@$(PYTHON) -c 'print("make check | proof | job | enterprise | enterprise-benchmark BENCHMARK_CSV=path | verify-receipt RECEIPT=path | manifest | blind-review | docker-cache | checkpoint-replay | cache-replay")'
 check:
 	$(PYTHON) -B -m unittest discover -s tests -v
 	$(PYTHON) scripts/manifest.py validate templates/episode-manifest.json
@@ -33,3 +33,7 @@ academy-public:
 .PHONY: checkpoint-replay
 checkpoint-replay:
 	$(PYTHON) -B examples/workerd-failover/cli/replay.py
+
+.PHONY: cache-replay
+cache-replay:
+	$(PYTHON) -B examples/task-cache/replay.py $(if $(SECOND_NODE),--second-node "$(SECOND_NODE)")
