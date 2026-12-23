@@ -152,3 +152,25 @@ test('each vanished-log call shows the consequence of the selected action', () =
   match(shown.results[1], /title and time saved\nOriginal build ID unidentified/);
   match(shown.results[2], /replacement build started\nb-0042 still unresolved/);
 });
+
+test('an assigned job does not need a spare runner to report a failed deployment', () => {
+  const failed = {...checks.dispatchCases['deploy-fail'], availableRunners: 0};
+  deepEqual(checks.dispatchEvidence(failed), {
+    diagnosis: 'deploy', lastPositive: 'job 2211 assigned to runner-7', firstMissing: 'deployment result',
+  });
+  equal(checks.dispatchEvidence({...failed, deployment: 'complete'}).diagnosis, 'unknown');
+  const waiting = {id: '2212', status: 'queued', runner: null};
+  deepEqual(checks.dispatchEvidence({...failed, jobs: [...failed.jobs, waiting]}), {
+    diagnosis: 'capacity', lastPositive: 'job 2212 created', firstMissing: 'available runner',
+  });
+  match(checks.dispatchResult('dispatch', 'event-gap').out, /No event/);
+  equal(checks.dispatchEvidence({...failed, workflowRun: null}).firstMissing, 'workflow run');
+});
+
+test('the queued job in the exercise has no assigned runner', () => {
+  const unit = require('../academy/linkarooie/units.js').find(item => item.id === 'dispatch');
+  const {jobs: [job]} = checks.dispatchCases.capacity;
+  equal(job.runner, null);
+  equal(unit.transferInput.includes('#' + job.id), true);
+  equal(/assigned to|reaches a runner/.test(unit.transferInput + unit.expect), false);
+});
