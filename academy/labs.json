@@ -6,8 +6,7 @@
     "prerequisites": ["Git and Python 3.11+ with Australia/Melbourne timezone data", "An ordinary disposable checkout; Make is optional"],
     "commands": [
       "proof_dir=$(mktemp -d \"${TMPDIR:-/tmp}/depot-academy.XXXXXXXX\") &&",
-      "python3 scripts/proof.py run --output \"$proof_dir/run\" &&",
-      "python3 scripts/proof.py verify \"$proof_dir/run/receipt.json\""
+      "python3 scripts/proof.py run --output \"$proof_dir/run\""
     ],
     "alternative": "Read the retained receipt and logs if you cannot run Python. An agent can explain them without a Depot account.",
     "hints": ["Check python3 --version before running.", "Compare the execution time with the elapsed time in docs/P0_PROOF.md."],
@@ -63,7 +62,7 @@
     "id": "dispatch-boundary",
     "technical": "Distinguish a missing job from a job waiting for capacity.",
     "plain": "Do not replace a healthy runner when the job never left the queue.",
-    "prerequisites": ["A browser for the synthetic exercise", "Python 3.11+ only for the local fixture route"],
+    "prerequisites": ["A browser for the synthetic exercise", "Node.js for the local fixture route"],
     "commands": ["node examples/linkarooie-academy/replay.cjs dispatch"],
     "alternative": "Open the browser exercise and read the two recorded cases. No provider account or real runner is needed.",
     "hints": ["Name the last positive record before choosing a fix.", "A missing runner log alone does not prove where the job stopped."],
