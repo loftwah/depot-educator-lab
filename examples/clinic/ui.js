@@ -13,6 +13,7 @@ const blank = () => ({
   revision: clinic.revision,
   lesson: "source",
   answers: {},
+  drafts: {},
   events: [],
 });
 let state = blank(),
@@ -32,10 +33,14 @@ function parse(raw) {
     throw Error();
   const next = blank();
   next.lesson = v.lesson;
-  for (const [k, a] of Object.entries(v.answers)) {
-    if (!Object.hasOwn(titles, k) || typeof a !== "string" || a.length > 600)
-      throw Error();
-    next.answers[k] = a;
+  for (const key of ["answers", "drafts"]) {
+    const notes = key === "drafts" && !Object.hasOwn(v, key) ? {} : v[key];
+    if (!notes || typeof notes !== "object" || Array.isArray(notes)) throw Error();
+    for (const [k, a] of Object.entries(notes)) {
+      if (!Object.hasOwn(titles, k) || typeof a !== "string" || a.length > 600)
+        throw Error();
+      next[key][k] = a;
+    }
   }
   for (const e of v.events) {
     if (
@@ -101,7 +106,8 @@ function render() {
   el("case").value = state.lesson;
   el("question").textContent = clinic.cases[state.lesson].question;
   el("prediction").value = state.answers[state.lesson] || "";
-  el("correction").value = "";
+  el("correction").value = state.drafts[state.lesson] || "";
+  el("notice").textContent = "";
   el("links").replaceChildren();
   el("reply").replaceWith(direct.cloneNode(true));
   el("inspect").hidden = state.lesson !== "source";
@@ -147,6 +153,8 @@ el("file").onchange = async (e) => {
   const token = ++selection,
     file = e.target.files[0];
   digest = undefined;
+  el("links").replaceChildren();
+  el("reply").textContent = "Check the selected file before requesting a patch.";
   el("match").textContent = "Checking…";
   try {
     if (!file || file.size > 65536) throw Error();
@@ -194,9 +202,15 @@ for (const b of document.querySelectorAll("[data-step]"))
     );
     eventLog(step, r.text, Math.round(performance.now() - start));
   };
+el("correction").oninput = (e) => {
+  state.drafts[state.lesson] = e.target.value;
+  el("notice").textContent = "";
+  persist();
+};
 el("record").onclick = () => {
   const note = el("correction").value.trim();
   if (!note) return;
+  delete state.drafts[state.lesson];
   eventLog("result", note);
   el("correction").value = "";
   el("notice").textContent = "Recorded in this session.";
