@@ -27,3 +27,20 @@ The direct replay needed no hints. A separate scripted pass took one hint and on
 **For the developer** · Keep the lockfile in the dependency layer. Copy application code after installation. The replay removes its temporary builder on exit. If Docker is unavailable, compare the two files and mark execution pending. Tested with Python 3.13.14 for the package checks, Docker 29.8.2, Buildx 0.37.2 and Node 22.23.4.
 
 > Read the two Dockerfiles under examples/docker-cache. Ask which change will invalidate the install. Point to the line that explains it. Give me the local replay command, leave my files untouched and wait for my result.
+
+## When a replay fails
+
+Keep the original wording and evidence in the approved workspace. From the repository root, use Python 3.11 or newer. This example uses fictional feedback.
+
+```sh
+python3 scripts/learning.py add <<'JSON'
+{"thread":"transfer","owner":"Lab maintainer","wording":"Where did my note go?","evidence":"private capture 1","revision":"7fd30be","task":"Change cases before recording","help":"none","outcome":"failed","decision":"correct","reason":"The note disappeared."}
+JSON
+python3 scripts/learning.py review transfer
+```
+
+Use the same local thread key for each attempt. Record who owns the next check, the exact revision, what assistance was used and a pointer to the result. Send the corrected exercise back in the original conversation. Ask another person or agent to repeat the same steps and say which did the work. Append that result with its own evidence. Use `inconclusive` for missing evidence and `defer` or `stop` when another attempt cannot settle the question. A successful replay can support `keep`. It says nothing about other learners.
+
+The inbox shows what to investigate next. Review compares each saved dependency with the checkout, including missing files. A changed Dockerfile flags the affected exercise for review. It cannot invalidate a claim on its own. Compare attempts only on the same task and setup. Preserve assistance and missing observations. See [Measurement](../../docs/MEASUREMENT.md).
+
+`decision` prepares a Decisions brief for local review. It deliberately omits free text, identities, evidence and thread keys. No brief is sent. Keep private notes out of public search, exports for publication, analytics and team reports. These records live in a separate table in the ignored local editorial database. Only collect material approved for that location. Redirect `review` to a private file for a full export. Keep it only through the correction review, then run `python3 scripts/learning.py forget transfer` and remove any exported copies in their own workspaces. There is no automatic expiry. Do not use the ledger to rank people.
