@@ -157,13 +157,24 @@
         background: #eff3ff;
       }
     }
+    #replay { background: #152540; color: white; border-top: 5px solid #7df0ca; }
+    #replay summary, #beat { color: #7df0ca; font-weight: 750; }
+    #copy { min-height: 7em; color: #fff; background: #0e1426; }
+    #caption { min-height: 5em; }
+    #replay button { color: #101327; background: #edf1ff; min-height: 44px; }
+    #replay button:disabled { opacity: .58; }
+    #replay button:focus-visible { outline-color: #7df0ca; }
+    #replay details { background: transparent; padding: 0; }
+    #replay[hidden] { display: none; }
+    #resultLink { display: inline-block; padding: 12px 0; }
   </style>
   <main>
     <header>
       <small>MAESTRO / BUILD CLINIC</small>
       <h1>Where did the cache go?</h1>
       <p>
-        One line in a Ruby app changed. Why did Docker install every gem again?
+        Try a build problem offline. No account needed. Pick Worker hosting
+        if you want to know who serves the app after the build.
       </p>
     </header>
     <div class="grid">
@@ -182,6 +193,17 @@
       </section>
       <section>
         <h2>Check your reasoning</h2>
+        <details id="replay">
+          <summary>Watch the app edit with captions</summary>
+          <p>Silent reconstruction of a local run. Make your prediction first.</p>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="beat"></p><pre id="copy"></pre><p id="caption"></p>
+          </div>
+          <button id="advance">Play</button>
+          <button id="prior">Back</button>
+          <button id="next">Next</button>
+          <details><summary>Read the transcript</summary><div id="transcript"></div></details>
+        </details>
         <button data-step="hint">Hint</button>
         <button data-step="explain" class="primary">Explain</button>
         <button data-step="pack">Teach my agent</button>
@@ -191,6 +213,7 @@
           first run downloads public images.
         </p>
         <div id="links"></div>
+        <a id="resultLink" href="#work">Record what happened →</a>
         <div id="inspect">
           <label for="file">Compare a Dockerfile</label>
           <p>
@@ -203,14 +226,15 @@
         </div>
       </section>
     </div>
-    <details>
+    <details id="work">
       <summary>Keep your reasoning or correct a suggestion</summary>
       <p>
         Nothing here runs a command or changes your project. Check your output
         first.
       </p>
-      <label for="correction">What did the replay show?</label
+      <label for="correction">What happened and why?</label
       ><textarea id="correction" maxlength="600" rows="3"></textarea>
+      <p>Include your prediction, what you ran and what changed. Mark a walkthrough as untested if you only read the code.</p>
       <button id="record">Record result</button>
       <button id="export">Download session</button>
       <p>
@@ -238,7 +262,13 @@
       </div>
       <p><a href="workshop.html">Run a paired replay</a></p>
     </details>
+    <footer>
+      <p>Fixture <a href="https://github.com/loftwah/depot-educator-lab/tree/ea60cd53fd197a4c3eb822afe8f5d14baa460b34/examples/docker-cache">ea60cd5</a> · Clinic 2</p>
+      <p>Tested with Docker 29.8.2 and Python 3.13.14. A cached local build tells you nothing about live traffic.
+      <a href="https://github.com/loftwah/depot-educator-lab/issues/32">Report a correction</a> without private notes.</p>
+    </footer>
   </main>
   <script src="lesson.js"></script>
   <script src="ui.js"></script>
+  <script src="replay.js"></script>
 </html>

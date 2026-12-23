@@ -11,6 +11,7 @@ for (const [value, label] of Object.entries(titles))
   el("case").add(new Option(label, value));
 const blank = () => ({
   revision: clinic.revision,
+  edition: 2,
   lesson: "source",
   answers: {},
   drafts: {},
@@ -24,6 +25,7 @@ function parse(raw) {
   const v = JSON.parse(raw);
   if (
     v.revision !== clinic.revision ||
+    (v.edition !== undefined && v.edition !== 2) ||
     !Object.hasOwn(titles, v.lesson) ||
     typeof v.lesson !== "string" ||
     !Array.isArray(v.events) ||
@@ -49,6 +51,8 @@ function parse(raw) {
       !["hint", "explain", "pack", "proposal", "result"].includes(e.step) ||
       typeof e.note !== "string" ||
       e.note.length > 600 ||
+      (e.prediction !== undefined &&
+        (typeof e.prediction !== "string" || e.prediction.length > 600)) ||
       !Number.isFinite(e.ms)
     )
       throw Error();
@@ -56,6 +60,8 @@ function parse(raw) {
       lesson: e.lesson,
       step: e.step,
       note: e.note,
+      ...(e.step === "result" && e.prediction !== undefined
+        ? { prediction: e.prediction } : {}),
       ms: e.ms,
       cost: 0,
     });
@@ -76,7 +82,8 @@ function persist() {
 }
 function eventLog(step, note, ms = 0) {
   closeCard();
-  state.events.push({ lesson: state.lesson, step, note, ms, cost: 0 });
+  const prediction = step === "result" ? { prediction: el("prediction").value } : {};
+  state.events.push({ lesson: state.lesson, step, note, ms, cost: 0, ...prediction });
   if (state.events.length > 100) state.events.shift();
   historyList();
   persist();
@@ -90,6 +97,7 @@ function historyList() {
         " · " +
         e.step +
         " · " +
+        (e.prediction ? "Predicted “" + e.prediction + "” · " : "") +
         e.note +
         " (" +
         e.ms +
@@ -109,9 +117,12 @@ function render() {
   el("question").textContent = clinic.cases[state.lesson].question;
   el("prediction").value = state.answers[state.lesson] || "";
   el("correction").value = state.drafts[state.lesson] || "";
+  if (el("correction").value) el("work").open = true;
   el("notice").textContent = "";
   el("links").replaceChildren();
   el("reply").replaceWith(direct.cloneNode(true));
+  el("replay").open = false;
+  el("replay").hidden = state.lesson !== "source";
   el("inspect").hidden = state.lesson !== "source";
   const code = {
     source:
@@ -210,6 +221,11 @@ el("correction").oninput = (e) => {
   el("notice").textContent = "";
   persist();
 };
+el("resultLink").onclick = (event) => {
+  event.preventDefault();
+  el("work").open = true;
+  el("correction").focus();
+};
 el("record").onclick = () => {
   const note = el("correction").value.trim();
   if (!note) return;
@@ -268,7 +284,7 @@ el("open").onchange = async (e) => {
   const file = e.target.files[0];
   e.target.value = "";
   try {
-    if (!file || file.size > 512000) throw Error();
+    if (!file || file.size > 850000) throw Error();
     const next = parse(await file.text());
     if (
       !confirm(
