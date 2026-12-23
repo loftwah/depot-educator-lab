@@ -174,3 +174,67 @@ test('the queued job in the exercise has no assigned runner', () => {
   equal(unit.transferInput.includes('#' + job.id), true);
   equal(/assigned to|reaches a runner/.test(unit.transferInput + unit.expect), false);
 });
+
+const room = require('../examples/linkarooie-academy/controls.cjs');
+
+test('a stale gate and the prior approval both block a green build', () => {
+  const incident = room.exercise('incident');
+  const receipt = room.rehearse(incident);
+  equal(receipt.decision, 'hold');
+  equal(receipt.suitePassed, true);
+  equal(receipt.holds.length, 2);
+  incident.sonar.revision = incident.build.revision;
+  equal(room.rehearse(incident).decision, 'hold');
+  incident.change.digest = incident.build.digest;
+  const accepted = room.rehearse(incident);
+  equal(accepted.decision, 'release');
+  equal(accepted.simulatedPromotion, incident.candidate.digest);
+  equal(accepted.simulatedRecovery, incident.lastGood.digest);
+  match(accepted.advisory, /Cloud security/);
+  deepEqual(accepted, room.rehearse(room.exercise('rechecked')));
+});
+
+test('a new candidate requires an entitled person as well as a valid workload', () => {
+  const p = room.exercise('transfer');
+  equal(room.rehearse(p).decision, 'hold');
+  p.directory.entitlement = 'change-manager';
+  const accepted = room.rehearse(p);
+  equal(accepted.decision, 'release');
+  equal(accepted.simulatedRecovery, checks.packet.candidate.digest);
+  p.identity.token = p.change.comment = p.recovery.note = 'private-canary';
+  equal(JSON.stringify(room.rehearse(p)).includes('private-canary'), false);
+});
+
+test('each mandatory gate can independently stop the release and name the next action', () => {
+  for (const [field, value, reason] of [
+    ['change.approved', 'false', /approval/],
+    ['build.passed', 'false', /required check/],
+    ['change.expires', '2026-13-45', /approval/],
+    ['change.expires', '2026-12-06', /approval/],
+    ['change.approver', 'dev', /independent/],
+    ['snyk.status', 'unavailable', /dependency/],
+    ['snyk.expires', '2026-12-06', /expired/],
+    ['snyk.scope.package', 'other', /scope/],
+    ['wiz.resource', 'other', /report reader/],
+    ['wiz.status', 'block', /exposure/],
+    ['identity.expires', '2026-12-06', /identity/],
+    ['identity.claims.audience', 'another', /Vault/],
+    ['identity.vaultRole', 'viewer', /Vault/],
+    ['registry.digest', checks.packet.lastGood.digest, /registry/],
+    ['change.rollback', checks.packet.build.digest, /rollback/],
+    ['service.ready', 'false', /service/],
+    ['recovery.digest', checks.packet.build.digest, /recovery/],
+  ]) {
+    const p = room.exercise('rechecked');
+    const path = field.split('.');
+    const key = path.pop();
+    path.reduce((obj, name) => obj[name], p)[key] = value;
+    const receipt = room.rehearse(p);
+    equal(receipt.decision, 'hold', field);
+    match(receipt.holds.join(' '), reason, field);
+  }
+  const p = room.exercise('rechecked');
+  for (const k of ['candidate', 'identity', 'change', 'wiz']) p[k].environment = 'production';
+  p.snyk.scope.environment = 'production';
+  match(checks.review(p), /staging/);
+});
