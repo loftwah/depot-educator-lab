@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "reviewed": "2026-12-23",
+  "fixture": "0fdd44751717331249350ee812b80d5e7f6565e7",
+  "records": {
+    "ci": {
+      "topic": "A duplicate click and a missing customer",
+      "check": "ci logical",
+      "result": "Fern: 2 (expected 2) · Moss: 1 (expected 1)",
+      "author": null
+    },
+    "provider": {
+      "topic": "How much does a shorter queue cost?",
+      "check": "provider pilot",
+      "result": "10 min / US$2.00 → 7.5 min / US$2.10. Decision: pilot.",
+      "author": null
+    },
+    "bi": {
+      "topic": "Two clicks in the ledger, three in the report",
+      "check": "bi grain",
+      "result": "Reconcile at tenant and event ID grain.",
+      "author": null
+    }
+  },
+  "cutsMinutes": {
+    "5": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "10": [
+      1,
+      2,
+      3,
+      2,
+      2
+    ],
+    "30": [
+      3,
+      6,
+      9,
+      7,
+      5
+    ],
+    "45": [
+      4,
+      10,
+      12,
+      11,
+      8
+    ]
+  },
+  "beats": [
+    "predict",
+    "count every delivery",
+    "check both tenants",
+    "change the input",
+    "questions"
+  ],
+  "calls": {
+    "remote": {
+      "source": "https://cfp.ninja/e/conf42-softwarefactory-2027",
+      "fit": "Software delivery practitioners",
+      "format": "online",
+      "topic": "ci",
+      "cut": null,
+      "slots": [],
+      "deadline": "2027-01-21T23:59:00+00:00",
+      "extra": [
+        "login to inspect fields",
+        "recording and reuse",
+        "confirm format"
+      ],
+      "limits": {},
+      "firstPageOnly": true
+    },
+    "gdg": {
+      "source": "https://docs.google.com/forms/d/e/1FAIpQLSdGipvclOWZtegDeqvVxf1f44oZkdjKywkHjftDVP8oJnrsig/viewform",
+      "fit": "Melbourne developers, in person",
+      "topic": "ci",
+      "cut": 10,
+      "slots": [
+        10,
+        30
+      ],
+      "deadline": null,
+      "extra": [
+        "contact",
+        "travel",
+        "availability",
+        "assistance",
+        "mentoring",
+        "questions"
+      ],
+      "limits": {},
+      "firstPageOnly": true,
+      "format": "in person"
+    },
+    "data": {
+      "source": "https://sessionize.com/melbourne-data-saturday-2027/",
+      "fit": "Melbourne data practitioners, in person",
+      "topic": "bi",
+      "cut": null,
+      "slots": [],
+      "deadline": "2027-01-30T12:00:00+11:00",
+      "extra": [
+        "session format",
+        "login to inspect fields"
+      ],
+      "limits": {},
+      "firstPageOnly": true,
+      "format": "in person"
+    },
+    "cloud": {
+      "source": "https://sessionize.com/cloud-native-melbourne/",
+      "fit": "Melbourne platform teams, in person",
+      "topic": "provider",
+      "cut": null,
+      "slots": [
+        5,
+        10,
+        30
+      ],
+      "deadline": "2027-11-09T23:59:00+11:00",
+      "extra": [
+        "production evidence",
+        "login to inspect fields",
+        "confirm conflicting dates"
+      ],
+      "limits": {},
+      "firstPageOnly": true,
+      "format": "in person"
+    }
+  }
+}

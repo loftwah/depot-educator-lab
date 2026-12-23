@@ -14,6 +14,7 @@ Build the current public shell with `make academy-public`. The ZIP contains the 
 - [Developer/prosumer audience research](https://github.com/loftwah/app-composer/issues/2282)
 - [Maestro Academy, DevRel and marketing programme](https://github.com/loftwah/app-composer/issues/2295)
 - [Working editorial/marketing charter](docs/MAESTRO_PROGRAMME.md) · [Software entertainment creative direction](docs/SOFTWARE_ENTERTAINMENT.md) · [Current Maestro roadmap](docs/ROADMAP.md) · [First show pilot](https://github.com/loftwah/app-composer/issues/2296)
+- [Prepare a technical talk and check an organiser form](docs/CFP_AND_SPEAKING_PLAYBOOK.md) · [Offline classroom exercise](docs/speaker-exercise.md)
 - [Current Academy public surface brief](docs/academy-surface-brief.md)
 
 **Product:** [Maestro](https://maestro.loftwah.com/) (formerly App Composer). The proposed `/maestro-academy/` route and old-path redirects are **pending deployed readback** in #2280; do not assume that route is already working.
@@ -45,7 +46,7 @@ I want to think of some way more realistic use cases and what their actual custo
 
 The flagship investigation is [Your CI pipeline is part of your production infrastructure](https://composer.loftwah.com/articles/ci-production-infrastructure), with the [primary-source evidence pack](evidence/github-actions-reliability-20261208/README.md), a 56-second captioned briefing and a playable continuity lab.
 
-[Open The extra event](https://maestro.loftwah.com/depot-academy/linkarooie) · [Facilitate a workshop](docs/LINKAROOIE_WORKSHOPS.md) · [Review the Academy evidence](docs/LINKAROOIE_ACADEMY.md) · [Patch lab](https://maestro.loftwah.com/depot-academy/workbench#project/repair)
+[Download The extra event](https://github.com/loftwah/depot-educator-lab/releases/download/linkarooie-academy-v12/linkarooie-academy.html) · [Facilitate a workshop](docs/LINKAROOIE_WORKSHOPS.md) · [Review the Academy evidence](docs/LINKAROOIE_ACADEMY.md) · [Patch lab source](academy/workbench)
 
 From a checkout, build the offline workbench with `python3 scripts/export_workbench.py depot-academy.html` and the Linkarooie lesson with `python3 scripts/export_linkarooie.py linkarooie-academy.html`.
 
