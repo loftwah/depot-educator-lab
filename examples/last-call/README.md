@@ -28,3 +28,5 @@ These checks include deliberate delays. Queue starts at local dispatch. Setup co
 With Vitest 5.1.2 already installed, set VITEST to its absolute executable path and run `sh examples/last-call/vitest.sh`. That separate check uses two native shards, compares the complete name set and omits the delays.
 
 **Agent prompt** · Run the local comparison above. Name the failed check, verify every report arrived and show me which passing plan meets the deadline with the fewest jobs. Compare its summed time with the fastest plan. Keep the original reports. Do not use hosted compute.
+
+[Try the next shift](SHIFT.md) when the original repository disappears.
