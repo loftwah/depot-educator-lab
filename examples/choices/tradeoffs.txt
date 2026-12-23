@@ -1,0 +1,40 @@
+A real baseline / Setup varies | Teachable first step / No existing timing | A buyer's view / Misses daily friction
+Easy to repeat / No deployment yet | Visible time saving / Needs a representative build | Shows ownership / Too many moving parts
+Clear failure / Cache warmth can mislead | Real release path / Needs a safe boundary | Useful continuity / Requires a second session
+Recognisable symptom / Requires precise wording | Tangible outcome / Can hide the problem | Familiar to existing users / Assumes a vendor choice
+Quick return / Limited depth | More diagnosis / More time | Peer help / Scheduling cost
+Evidence of reasoning / Needs review | Easy to complete / Can be copied | Tests transfer / May discourage beginners
+Immediate practice / Maintains two artefacts | Easy to skim / Cannot show execution alone | Direct observation / Limited availability
+Clear intent / Self-report can mislead | Evidence of skill / Slows entry | Little typing / Needs data and consent
+Try it first / Local progress can disappear | Reliable identity / Extra friction | Controlled access / Smaller sample
+No central bill / Local setup varies | Common environment / Spend and quotas | Fits team policies / Needs procurement
+Fast choice / Evidence can be missed | Full context / Longer read | Direct comparison / Harder on phones
+Broad search / High review cost | Quick comparison / Fewer surprises | Depth / Early commitment
+Fast story with proof / Two cuts to maintain | Preserves sequence / Slow to scan | Searchable / Timing is harder to convey
+Focus on code / Needs approved voice | Firsthand context / Guest availability | Strong presence / More shooting time
+Protects speech / Needs an original mix | Clear instructions / Less identity | Memorable sound / Can mask detail
+Musical hook / Lyric approval pending | A decision with stakes / Needs an accurate fixture | Clear origin story / Needs rights review
+Keeps the core small / Uneven coverage | Consistency / Unused assets | Focus / Limited accessibility
+Controlled review / Slower reach | Broad reach / Errors at scale | Local knowledge / Needs moderation
+Follows need / Irregular schedule | Predictable / Can force filler | Coherent arc / Delayed corrections
+A stable destination / Needs a channel | Easy updates / Less visual | Fast discovery / Weak context
+Comparable results / Extra review | Narrow scope / Misses technical errors | No setup / Hard to scale
+Separates claims / Specialist availability | Fast / One blind spot matters | Range / Coordination cost
+Visible mistakes / Sensitive notes | Easy to rank / Demand shifts | Rich context / Long review
+Tests understanding / Recruiting effort | Useful direction / Selection bias | Cheap to collect / Cannot establish learning
+Tests actual use / Hard to observe | Measures return / Needs consent | Early signal / Weak evidence of transfer
+Preserves disagreement / May defer action | Can settle a dispute / Needs time | Clear authority / Owner interruption
+Short list / Can hide other options | Fewer interruptions / Feedback arrives late | Easy browsing / Review overload
+Narrow disclosure / Needs approval | Broader learning / Context can leak | Protects notes / Less public evidence
+Grounded problem / Requires consent | Current facts / May lack learner demand | Useful language / Popularity bias
+Responds to drift / Needs an owner | Broad sweep / Rechecks stable work | Low setup / Easy to forget
+Shares existing tools / Runtime constraints | Mature data model / New operations | Fast previews / Second host
+Existing ownership / Assumes a sponsor | Separate control / Extra service | Narrow trial / Brand permission required
+Version history / Needs adapters | Easy replay / Poor for private feedback | Live updates / Migration cost
+Broad tooling / Separate process | Existing host / Runtime limits | Local ownership / Harder to reproduce
+Small first proof / Later isolation work | Early boundaries / High upfront cost | Clear separation / Ongoing maintenance
+A measurable pilot / Requires a participant | Broad offer / High upfront cost | Self-service / Less direct feedback
+Reusable lessons / Needs version checks | Full control / Divergence | Exact fit / No shared fixes
+Evidence travels / Review needed | Easy to issue / Can reward attendance | Recognised standard / Requires assessment
+Specific repairs / Needs a host | Open questions / Moderation cost | Regular contact / Production load
+Practical transfer / Needs upkeep | Real collaboration / Access complexity | Strong identity / High production cost

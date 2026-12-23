@@ -1,0 +1,402 @@
+{
+  "DL-01": {
+    "question": "Who should the first complete path serve?",
+    "options": [
+      "Engineers with an existing slow workflow",
+      "New developers learning delivery basics",
+      "Platform leads assessing team adoption"
+    ],
+    "basis": "A real existing problem gives us a useful baseline; the other audiences can reuse the proved material.",
+    "test": "Observe one person's current workflow and the step they want to improve."
+  },
+  "DL-02": {
+    "question": "Which promise should anchor the first proof?",
+    "options": [
+      "Verify and explain one change before committing",
+      "Optimise a representative container build",
+      "Redesign a complete delivery pipeline"
+    ],
+    "basis": "This retains #1/#2 and gives the platform a completed, inspectable starting point.",
+    "test": "Finish the same fail/fix assertion and independent replay."
+  },
+  "DL-03": {
+    "question": "Which fuller interactive mission should follow?",
+    "options": [
+      "Cache crime scene",
+      "Cloudflare delivery clinic",
+      "Remote-agent lifecycle"
+    ],
+    "basis": "Cache invalidation gives a clear prediction/change/result interaction; Cloudflare is the strongest personal-stack alternative.",
+    "test": "Compare the intended learner's actual pain and replay one tiny fixture."
+  },
+  "DL-04": {
+    "question": "How should the public homepage organise discovery?",
+    "options": [
+      "Problems to solve",
+      "Things to build",
+      "Depot products"
+    ],
+    "basis": "People can recognise pain without first knowing the product map; keep the other routes available.",
+    "test": "Give a newcomer three tasks and observe whether they find the right lesson."
+  },
+  "DL-05": {
+    "question": "How long should the default first mission feel?",
+    "options": [
+      "A short single-outcome session",
+      "A deeper guided clinic",
+      "A facilitated workshop"
+    ],
+    "basis": "A small complete result makes entry easy; record actual task duration before advertising a time promise.",
+    "test": "Measure setup and task time separately with an independent learner."
+  },
+  "DL-06": {
+    "question": "What should count as successful completion?",
+    "options": [
+      "A working result plus a learner explanation",
+      "A finished walkthrough",
+      "A harder transfer challenge"
+    ],
+    "basis": "It combines practical evidence and understanding; transfer can be the next level.",
+    "test": "Ask the learner to explain the repair and reproduce it."
+  },
+  "DL-07": {
+    "question": "Which primary package should lead?",
+    "options": [
+      "Short explanation plus runnable lab",
+      "Written guide plus diagrams",
+      "Facilitated workshop first"
+    ],
+    "basis": "It fits Dean's creative ambition while keeping a usable direct path.",
+    "test": "Test whether the explanation helps someone complete the same fixture."
+  },
+  "DL-08": {
+    "question": "What should personalise a route initially?",
+    "options": [
+      "Explicit goal, stack and available time",
+      "A short optional practical diagnostic",
+      "Behaviour-based recommendations"
+    ],
+    "basis": "Stated context is useful and easy to correct; an optional challenge can refine it later.",
+    "test": "Check whether recommendations change appropriately when one input changes."
+  },
+  "DL-09": {
+    "question": "Where should sign-in begin?",
+    "options": [
+      "When saving, private access or compute needs it",
+      "Before starting a guided path",
+      "Invite-only pilot access"
+    ],
+    "basis": "Public reading and replay remain easy to share; identity unlocks a real capability.",
+    "test": "Try the full public discovery/read path logged out."
+  },
+  "DL-10": {
+    "question": "How should learners obtain execution resources for the first pilot?",
+    "options": [
+      "Local fixture or BYO account first",
+      "A limited funded hosted lab",
+      "Organisation-funded team environments"
+    ],
+    "basis": "Local/BYO proves the lesson portably; low-setup funded hosted learning remains an explicit product goal to test.",
+    "test": "Compare successful completions, setup failures and cost across eligible modes."
+  },
+  "DL-11": {
+    "question": "What should a decision screen lead with?",
+    "options": [
+      "A concise decision brief with evidence drill-down",
+      "An evidence atlas",
+      "A side-by-side comparison wall"
+    ],
+    "basis": "It carries the recommendation and next action; the other views remain useful when evidence or visual comparison dominates.",
+    "test": "Ask Dean to make one real decision and find its strongest counterargument."
+  },
+  "DL-12": {
+    "question": "How broadly should major design directions be explored?",
+    "options": [
+      "Baseline plus eight initial variants, then a shortlist",
+      "Three variants throughout",
+      "One direction iterated deeply"
+    ],
+    "basis": "Use breadth for consequential visual direction; reuse the selected system for routine work.",
+    "test": "Render meaningfully different concepts and record why the shortlist survived."
+  },
+  "DL-13": {
+    "question": "How should edited storytelling and technical proof fit together?",
+    "options": [
+      "An edited explanation linked to an intact proof segment",
+      "A single long uncut walkthrough",
+      "A written evidence-first tutorial"
+    ],
+    "basis": "It permits strong pacing while leaving the actual failure and recovery inspectable.",
+    "test": "Have a reviewer locate the evidence for each consequential claim."
+  },
+  "DL-14": {
+    "question": "What presentation mode should be the default?",
+    "options": [
+      "Dean's voice-led, mainly faceless explanation",
+      "Engineer interview-led episodes",
+      "A hybrid on-camera/voice-led series"
+    ],
+    "basis": "This is a proposed low-friction treatment, with hybrid, guest and on-camera formats open according to comfort and lesson value.",
+    "test": "Compare clarity and production effort on a real short section."
+  },
+  "DL-15": {
+    "question": "How should sound contribute?",
+    "options": [
+      "Original restrained sound and music where useful",
+      "Mostly dry narration",
+      "Fully composed scored episodes"
+    ],
+    "basis": "It gives recognisable craft while keeping code and speech easy to follow.",
+    "test": "Review at ordinary playback volume and without sound using captions."
+  },
+  "DL-16": {
+    "question": "Which signature creative experiment should connect first?",
+    "options": [
+      "CACHE MISS with engineering backstage",
+      "A playable CI detective game",
+      "A documentary about building the platform"
+    ],
+    "basis": "It has an existing owner and creative direction; the other bets remain strong future candidates.",
+    "test": "Apply #3's blind review and test one companion exercise."
+  },
+  "DL-17": {
+    "question": "Which formats should every package require?",
+    "options": [
+      "The canonical core plus selected useful derivatives",
+      "A fixed full media bundle",
+      "One medium per package"
+    ],
+    "basis": "Requirements follow the learner task; this preserves the existing package contract without mandatory busywork.",
+    "test": "Record whether each selected derivative creates a distinct useful route."
+  },
+  "DL-18": {
+    "question": "How should localisation begin?",
+    "options": [
+      "Checked source captions and selected translations",
+      "Broad automatic translation",
+      "Community-led translations"
+    ],
+    "basis": "Start with accurate accessible source material and a language with observed demand.",
+    "test": "Replay the translated task with an appropriate reviewer."
+  },
+  "DL-19": {
+    "question": "What should govern release cadence?",
+    "options": [
+      "A sustainable problem-led editorial rhythm",
+      "Fixed weekly episodes",
+      "Short themed seasons"
+    ],
+    "basis": "It supports consistency while allowing the evidence and production size to vary.",
+    "test": "Measure actual effort and upkeep across several completed packages."
+  },
+  "DL-20": {
+    "question": "Which distribution route should lead?",
+    "options": [
+      "Canonical lesson plus one strong video channel",
+      "Guide/newsletter first",
+      "Short social clips first"
+    ],
+    "basis": "A stable useful destination gives discovery content somewhere valuable to lead.",
+    "test": "Inspect the path from discovery to first useful task, with attribution limits."
+  },
+  "DL-21": {
+    "question": "How should Clef enter the workflow?",
+    "options": [
+      "Compare it in advisory mode with the available baseline",
+      "Use Clef only for visual/editorial ranking initially",
+      "Use manual review until volume grows"
+    ],
+    "basis": "It honours the desired direction while testing whether it improves actual decisions.",
+    "test": "Run the same bounded cases, holdout and cost/error review."
+  },
+  "DL-22": {
+    "question": "How many review perspectives should be routine?",
+    "options": [
+      "Learner and evidence perspectives, specialists when relevant",
+      "One general reviewer",
+      "A broad permanent panel"
+    ],
+    "basis": "Two perspectives expose useful disagreement without multiplying every review.",
+    "test": "Check whether a second perspective changes a material decision."
+  },
+  "DL-23": {
+    "question": "Which review task is a good first calibration case?",
+    "options": [
+      "Interpret feedback and preserve partial acceptance",
+      "Predict topic popularity",
+      "Rank complete long videos"
+    ],
+    "basis": "Exact corrections offer clearer reference outcomes than speculative audience forecasting.",
+    "test": "Use reviewed examples including stale scores, partial acceptance and rejected premises."
+  },
+  "DL-24": {
+    "question": "Which evidence should decide whether a lesson works?",
+    "options": [
+      "Observed replay and explanation",
+      "Search/support demand signals",
+      "Attention and engagement metrics"
+    ],
+    "basis": "Demand and attention matter, but task success directly tests the teaching claim.",
+    "test": "Keep the learner's original failure and final independent result."
+  },
+  "DL-25": {
+    "question": "Which outcome needs the strongest additional measurement in this pilot?",
+    "options": [
+      "Learning transfer to a changed or real task",
+      "Qualified continued product use",
+      "Discovery reach and route selection"
+    ],
+    "basis": "Keep the shared priority policy unchanged; transfer is the strongest initial missing evidence beyond a successful walkthrough.",
+    "test": "Ask the learner to apply the idea to a different fixture and retain the result."
+  },
+  "DL-26": {
+    "question": "What should happen when reviewers disagree?",
+    "options": [
+      "Expose dissent and the decisive missing evidence",
+      "Run one targeted additional experiment",
+      "Bring the unresolved trade-off directly to Dean"
+    ],
+    "basis": "Make the disagreement intelligible first; select another test only when it can change the action.",
+    "test": "Save the strongest counterargument and a condition that would reverse the recommendation."
+  },
+  "DL-27": {
+    "question": "How should the large question library reach Dean?",
+    "options": [
+      "Three consequential choices at a time",
+      "A periodic review batch",
+      "A browsable full decision wall"
+    ],
+    "basis": "Keep the broad catalogue accessible while foregrounding the few decisions that unblock current work.",
+    "test": "Measure repeated questions and time from answer to useful work."
+  },
+  "DL-28": {
+    "question": "Which decisions should become public?",
+    "options": [
+      "Selected fields of deliberately chosen revisions",
+      "All non-sensitive decision briefs",
+      "Keep the whole decision workspace private"
+    ],
+    "basis": "It creates useful transparent reasoning while preserving private feedback and later replies.",
+    "test": "Publish a synthetic projection and prove withdrawal across its surfaces."
+  },
+  "DL-29": {
+    "question": "Which signals should feed the first topic-intake loop?",
+    "options": [
+      "Learner failures and sanitised support themes",
+      "Product launches and documentation changes",
+      "Search demand and competitor gaps"
+    ],
+    "basis": "Observed confusion grounds the first priorities; the other inputs broaden discovery.",
+    "test": "Trace one original question to a corrected package and outcome."
+  },
+  "DL-30": {
+    "question": "How should lessons become due for review?",
+    "options": [
+      "Dependency/source changes and failed replays",
+      "A periodic whole-catalogue review",
+      "Manual editor nomination"
+    ],
+    "basis": "Targeted triggers make maintenance relevant; the other methods cover gaps.",
+    "test": "Change one known dependency and inspect which claims are flagged."
+  },
+  "DL-31": {
+    "question": "Which stack best suits an independent prototype?",
+    "options": [
+      "Cloudflare and the existing Composer patterns",
+      "Rails plus PostgreSQL",
+      "A Vercel-hosted application"
+    ],
+    "basis": "It offers the most direct continuity; keep the education contracts portable.",
+    "test": "Implement the smallest domain round trip and document its limits."
+  },
+  "DL-32": {
+    "question": "Where should a Depot-owned version begin?",
+    "options": [
+      "Integrate with the company's chosen tools and accounts",
+      "A separately operated academy application",
+      "A branded experimental microsite"
+    ],
+    "basis": "Actual company ownership, maintainers and identity matter more than personal stack preference.",
+    "test": "Map one real contribution/review workflow with the responsible team."
+  },
+  "DL-33": {
+    "question": "How should records evolve from the current lab?",
+    "options": [
+      "Versioned manifests feeding one authoritative service",
+      "Git-only records and rendered views",
+      "A service/database first"
+    ],
+    "basis": "It preserves today's evidence while allowing shared operations when justified.",
+    "test": "Round-trip one package, response history and export without losing IDs."
+  },
+  "DL-34": {
+    "question": "How should remote execution connect to the interface?",
+    "options": [
+      "A supported Node execution adapter where required",
+      "A proven Worker-compatible adapter",
+      "BYO CLI only"
+    ],
+    "basis": "The documented Sandbox SDK requires Node 20+; Worker compatibility must be demonstrated.",
+    "test": "Exercise a bounded job through the actual chosen runtime."
+  },
+  "DL-35": {
+    "question": "How should team workspaces enter the roadmap?",
+    "options": [
+      "Prove one workspace, then test isolated team workspaces",
+      "Design a shared multi-tenant academy immediately",
+      "Operate a dedicated instance per organisation"
+    ],
+    "basis": "The first loop establishes value; tenancy requirements are designed early and proved before team exposure.",
+    "test": "Use two synthetic organisations to test all relevant reads, search, writes and exports."
+  },
+  "DL-36": {
+    "question": "What should the first enterprise offer test?",
+    "options": [
+      "One tailored workshop and evidence-backed pilot",
+      "A full private academy",
+      "A self-service technical evaluation kit"
+    ],
+    "basis": "A real pilot reveals which academy features and procurement evidence are needed.",
+    "test": "Measure approved first-change success and instructor effort."
+  },
+  "DL-37": {
+    "question": "How should companies customise learning content?",
+    "options": [
+      "Versioned private overlays on maintained public modules",
+      "Fork the full curriculum",
+      "Write company-only material from scratch"
+    ],
+    "basis": "Overlays retain shared maintenance while preserving the organisation's approved differences.",
+    "test": "Change a public prerequisite and review the private adaptation."
+  },
+  "DL-38": {
+    "question": "What form of recognition should come first?",
+    "options": [
+      "Portable evidence of practical accomplishments",
+      "Completion certificates",
+      "Formal assessed credentials"
+    ],
+    "basis": "It is useful before a credential programme has credibility or governance.",
+    "test": "Have another person verify the stated task from the receipt and artifact."
+  },
+  "DL-39": {
+    "question": "Which community format should launch first?",
+    "options": [
+      "A small reproducible build clinic",
+      "An open discussion forum",
+      "A recurring livestream"
+    ],
+    "basis": "A clinic yields useful corrections and examples immediately; expand where participation supports it.",
+    "test": "Turn one voluntary contribution into a verified maintained improvement."
+  },
+  "DL-40": {
+    "question": "Which long-term differentiator deserves the first major bet?",
+    "options": [
+      "Living lessons that adapt into a learner's real workflow",
+      "Global collaborative build rooms",
+      "A creative engineering festival/channel"
+    ],
+    "basis": "It connects education directly to useful work; the other bets amplify community and identity.",
+    "test": "Test one lesson-to-repository adaptation before committing to a general platform."
+  }
+}
