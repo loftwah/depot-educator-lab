@@ -4,7 +4,7 @@ BENCHMARK_CSV ?= examples/enterprise-delivery/benchmark-synthetic.csv
 
 .PHONY: academy-public check proof verify-receipt manifest blind-review job enterprise enterprise-benchmark docker-cache help
 help:
-	@$(PYTHON) -c 'print("make check | proof | job | enterprise | enterprise-benchmark BENCHMARK_CSV=path | verify-receipt RECEIPT=path | manifest | blind-review | docker-cache")'
+	@$(PYTHON) -c 'print("make check | proof | job | enterprise | enterprise-benchmark BENCHMARK_CSV=path | verify-receipt RECEIPT=path | manifest | blind-review | docker-cache | checkpoint-replay")'
 check:
 	$(PYTHON) -B -m unittest discover -s tests -v
 	$(PYTHON) scripts/manifest.py validate templates/episode-manifest.json
@@ -29,3 +29,7 @@ docker-cache:
 ACADEMY_EXPORT ?= maestro-academy.zip
 academy-public:
 	$(PYTHON) -B scripts/export_maestro_academy.py "$(ACADEMY_EXPORT)"
+
+.PHONY: checkpoint-replay
+checkpoint-replay:
+	$(PYTHON) -B examples/workerd-failover/cli/replay.py

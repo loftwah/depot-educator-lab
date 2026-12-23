@@ -1,0 +1,15 @@
+{
+  "name": "checkpoint-replay",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.4",
+  "scripts": {
+    "preview": "cf migrate --dry-run --wrangler-config wrangler.json",
+    "build": "cf build",
+    "dry-run": "cf deploy --dry-run"
+  },
+  "devDependencies": {
+    "cf": "1.1.0",
+    "wrangler": "4.164.0"
+  }
+}
