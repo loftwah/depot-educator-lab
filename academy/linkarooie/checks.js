@@ -191,36 +191,33 @@ const academyChecks = (() => {
   };
 
   function dispatchEvidence(item) {
-    const lastPositive = !item.eventAccepted ? null
-      : !item.workflowRun ? 'event accepted'
-        : item.jobs.length === 0 ? `workflow run ${item.workflowRun} created`
-          : item.jobs.every(job => job.runner) ? `job ${item.jobs[0].id} assigned to ${item.jobs[0].runner}`
-            : `job ${item.jobs[0].id} created`;
-    const firstMissing = !item.eventAccepted ? 'accepted event'
-      : !item.workflowRun ? 'workflow run'
-        : item.jobs.length === 0 ? 'job'
-          : item.availableRunners === 0 ? 'available runner'
-            : item.deployment === 'failed' ? 'deployment result' : null;
-    const diagnosis = !item.eventAccepted || !item.workflowRun || item.jobs.length === 0 ? 'dispatch'
-      : item.availableRunners === 0 ? 'capacity'
-        : item.deployment === 'failed' ? 'deploy' : 'unknown';
-    return { lastPositive, firstMissing, diagnosis };
+    const gap = (lastPositive, firstMissing) => ({lastPositive, firstMissing, diagnosis: 'dispatch'});
+    if (!item.eventAccepted) return gap(null, 'accepted event');
+    if (!item.workflowRun) return gap('event accepted', 'workflow run');
+    if (!item.jobs.length) return gap(`workflow run ${item.workflowRun} created`, 'job');
+
+    const waiting = item.jobs.find(job => !job.runner);
+    if (waiting && item.availableRunners === 0) {
+      return {lastPositive: `job ${waiting.id} created`, firstMissing: 'available runner', diagnosis: 'capacity'};
+    }
+    const [job] = item.jobs;
+    const lastPositive = waiting ? `job ${waiting.id} created` : `job ${job.id} assigned to ${job.runner}`;
+    if (item.deployment === 'failed') return {lastPositive, firstMissing: 'deployment result', diagnosis: 'deploy'};
+    return {lastPositive, firstMissing: null, diagnosis: 'unknown'};
   }
 
+  const conclusion = {
+    dispatch: 'The job never reached a runner.',
+    capacity: 'Dispatch succeeded; capacity did not.',
+    deploy: 'The runner boundary passed.',
+    unknown: 'Choose a named boundary.',
+  };
+
   function dispatchResult(choice, name = 'dispatch-gap') {
-    const item = dispatchCases[name];
-    const evidence = dispatchEvidence(item);
-    return {
-      pass: choice === evidence.diagnosis,
-      out: evidence.diagnosis === 'dispatch'
-        ? `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. The job never reached a runner.`
-        : evidence.diagnosis === 'capacity'
-          ? `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. Dispatch succeeded; capacity did not.`
-          : evidence.diagnosis === 'deploy'
-            ? `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. The runner boundary passed.`
-            : `Last positive: ${evidence.lastPositive}. First missing: ${evidence.firstMissing}. Choose a named boundary.`,
-      evidence,
-    };
+    const evidence = dispatchEvidence(dispatchCases[name]);
+    const {diagnosis, lastPositive, firstMissing} = evidence;
+    const out = `Last positive: ${lastPositive ?? 'No event'}. First missing: ${firstMissing ?? 'unknown'}. ${conclusion[diagnosis]}`;
+    return {pass: choice === diagnosis, out, evidence};
   }
 
   function result(unit, choice, transfer = false) {
