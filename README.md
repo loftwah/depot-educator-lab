@@ -21,6 +21,8 @@ Build the current public shell with `make academy-public`. The ZIP contains the 
 
 ## How we work
 
+[Take a support question through the Maestro creator kit](docs/MAESTRO_CREATOR_KIT.md) · [Weekly review](templates/creator-week.md)
+
 DevRel follows real engineering questions: investigate, prove, explain, record and share. Teach Cloudflare, GitHub, Depot, AWS and other tools when useful, with accurate source attribution and honest comparisons. No paid vendor or employer is the Academy's parent brand. First-party product tutorials can demonstrate Maestro's bring-your-own-agent approach and genuine Cloudflare deployments. Original articles, video and Share packages can be published independently of the **empty** Academy initial launch when authorised.
 
 Use the existing Maestro **Share + Media Studio + campaign/social workflows + Decisions/Inbox**. Keep one source revision, technical proof, media revision, creative verdict, permission state, destination and delivery/outcome receipt together. See [the production system](docs/SYSTEM.md), [editorial programme #71](https://github.com/loftwah/depot-educator-lab/issues/71) and [Maestro campaign #1770](https://github.com/loftwah/app-composer/issues/1770). This repository remains named `depot-educator-lab` for now to avoid breaking its many existing links; a rename requires dependency and redirect audit.
