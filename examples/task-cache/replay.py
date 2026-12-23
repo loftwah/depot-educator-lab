@@ -116,7 +116,7 @@ def replay(root, options):
     trial("source", ("HIT", "MISS"), title="Candidate")
     trial("dependency", cold, label="Ready")
     if options.second_node:
-        second = options.second_node.resolve(strict=True)
+        second = options.second_node.expanduser().resolve(strict=True)
         if run(root, second, "-v")[0] == run(root, node, "-v")[0]:
             raise ValueError("Choose a different Node version")
         trial("toolchain", cold, runtime=second)
