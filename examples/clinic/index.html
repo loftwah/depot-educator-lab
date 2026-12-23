@@ -118,6 +118,7 @@
     p {
       margin: 0.7em 0;
     }
+    #card,
     #reply {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -221,6 +222,21 @@
       /></label>
       <p id="notice" role="status"></p>
       <ol id="history"></ol>
+      <h2>Work with a partner</h2>
+      <p>
+        Use the note above for a question or a result. Include the step,
+        what happened, your setup and any help you used. Leave out secrets.
+        Preview exactly what goes into the file. Nothing gets posted.
+      </p>
+      <button id="help">Preview a help request</button>
+      <button id="proof">Preview a result</button>
+      <p id="prompt" role="status"></p>
+      <div id="review" hidden>
+        <pre id="card"></pre>
+        <button class="primary" id="download">Download this card</button>
+        <button id="dismiss">Discard preview</button>
+      </div>
+      <p><a href="workshop.html">Run a paired replay</a></p>
     </details>
   </main>
   <script src="lesson.js"></script>

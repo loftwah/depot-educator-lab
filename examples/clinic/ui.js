@@ -75,6 +75,7 @@ function persist() {
   }
 }
 function eventLog(step, note, ms = 0) {
+  closeCard();
   state.events.push({ lesson: state.lesson, step, note, ms, cost: 0 });
   if (state.events.length > 100) state.events.shift();
   historyList();
@@ -99,6 +100,7 @@ function historyList() {
 }
 const direct = el("reply").cloneNode(true);
 function render() {
+  closeCard();
   selection++;
   digest = undefined;
   el("file").value = "";
@@ -203,6 +205,7 @@ for (const b of document.querySelectorAll("[data-step]"))
     eventLog(step, r.text, Math.round(performance.now() - start));
   };
 el("correction").oninput = (e) => {
+  closeCard();
   state.drafts[state.lesson] = e.target.value;
   el("notice").textContent = "";
   persist();
@@ -215,12 +218,49 @@ el("record").onclick = () => {
   el("correction").value = "";
   el("notice").textContent = "Recorded in this session.";
 };
-el("export").onclick = () => {
+function closeCard() {
+  el("review").hidden = true;
+  el("card").textContent = "";
+  el("prompt").textContent = "";
+}
+function previewCard(help) {
+  closeCard();
+  const lesson = state.lesson;
+  const note = el("correction").value.trim();
+  if (!note) {
+    el("prompt").textContent = "Write a note above before making a card.";
+    el("correction").focus();
+    return;
+  }
+  const c = clinic.cases[lesson];
+  const steps = state.events.filter(e => e.lesson === lesson && e.step !== "result");
+  el("card").textContent = [
+    help ? "Help request" : "Self-reported result",
+    c.question,
+    "Fixture revision " + clinic.revision,
+    "Check: " + c.check,
+    "Help in recent history: " + (steps.map(e => e.step).join(", ") || "none recorded"),
+    "Source: " + c.sources[0],
+    "",
+    note,
+  ].join("\n");
+  el("review").hidden = false;
+  el("prompt").textContent = "Check your note before sharing the file.";
+}
+el("help").onclick = () => previewCard(true);
+el("proof").onclick = () => previewCard(false);
+el("dismiss").onclick = closeCard;
+el("download").onclick = () => {
+  if (el("review").hidden) return;
+  download(el("card").textContent, "clinic-card.txt", "text/plain");
+};
+el("export").onclick = () => download(JSON.stringify(state), "maestro-clinic.json", "application/json");
+function download(contents, name, type) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(state)], { type: "application/json" }),
+    new Blob([contents], { type }),
   );
-  a.download = "maestro-clinic.json";
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
