@@ -37,3 +37,5 @@ Redirect that output to a fresh JSON file to carry the ticket evidence, decision
 An uncertain attempt? Inspect first. Repeating the same run and slot with the same answer returns the recorded decision. A different answer needs the next slot. Start again with the same run number to see the original failure and current prompt. To stop, replace `start` with `stop`. This revokes further attempts. Inspection stays available.
 
 After expiry, cancellation or exhaustion, use a fresh number from 1 to 99. Keep the old receipt. A restore would start a new environment with supported saved files. No running process carries over. Remove only your own closed run’s database under `.lab-runs` after saving its handoff. This local exercise assumes an ordinary checkout you control. Editing its database invalidates the evidence. It grants no access to customer logs.
+
+[Practise the support shift in two private training rooms.](TEAM.md)
