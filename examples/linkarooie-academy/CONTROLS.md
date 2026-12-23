@@ -76,3 +76,5 @@ Checked 2026/12/24 Melbourne AEDT, 2026/12/23 UTC. The examples use local field 
 - [Wiz infrastructure scanning](https://www.wiz.io/integrations/controlmonkey) illustrates checking planned infrastructure. The subnet finding and its consequence are fictional.
 - [AD DS and Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/domain-services/compare-identity-solutions) are distinct. Here the AD DS group maps to an Entra approval entitlement. [Workload federation](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation) and [Vault JWT authentication](https://developer.hashicorp.com/vault/docs/auth/jwt) illustrate separate trust relationships. The fixture models a CI claim presented to Vault, without tokens.
 - [ServiceNow change requests](https://www.servicenow.com/docs/r/it-service-management/change-management/t_CreateAChange.html) supply change records. This team requires the additional image, independence and recovery checks.
+
+[Run the release check on a disposable local worker](../maestro-job/README.md).
