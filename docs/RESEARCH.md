@@ -28,20 +28,7 @@ The refreshed listing explicitly includes **traffic, sign-ups and activation att
 
 ## Product map: choose the seam the lesson needs
 
-| Product | What the public material supports | First proof candidate | Boundary to make visible |
-| --- | --- | --- | --- |
-| GitHub Actions runners | GitHub orchestrates; Depot runs jobs on managed compute. [Overview][runner-docs] | One eligible job with a reversible runner change. | Organisation-owned repositories only; Linux/macOS/Windows options belong to this product. |
-| Container Builds | Remote optimised BuildKit, persistent layer cache and native x86/Arm. [Overview][build-docs] | Cold, warm and invalidated inputs with artifact checks. | Current docs describe ephemeral EC2; do not assume Metal's architecture applies. |
-| Depot CI | Depot orchestration with GitHub Actions syntax and documented compatibility differences. [Overview][ci-overview] | One scoped remote job against an uncommitted patch. | Personal and organisation repositories; Linux only. “Local run” means local submission to remote compute. |
-| Managed Agents | Provider connections managed on Depot compute. [Overview][agent-docs] | A bounded task with output and cleanup evidence. | Model/provider charges are separate; supported connection sizes and requirements differ from the SDK. |
-| Sandboxes | Linux microVM execution controlled through an SDK. [Overview][sandbox-docs] | Create, run, retrieve output and stop. | File snapshots do not preserve running processes; stopped sandboxes cannot restart. |
-| Cache | Build-artifact reuse through supported tools across local/CI environments. [Overview][cache-docs] | Show a correct cache hit and intentional invalidation. | A remote cache is not automatically remote execution. |
-| Registry | OCI image/artifact storage and pull-through image caching. [Overview][registry-docs] | Retrieve and promote a known artifact. | Standard and Fast CDN transfer have different costs. |
-| Packages | Private publishing, upstream dependency caches and virtual repositories. [Overview][package-docs] | Choose the relevant package format and demonstrate a scoped install. | Advisory coverage is limited to specified upstream ecosystems; blocking is not enabled by default. |
-| Code | Git hosting and GitHub mirrors. [Overview][code-docs] | Demonstrate one Git/CI path. | Public beta, currently free; no claim of complete GitHub feature parity. |
-| Managed | Depot-operated build/cache infrastructure in the customer's AWS account. [Overview][managed-docs] | Draw control-plane, data-plane, account and billing boundaries. | Business offering; runner support is explicit in [runner docs][runner-docs]. Confirm other product coverage rather than assuming the entire suite. |
-
-This map was refreshed at the business/product checkpoint above. It documents offerings, not successful integrations in this lab. The relevant source and plan must be checked again before a demonstration.
+Use [Maestro map M1](PRODUCT_FIELD_GUIDE.md) for current execution boundaries, supported operating systems, permissions, billing and recipe links. The [earlier vendor table](https://github.com/loftwah/depot-educator-lab/blob/9c9021ac28d8b3e8b9d28c8f7e4b6cc1a64abf20/docs/RESEARCH.md#product-map-choose-the-seam-the-lesson-needs) retains the original scope and proposed tests. Its Linux-only note predates the current [CI comparison](https://depot.dev/resources/guides/depot-ci-vs-github-actions-runners).
 
 ## Current details that materially change the work
 

@@ -2,6 +2,8 @@
 
 > **Programme decision: 2026/12/10 AEDT (UTC+11) / 2026/12/10 UTC.** **Maestro Academy** is Maestro's first-party education arm. Dean leads **Maestro DevRel, education and marketing independently**, choosing topics, experiments, collaborations, methods and priorities. The old Depot Academy and interim Loftwah Academy names are **historical**, not the current public brand.
 
+[Where does Maestro run your change?](docs/PRODUCT_FIELD_GUIDE.md) Follow one Spin fix from a local edit to a browser request.
+
 [Try the offline build clinic](examples/clinic/README.md). Change one line and predict whether Docker will reinstall the dependencies.
 
 ## Current release boundary
