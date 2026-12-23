@@ -103,7 +103,7 @@
   function drawActions(record) {
     get('transfer').hidden = transfer || Boolean(biCase.value) || !record.practice?.pass;
     get('advance').hidden = !record.transfer?.pass || unit === units.at(-1);
-    get('handoff').hidden = !record.practice?.pass && !record.reports;
+    get('handoff').hidden = transfer ? !record.transfer?.pass : !record.practice?.pass && !record.reports;
   }
 
   function draw() {
@@ -111,6 +111,7 @@
     const report = biCase.value;
     const previous = report ? record.reports?.[report] : transfer ? record.transfer : record.practice;
     const evidence = report ? biInput(report) : transfer ? unit.transferInput : unit.input;
+    get('stakes').textContent = transfer && unit.transferStakes ? unit.transferStakes : unit.stakes;
     get('task').textContent = unit.task;
     get('bi-report').hidden = unit.id !== 'bi' || transfer;
     get('input').textContent = evidence;
@@ -195,7 +196,9 @@
     const record = progress[unit.id] ||= {};
     const attempts = report ? (record.reports ||= {}) : record;
     const note = result.pass ? `Check passed. ${result.out}` : `Try again. ${result.out} ${unit.recover}`;
+    const failed = result.pass ? attempts[key]?.failed : { choice, output: result.out };
     attempts[key] = {
+      ...(failed ? { failed } : {}),
       choice, pass: result.pass, output: result.out, note, attempts: (attempts[key]?.attempts || 0) + 1,
       ...(result.evidence ? { evidence: result.evidence } : {}),
     };

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>The missing job · Maestro engineering workshop</title>
+  <link rel="stylesheet" href="desk.css" />
+  <main>
+    <header><strong>MAESTRO</strong> <span>Linkarooie · Release desk</span></header>
+    <noscript>Use the <a href="README.md">terminal exercise</a> without JavaScript.</noscript>
+    <article hidden>
+      <div class="kicker">Synthetic CI incident · <span id="step"></span> · 3 min</div>
+      <h1 tabindex="-1">Where did the release stop?</h1>
+      <p class="lead">The build passed. Your teammate wants another runner. Would it help?</p>
+      <div class="spread">
+        <section aria-labelledby="label" class="ticket">
+          <h2 id="label">Workflow <span id="run"></span></h2>
+          <dl id="trace"></dl>
+          <p>A runner is a machine that picks up jobs.</p>
+        </section>
+        <section aria-labelledby="question">
+          <h2 id="question">What would you check first?</h2>
+          <div id="options"></div>
+          <details id="hint">
+            <summary>Give me a hint</summary>
+            <p>Read the records in order. Which one proves how far the release got?</p>
+            <details>
+              <summary>Another hint</summary>
+              <p>Can a machine pick up a job that has no ID?</p>
+            </details>
+          </details>
+          <div id="feedback" role="status" aria-atomic="true"></div>
+          <a class="action" href="#8843" id="next" hidden>Take the next call →</a>
+          <div id="end" hidden>
+            <a class="action" id="save" download="linkarooie-handoff.json"
+              >Save both cases as JSON</a
+            >
+            <details id="film">
+              <summary>Watch the debrief · 8 seconds</summary>
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="../../../academy/linkarooie/dispatch-b-poster.jpg"
+              >
+                <source src="../../../academy/linkarooie/dispatch-b-v1.webm" type="video/webm" />
+                <track
+                  kind="captions"
+                  srclang="en"
+                  label="English"
+                  src="../../../academy/linkarooie/dispatch-b-v1.vtt"
+                  default
+                />
+              </video>
+              <p>
+                The runner pool looks healthy. There is no job record. Find the last confirmed
+                handoff before changing the pool.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <a href="README.md">Workshop sheet and terminal replay</a
+        ><button id="reset">Start again</button>
+      </footer>
+    </article>
+  </main>
+  <script src="../../../academy/linkarooie/checks.js"></script>
+  <script src="desk.js"></script>
+</html>
