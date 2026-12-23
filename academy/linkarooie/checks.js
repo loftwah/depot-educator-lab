@@ -31,11 +31,16 @@ const academyChecks = (() => {
     lastGood: { revision: 'release-41', digest: digest('b') },
   };
 
-  const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  function validDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
 
   function review(p, today = '2026-12-06') {
     const { candidate, build, sonar, snyk, wiz, identity, change } = p;
-    if (!build.passed || build.suite !== 'analytics-replay' ||
+    if (!validDate(today) || candidate.environment !== 'staging') return 'Platform: verify the staging environment and review date.';
+    if (build.passed !== true || build.suite !== 'analytics-replay' ||
         build.revision !== candidate.revision || build.digest !== candidate.digest) return 'Rerun the required check for this revision and digest.';
     if (sonar.revision !== candidate.revision || sonar.status !== 'pass') return 'Developer: rerun the mandatory quality gate on this revision.';
     if (snyk.digest !== candidate.digest || !['pass', 'exception'].includes(snyk.status)) return 'Security: obtain the mandatory dependency result for this image.';
@@ -43,7 +48,7 @@ const academyChecks = (() => {
     if (wiz.environment !== candidate.environment || !['pass', 'advisory'].includes(wiz.status)) return 'Cloud security: reconcile the exposure result with this environment.';
     if (identity.role !== 'staging-deployer' || identity.environment !== candidate.environment ||
         !validDate(identity.expires) || identity.expires <= today) return 'Platform: obtain a current workload identity scoped to this environment.';
-    if (!change.approved || change.digest !== candidate.digest || change.environment !== candidate.environment ||
+    if (change.approved !== true || change.digest !== candidate.digest || change.environment !== candidate.environment ||
         !validDate(change.starts) || !validDate(change.expires) || change.starts > today || change.expires <= today) return 'Change manager: obtain an active approval for this digest and environment.';
     if (change.role !== 'change-manager' || !change.approver || !candidate.requester || change.approver === candidate.requester) return 'Change manager: obtain independent approval from an entitled reviewer.';
     return '';
@@ -157,7 +162,7 @@ const academyChecks = (() => {
 
   function rollout(candidate, served) {
     if (candidate.revision !== served.revision || candidate.digest !== served.digest) return 'Hold: service answered with a different release.';
-    if (!served.ready || served.status !== 200 || served.via !== 'service') return 'Hold: verify readiness and traffic through the service.';
+    if (served.ready !== true || served.status !== 200 || served.via !== 'service') return 'Hold: verify readiness and traffic through the service.';
     return '';
   }
 
