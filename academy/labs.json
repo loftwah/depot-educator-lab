@@ -85,5 +85,19 @@
     "files": ["docs/COMPOSER_BUILD_COMPARISON.md","examples/composer-build-comparison/run.sh"],
     "sources": ["https://depot.dev/docs/ci/compatibility","https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/"],
     "evidence": ["evidence/composer-build-local.json","evidence/depot-trial-20261204.json"]
+  },
+  {
+    "id": "support",
+    "technical": "Recover the original job and check the viewer’s current log access.",
+    "plain": "Two builds share a title. Find out what happened to the one the customer saw.",
+    "prerequisites": ["Git and Python 3.11+ (tested with 3.13.14). Synthetic local events only. No provider charges."],
+    "commands": ["python3 examples/linkarooie-academy/support.py 1 start"],
+    "alternative": "Read examples/linkarooie-academy/SUPPORT.md and explain the first ticket.",
+    "hints": ["Follow the tab across refresh.", "Check the last access event for the same viewer and the same job."],
+    "expected": "Start exits 1. Choose the job, action and consequence for both tickets to reach complete.",
+    "recovery": "Replace start with inspect to keep the handoff or stop to revoke this shift. Use another run number for a fresh attempt.",
+    "files": ["examples/linkarooie-academy/support.py", "examples/linkarooie-academy/SUPPORT.md"],
+    "sources": ["https://github.com/loftwah/depot-educator-lab/issues/33"],
+    "evidence": ["tests/test_support.py"]
   }
 ]
