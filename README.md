@@ -67,3 +67,5 @@ Depot came back with `12 != 20`. Put the line back. Same commit, same test, pass
 This is Dean Lofts's independent lab. AI helped edit this page.
 
 </details>
+
+[Three questions for the next build](examples/choices/README.md) connects the release clinic, the missing click and the guest workshop to Maestro Decisions.
