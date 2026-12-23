@@ -1,0 +1,34 @@
+{
+  "exercise": "linkarooie-dispatch-v1",
+  "synthetic": true,
+  "cases": [
+    {
+      "run": "8842",
+      "attempts": [
+        "capacity",
+        "dispatch"
+      ],
+      "pass": true,
+      "out": "Last positive: workflow run 8842 created. First missing: job. The job never reached a runner.",
+      "evidence": {
+        "lastPositive": "workflow run 8842 created",
+        "firstMissing": "job",
+        "diagnosis": "dispatch"
+      }
+    },
+    {
+      "run": "8843",
+      "attempts": [
+        "dispatch",
+        "capacity"
+      ],
+      "pass": true,
+      "out": "Last positive: job 2210 created. First missing: available runner. Dispatch succeeded; capacity did not.",
+      "evidence": {
+        "lastPositive": "job 2210 created",
+        "firstMissing": "available runner",
+        "diagnosis": "capacity"
+      }
+    }
+  ]
+}

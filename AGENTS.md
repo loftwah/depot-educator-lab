@@ -73,3 +73,5 @@ Before music generation: discover the actual supported Suno tools, account plan,
 Report the useful result, exact revision, checks and actual observations, remaining unknowns and the next small work item. Receipt fields include owner, source revision, working-tree identity, environment, artifact/deployed identity, evidence, local/UTC observation, timing, costs/unknowns and recovery target. Keep source verification, local replay, independent human replay, remote execution and publication as distinct states. Do not describe a policy in this file as enforcement supplied by the code.
 
 For the local dispatch exercise, run `node --test tests/linkarooie-academy.test.cjs` and replay both dispatch cases with `examples/linkarooie-academy/replay.cjs`. Compare the displayed evidence with the downloaded receipt. Include scripts loaded from HTML in any unused-file audit.
+
+For an original exercise, start with the [Maestro field study](docs/ACADEMY_TASTE_RESEARCH.md), [local canvas](taste/dispatch-desk/index.html) and [two-call replay](examples/linkarooie-academy/desk/README.md). Keep the public Academy empty.

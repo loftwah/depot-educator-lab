@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste · The release desk</title>
+<style>
+:root {--taste-ground:#f4f6fa;--taste-paper:#fff;--taste-ink:#151e37;--taste-ink-soft:#495570;--taste-line:#bdc6d6;--taste-accent:#3937ac;--taste-sans:system-ui,sans-serif;--taste-fixed:ui-monospace,monospace;--taste-focus:#b53509}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · The release desk
+Source: examples/linkarooie-academy/desk · 2026/12/24 AEDT · 2026/12/23 UTC
+Feels: Read one call sheet and decide which machine can help.
+Rules:
+- Set the question in 700 system type with -0.045em tracking and a line height of 1.03.
+- Keep the evidence and decision in equal columns until 45rem, then stack the evidence first.
+- Use 5px of #3937ac above the records and keep a thin 2px line between steps.
+- Reveal steps 80ms apart on a 4px rise. Keep them still with reduced motion.
+Swaps: No external fonts or imagery.
+Avoid: A colour verdict or an answer above the records.
+-->
+<template id="palette" data-name="Palette · light mode" data-w="520">
+<style>:host{display:block;background:white;color:var(--taste-ink);font:15px/1.6 var(--taste-sans);padding:24px}div{height:56px;border:1px solid var(--taste-line);background:linear-gradient(to right,#f4f6fa 42%,#fff 42% 82%,#bdc6d6 82% 88%,#495570 88% 92%,#151e37 92% 96%,#3937ac 96% 98%,#126048 98% 99%,#b53509 99%);margin-bottom:14px}</style>
+<div></div>
+#f4f6fa page · #fff ticket · #bdc6d6 lines<br>
+#495570 labels · #151e37 values · #3937ac controls<br>
+#126048 confirmation · #b53509 keyboard focus
+</template>
+<template id="fonts" data-name="Fonts · system families" data-w="470">
+<style>:host{display:block;background:white;color:var(--taste-ink);font:16px/1.5 var(--taste-sans);padding:24px}b{font-size:42px}section{font-family:var(--taste-fixed)}</style>
+<b>Aa 0123456789</b><br>System UI · 400 body · 650 values · 700 headings
+<section><b>Aa 0123456789</b><br>UI monospace · 700 run numbers</section>
+</template>
+<template id="type" data-name="Type scale · phone" data-w="460">
+<style>:host{display:block;background:white;color:var(--taste-ink);font:14px/1.4 var(--taste-sans);padding:24px}strong{display:block;font:700 34px/1.03 var(--taste-sans);letter-spacing:-.045em}b{display:block;font-size:18.7px}p{font-size:17px}</style>
+<strong>Who takes the call?</strong>Question · 700 · 34/35 · −0.045em
+<b>Look for the handoff</b>Section · 700 · 18.7/22 · normal
+<p>Which job needs a machine?</p>Body · 400 · 17/24 · normal<br>Label · 400 · 15.3/21.4 · normal
+</template>
+<template id="trace" data-name="Signature · job record" data-w="362">
+<style>:host{display:block;background:white;color:var(--taste-ink);font:17px/1.4 var(--taste-sans);padding:15px;border:1px solid var(--taste-line);border-top:5px solid var(--taste-accent)}h2,div{display:flex;align-items:center;justify-content:space-between}h2{margin:0;font-size:18.7px}span{color:var(--taste-accent);font:700 20px var(--taste-fixed)}section{padding:8px}div{position:relative;border-left:2px solid var(--taste-line);font-size:15.3px;padding:4.8px 0 4.8px 14px;color:var(--taste-ink-soft)}div:before{position:absolute;content:"";width:9px;height:9px;border:2px solid var(--taste-accent);background:white;left:-7px;border-radius:50%}b{font-size:17px;font-weight:650;color:var(--taste-ink)}small{font-size:15.3px;color:var(--taste-ink-soft)}</style>
+<h2>Workflow <span>#8842</span></h2>
+<section><div>Event<b>Accepted</b></div><div>Workflow<b>Created</b></div><div>Job<b>None created</b></div><div>Runners<b>2 idle</b></div><div>Deployment<b>Not requested</b></div></section>
+<small>A runner is a machine that picks up jobs.</small>
+</template>
+<template id="choice" data-name="Button · compare a question and a selection" data-w="398">
+<style>:host{display:grid;gap:8px;background:var(--taste-ground);padding:20px}button{font:17px/1.4 var(--taste-sans);text-align:left;color:var(--taste-ink);background:white;border:1px solid var(--taste-line);border-radius:7px;padding:12px 16px}button:hover,button:active,button[aria-pressed=true]{background:#e8e8ff;border-color:var(--taste-accent)}button:focus-visible{outline:3px solid var(--taste-focus);outline-offset:2px}</style>
+<button>Did the workflow create a job?</button><button aria-pressed="true">Is a runner free?</button>
+</template>
+<template id="transfer" data-name="Application · a booking handoff" data-w="410">
+<style>:host{display:block;background:white;color:var(--taste-ink);font:17px/1.4 var(--taste-sans);padding:24px;border-top:5px solid var(--taste-accent)}strong{font:700 14px var(--taste-fixed);color:var(--taste-accent)}h2{font-size:30px;line-height:1.03;letter-spacing:-.045em;margin:12px 0}</style>
+<strong>BOOKING #407</strong><h2>What should you resend?</h2>The booking is confirmed. The email failed. Check the booking number before sending another request.
+</template>
+</body>
+</html>
