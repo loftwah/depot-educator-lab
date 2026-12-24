@@ -23,6 +23,8 @@ The original queue case and CI proof remain at [the Academy index](https://maest
 
 ## Follow the release
 
+[The spare ticket](../examples/linkarooie-academy/trays) is a standalone first CI exercise. Start with the disputed count, then decide what the green result covers on the next PR. The downloadable file works offline. Keep live Academy placement separate.
+
 ```mermaid
 flowchart LR
     A["PR revision + patch"] --> B["GitHub Actions or Depot CI schedules"]
