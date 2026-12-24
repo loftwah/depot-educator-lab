@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; media-src blob:"
+  />
+  <title>Cut the tape · Maestro</title>
+  <link rel="stylesheet" href="edit.css" />
+  <main>
+    <header><strong>MAESTRO</strong> Local audio · 01</header>
+    <h1>Cut the tape</h1>
+    <p>
+      Make a two-minute radio cut. Add a voice or a sound, pause where the next clip should start, then split
+      and move the pieces.
+    </p>
+    <div class="actions">
+      <label class="primary">Add audio<input type="file" multiple accept="audio/*" id="add" /></label>
+      <label>Open saved edit<input type="file" accept=".json" id="open" /></label>
+      <button id="cancel" hidden>Cancel open</button>
+    </div>
+    <div id="news" role="status">Your files stay in this browser tab. Keep an edit file before closing.</div>
+    <section hidden id="desk">
+      <div class="deck">
+        <div class="top"><strong id="length"></strong><span id="cue"></span></div>
+        <canvas width="1200" height="128" aria-hidden="true"></canvas>
+        <audio controls preload="auto"></audio>
+        <div class="actions">
+          <button id="split">Split here</button><button id="undo">Undo</button><button id="redo">Redo</button>
+        </div>
+      </div>
+      <h2>Playing order</h2>
+      <ol></ol>
+      <div class="actions">
+        <button id="save" class="primary">Keep edit</button><button id="mix">Save WAV</button
+        ><button id="text">Save captions</button>
+      </div>
+      <p>
+        Check your labels before sharing. The caption file includes them. The edit file includes them and the
+        source fingerprints. Only the WAV includes audio.
+      </p>
+    </section>
+    <details>
+      <summary>How to reopen a cut</summary>
+      <p>
+        Keep the original files. In a fresh tab, choose Open saved edit, then add all the originals together.
+        They can have different names. The editor checks the exact bytes and decoded audio length before
+        replacing a cut. Use the same browser for matching playback.
+      </p>
+      <p>
+        Audio is mixed down to 44.1 kHz mono. Start with short clips under 12 MB each. A cut holds up to 64
+        pieces and two minutes of audio. No account or upload.
+      </p>
+    </details>
+  </main>
+  <script src="splice.js"></script>
+  <script src="edit.js"></script>
+</html>

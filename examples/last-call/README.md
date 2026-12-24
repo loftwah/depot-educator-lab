@@ -2,6 +2,12 @@
 
 **Release call** · Seven jobs checked the radio editor. Six passed. Find the last report before you hand the file to the producer.
 
+**Try the editor** · Open [Cut the tape](edit.html) in your browser from this checkout. Pick short recordings you can use. Pause and split a line, change its caption and move a sound to the top. Undo the move and listen again. Save the mono WAV, captions and edit separately. The workshop below tests the same WAV writer.
+
+Keep the original files. Open the edit in another tab and add those files together. Try a changed recording first. Its fingerprint should fail, even under the original name. A renamed original should work. Reopen with the same browser because decoding can differ. A matching source hash proves the input bytes, not identical playback across decoders.
+
+The editor works locally. A browser that blocks file access can use a local server from this directory with `python3 -m http.server 8136 --bind 127.0.0.1`. Visit `http://127.0.0.1:8136/edit.html` and stop the server with Ctrl+C when done. Keep sensitive material outside the served directory.
+
 **Developer replay** · From the repository root, run the comparison on a trusted machine with Python 3.11+, Node 22+ and a POSIX shell. Each invocation writes a fresh temporary directory. No package install or account is needed.
 
 ```sh
