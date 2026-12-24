@@ -27,6 +27,8 @@ Start at **Catch the duplicate**. Ask for a prediction before showing the run. T
 
 ## B · CI owner and next on-call
 
+For an offline shift with a saved incident receipt and a one-page handover, use [Two greens, no traffic](../examples/linkarooie-academy/watch). Keep the ECS and EKS probe packets separate.
+
 Start at **Keep or trial the runner**, then **Find the failed boundary** and **Find what is serving**. Accept a bounded pilot from the first packet. The second packet is a valid keep decision. If the participant reads only the fastest successful record, point to the cancelled attempt and have them tally the bill. In the dispatch case, the event and workflow run exist but no job was created; replacing the healthy runner cannot repair that. The transfer reaches a runner and waits for capacity, which is a different diagnosis. For the delivery handoff, a direct 200 with no ready service still needs a hold. Ask a different on-call operator to read the [EKS replay](https://github.com/loftwah/devops-refresher/pull/20) and show how the service and last-good digest would prove rollback. Ask them to identify the distinct AWS Java workload before borrowing its receipts.
 
 ## C · Release reviewer, analyst and hosting owner

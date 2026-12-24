@@ -1,0 +1,228 @@
+{
+  "format": "two-greens/1",
+  "scope": "synthetic offline exercise",
+  "pins": {
+    "refresher": "b8a0732d65cd5c2265b7a1b20a879d06bf2f6683",
+    "node": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+    "java": "588dbbc90bc35c14c3ae33282ecadb385c6875d9",
+    "javaSource": "b2d72ff92b1f3591734441bfc98e83085890bd98"
+  },
+  "java": {
+    "app": "aws-java",
+    "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+    "repository": "registry.example.invalid/aws-java",
+    "build": "Java CodeBuild",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "job": "Build and Test (Gradle)"
+  },
+  "node": {
+    "app": "demo-node-app",
+    "source": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+    "repository": "registry.example.invalid/demo-node-app",
+    "build": "ECS pipeline",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revision": "demo-v42"
+  },
+  "previous": {
+    "app": "demo-node-app",
+    "source": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+    "repository": "registry.example.invalid/demo-node-app",
+    "build": "ECS pipeline",
+    "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision": "demo-v41"
+  },
+  "incidents": {
+    "direct": {
+      "app": "demo-node-app",
+      "source": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+      "repository": "registry.example.invalid/demo-node-app",
+      "build": "ECS pipeline",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "demo-v42",
+      "status": 200,
+      "via": "workload",
+      "ready": false,
+      "observedAt": 20
+    },
+    "stale": {
+      "app": "demo-node-app",
+      "source": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+      "repository": "registry.example.invalid/demo-node-app",
+      "build": "ECS pipeline",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision": "demo-v41",
+      "status": 200,
+      "via": "service",
+      "ready": true,
+      "observedAt": 10
+    },
+    "wrong": {
+      "app": "demo-node-app",
+      "source": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+      "repository": "registry.example.invalid/demo-node-app",
+      "build": "ECS pipeline",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision": "demo-v42",
+      "status": 200,
+      "via": "service",
+      "ready": true,
+      "observedAt": 30
+    },
+    "rollback": {
+      "app": "demo-node-app",
+      "source": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+      "repository": "registry.example.invalid/demo-node-app",
+      "build": "ECS pipeline",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision": "demo-v41",
+      "status": 200,
+      "via": "service",
+      "ready": true,
+      "observedAt": 30
+    },
+    "ready": {
+      "app": "demo-node-app",
+      "source": "e74a0aa3c34ed386dc92c2ae9801bb081f05983e",
+      "repository": "registry.example.invalid/demo-node-app",
+      "build": "ECS pipeline",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision": "demo-v42",
+      "status": 200,
+      "via": "service",
+      "ready": true,
+      "observedAt": 30
+    }
+  },
+  "plan": {
+    "backend": "us-east-1",
+    "region": "ap-southeast-2",
+    "owner": "platform",
+    "reviewer": "PR reader",
+    "apply": "release role",
+    "serial": 8,
+    "current": 8,
+    "locked": false,
+    "change": "demo-v41 → demo-v42"
+  },
+  "results": {
+    "direct": "hold route",
+    "stale": "hold revision",
+    "rollback": "recovered",
+    "locked": "state owner",
+    "stalePlan": "new plan",
+    "fresh": "review only",
+    "wrong": "hold digest",
+    "ready": "ready"
+  },
+  "history": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      0
+    ]
+  ],
+  "decisions": [
+    {
+      "case": "The green build",
+      "decision": "Keep the releases separate",
+      "owner": "Release engineer",
+      "next": "Trace demo-node-app through its ECS pipeline."
+    },
+    {
+      "case": "ECS · the incident",
+      "decision": "Hold traffic",
+      "owner": "ECS operator",
+      "next": "Check the target group, then recover through the service."
+    },
+    {
+      "case": "ECS · recovery",
+      "decision": "Use the later response",
+      "owner": "On call",
+      "next": "Keep the last good task serving until the candidate has ready targets."
+    },
+    {
+      "case": "Terraform · two regions",
+      "decision": "Hand it to the platform owner",
+      "owner": "Platform",
+      "next": "Confirm the writer finished. Never force an unlock here."
+    },
+    {
+      "case": "Terraform · after unlock",
+      "decision": "Request a new plan at 8",
+      "owner": "PR reader",
+      "next": "Send the fresh reviewed plan to the release role."
+    },
+    {
+      "case": "EKS · packet A",
+      "decision": "Hold on image identity",
+      "owner": "EKS operator",
+      "next": "Inspect the deployment, endpoints and image ID before changing traffic."
+    },
+    {
+      "case": "EKS · packet B, same time",
+      "decision": "Accept this candidate",
+      "owner": "On call",
+      "next": "Monitor the service path and record the accepted revision."
+    }
+  ],
+  "usedHints": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}

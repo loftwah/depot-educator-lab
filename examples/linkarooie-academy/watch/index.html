@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two greens, no traffic · Maestro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f9;color:#08172d;font:17px/1.4 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:3vw 16px}header{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:3px solid;padding:10px 0;font:bold 14px monospace}
+h1{font-size:clamp(34px,7vw,72px);letter-spacing:-.04em;line-height:.99;margin:.4em 0}h2{font-size:clamp(23px,4vw,33px);letter-spacing:-.04em;margin:.3em 0}h3{margin:0 0 .3em}p{margin:.6em 0}
+#stage{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}section{min-width:0}article{background:#08172d;color:white;padding:18px;border-radius:6px}.route{width:100%;max-height:70px}#wire{stroke-dasharray:10 7}@media(prefers-reduced-motion:no-preference){#wire{animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-34}}}#strip{display:flex;gap:4px}#strip span{display:block;height:6px;flex:1;background:#475872}#strip .done{background:#b5ffbb}#strip .now{background:#ffad80}#tag{font-weight:800;color:#ffad80}dl{margin:0;overflow-wrap:anywhere}dt{font:14px monospace;color:#b9ceeb;border-top:1px solid #51617a;padding:9px 0 1px}dd{margin:0 0 8px;font-weight:650}button,a{font:inherit;color:inherit;cursor:pointer}button{display:block;min-height:46px;margin-top:9px;background:white;border:2px solid #182641;border-radius:5px;text-align:left;padding:10px 14px;font-weight:700;width:100%}button:hover{background:#d5e4ff}button.primary{color:white;background:#193fba}button:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #ee6507;outline-offset:2px}.small{font-size:15px}.hint{background:none;border:0;padding:4px 0;width:auto;text-decoration:underline}summary{cursor:pointer;padding:10px 0}pre{font:13px/1.45 monospace;overflow-wrap:anywhere;white-space:pre-wrap}#reply:not(:empty){padding:14px;border-left:5px solid #1e42a6;background:#d7e6ff;margin-top:14px}#reply.missed{border-color:#ae3413;background:#fee5d7}footer{font-size:14px;margin:24px 0}
+#handover{margin-top:20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 0;border-bottom:1px solid #8591a5;vertical-align:top}th{width:34%}#handover button{width:auto;display:inline-block} [hidden]{display:none!important}
+@media(max-width:700px){#stage{grid-template-columns:auto;gap:12px;margin-top:14px}article{padding:13px}dt{padding-top:5px}dd{margin-bottom:4px}#brief{font-size:15px}body{font-size:16px}h1{margin:.35em 0}}
+@media print{body{background:white;color:black;font-size:11pt}main{padding:0}h1{font-size:28pt}#stage,button,footer,details{display:none!important}table{font-size:10pt}tr{break-inside:avoid}}
+</style>
+<main>
+<header><span>MAESTRO / SHIFT 02</span><span>OFFLINE · SIMULATION</span></header>
+<h1>Two greens, no traffic</h1>
+<p id="brief">The Java check passed. A Node task answered. Customers still can’t get through. You’re on call.</p>
+<div id="stage">
+<section>
+<article><div id="strip"></div><p id="tag"></p><svg viewBox="0 0 348 68" class="route" aria-hidden="true">
+<g stroke="currentColor" stroke-width="2" fill="none">
+<path d="M35 18H156M192 18H313" stroke-dasharray="3 6" opacity=".6"/>
+<path id="wire" d="M35 18H313" stroke="#b5ffbb"/>
+<rect x="21" y="5" width="28" height="26" rx="5" fill="#193fba"/>
+<path d="M27 12h16m-16 6h16m-16 6h10"/>
+<circle cx="174" cy="18" r="14" fill="#193fba"/>
+<path d="M168 18h12m-5-5 5 5-5 5"/>
+<path d="M297 18l8-13h16l8 13-8 13h-16z" fill="#193fba"/>
+<path d="M307 18h12m-6-6v12"/>
+<path id="fault" d="M229 10l16 16m-16 0 16-16" stroke="#ffad80" stroke-width="4"/>
+</g><g fill="currentColor" text-anchor="middle" font-size="13" font-weight="700">
+<text x="36" y="53"></text><text x="174" y="53"></text><text x="310" y="53"></text>
+</g></svg><dl></dl></article>
+<details><summary>Inspect both builds and the probes</summary><pre></pre></details>
+</section>
+<section>
+<h2 tabindex="-1"></h2><div id="choices"></div>
+<div id="reply" role="status"></div><div id="next"></div>
+<button id="hint" class="hint">Get a hint</button><p class="small" id="clue" role="status"></p>
+</section>
+</div>
+<div id="handover" hidden><h2 tabindex="-1">Your shift handover</h2>
+<p id="summary"></p><p>Customers lost the Node route. The ECS service recovered on demo-v41. In the separate Helm exercise, packet B verified demo-v42. Keep the current builder.</p>
+<table><tbody></tbody></table>
+<p class="small">Simulated probes only. No live traffic, state changes or cloud charges from this exercise.</p>
+<button class="primary" id="save">Save incident receipt</button>
+<button onclick="window.print()">Print handover</button>
+<button onclick="location.reload()">Start again</button></div>
+<footer>Two synthetic packets from <a href="https://github.com/loftwah/aws-lab-java/tree/588dbbc90bc35c14c3ae33282ecadb385c6875d9/docs/release-replay">AWS Lab Java</a> and <a href="https://github.com/loftwah/devops-refresher/tree/b8a0732d65cd5c2265b7a1b20a879d06bf2f6683/aws-labs/workshop">DevOps Refresher</a>. <a href="https://github.com/loftwah/depot-educator-lab/tree/main/examples/linkarooie-academy/watch">Workshop notes</a></footer>
+</main>
+<script src="deck.js"></script>
+<script>
+const q=s=>document.querySelector(s), attempts=[], usedHints=[];
+let position=0;
+const dict={pins,java,node,previous,failure,incidents,plan};
+q("pre").textContent=JSON.stringify(dict,null,2);
+function render(){
+  const d=decisions[position],inc=incidents[d.incident],p=d.state;
+  let hint=0;
+  q("#strip").innerHTML=decisions.map((_,i)=>'<span class="'+(i<position?'done':i===position?'now':'')+'"></span>').join("");
+  q("#tag").textContent=(position+1)+" / "+decisions.length+" · "+d.label;
+  const rows=d.rows || (p?[
+    ["State · "+p.owner,p.backend+" · "+(p.locked?"locked":"unlocked")],
+    ["Workload",p.region+" · "+p.change],
+    ["Plan / current serial",p.serial+" / "+p.current],
+    ["Review → apply",p.reviewer+" → "+p.apply]
+  ]:[
+    ["Candidate","demo-v42 · aaaaaaaa…"],
+    ["Probe · "+inc.observedAt+" s",inc.revision+" · "+inc.digest.slice(7,15)+"…"],
+    ["HTTP "+inc.status+" · "+inc.via,inc.ready?"Service ready":"No ready service endpoint"]
+  ]);
+  const names=p?["State","Plan","Workload"]:position===0?["Java","Registry","Node"]:["Client","Service","Task"];
+  q(".route").querySelectorAll("text").forEach((el,i)=>el.textContent=names[i]);
+  const cut=position===0 || (p && p.locked) || (inc && !inc.ready);
+  q("#fault").style.display=cut?"":"none";
+  q("#wire").setAttribute("d",cut?"M35 18H222":"M35 18H313");
+  q("dl").replaceChildren();
+  for(const [name,value] of rows)for(const [tag,text] of [["dt",name],["dd",value]]){
+    const item=document.createElement(tag);item.textContent=text;q("dl").append(item);
+  }
+  q("h2").textContent=d.question;
+  for(const k of ["choices","reply","next","clue"])q("#"+k).replaceChildren();
+  q("#hint").hidden=false;
+  q("#hint").onclick=()=>{
+    q("#clue").textContent=d.hints[hint++];usedHints.push(position);
+    if(hint===d.hints.length)q("#hint").hidden=true;
+  };
+  d.choices.forEach((label,i)=>{
+    const button=document.createElement("button");
+    button.textContent=label;
+    button.onclick=()=>{
+      attempts.push([position,i]);const ok=i===d.correct;
+      q("#reply").className=ok?"":"missed";
+      q("#reply").textContent=(ok?"Agreed. ":"Try again. ")+d.why;
+      if(ok){
+        q("#choices").replaceChildren();q("#hint").hidden=true;q("#clue").textContent="";
+        const next=document.createElement("button");next.className="primary";
+        next.textContent=position+1===decisions.length?"Write handover":"Next call";
+        next.onclick=()=>{position++;if(position===decisions.length)finish();else render()};
+        q("#next").append(next);next.focus();
+      }else q("#reply").scrollIntoView({block:"nearest"});
+    };
+    q("#choices").append(button);
+  });
+  if(position){q("h2").focus({preventScroll:true});q("#stage").scrollIntoView()}
+}
+function finish(){
+  const packet={...receipt(attempts),usedHints};
+  q("#stage").hidden=true;q("#handover").hidden=false;
+  q("#summary").textContent="7 decisions · "+(attempts.length-7)+" revisions · "+usedHints.length+" hints";
+  for(const row of packet.decisions){
+    const tr=q("tbody").insertRow();const th=document.createElement("th");th.scope="row";th.textContent=row.case;tr.append(th);
+    tr.insertCell().textContent=row.decision+". "+row.owner+" → "+row.next;
+  }
+  q("#save").onclick=()=>{
+    const a=document.createElement("a");a.download="two-greens.json";
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:"application/json"}));
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  q("#handover h2").focus();
+}
+render();
+</script>
+</html>
