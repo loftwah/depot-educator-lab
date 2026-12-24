@@ -1,0 +1,80 @@
+{
+  "pilot": {
+    "runtime": "3.13.14",
+    "machine": "arm64",
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_app.py"
+    ],
+    "test_sha256": "daa1ed3a74c6d3f0481d50d8f8a4c5b7ed3fa63495c9535725ea700f237cfa63",
+    "alert_s": 0.4,
+    "limit_s": 0.8,
+    "attempts": [
+      {
+        "change": "failure",
+        "events": [],
+        "wall_s": 0.0404983339831233,
+        "exit": 1,
+        "reaped": true,
+        "assertion": true,
+        "input_sha256": "172bebf760471ba6dfdad21b5e7ccbad0efea542c7336dae49263ac3bba8c974"
+      },
+      {
+        "change": "idle",
+        "events": [
+          [
+            "alert",
+            0.4025966660119593
+          ],
+          [
+            "stop",
+            0.8016641660360619
+          ]
+        ],
+        "wall_s": 0.8024629580322653,
+        "exit": -9,
+        "reaped": true,
+        "assertion": false,
+        "input_sha256": "2b33e8c314dbc7728bdc1ce6b94290a2db9bcbf941ff66792bd699248b47ed61"
+      },
+      {
+        "change": "restore",
+        "events": [],
+        "wall_s": 0.038115042028948665,
+        "exit": 0,
+        "reaped": true,
+        "assertion": false,
+        "input_sha256": "fec7aa11f44b689448d6a23f08ecb890d5da23e07073f83035c27e38f639d390"
+      }
+    ],
+    "workspace_removed": true,
+    "verified_changes": 1,
+    "wall_s_per_change": 0.8810763340443373,
+    "new_provider_cost_usd": 0,
+    "operating_cost": null
+  },
+  "archive": {
+    "source": "f59f89b0f442184ad00fb5dc2ae99e48fa4ccf1a",
+    "local_s": [
+      62.62,
+      44.87,
+      65.93,
+      50.29
+    ],
+    "depot_s": 84.0,
+    "github_s": null,
+    "usage_window_run_ids": [
+      "3q35nrm4jw",
+      "m19vt8dpgf",
+      "bhc3jd82t3"
+    ],
+    "execution_s": 99.0,
+    "period_sandbox_minutes": 2,
+    "allocated_charge": null,
+    "verdict": "collect"
+  }
+}

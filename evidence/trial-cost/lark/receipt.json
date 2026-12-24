@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "sha256": "d588ae1370613e76f2dafccf1cd74e78cef056f08a585dd32dad8537f0c3bf87",
+  "case": "lark",
+  "rule": "Require \u226520% lower median feedback and \u226410% higher USD cost per verified change with unchanged checks and outputs.",
+  "decision": "reject",
+  "reason": "REJECT weakened checks"
+}

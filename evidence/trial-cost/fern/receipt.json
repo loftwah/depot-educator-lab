@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "sha256": "2dc0fcda284d6e68084f3ab1c037ea9a276e8b44e525c993dfc10ab918db281d",
+  "case": "fern",
+  "rule": "Require \u226520% lower median feedback and \u226410% higher USD cost per verified change with unchanged checks and outputs.",
+  "lanes": {
+    "incumbent": {
+      "attempts": 5,
+      "verified": 3,
+      "feedback_s": {
+        "fern-1": 650,
+        "fern-2": 550,
+        "fern-3": 600
+      },
+      "median_s": 600,
+      "billed_s": 1735,
+      "cents": 600,
+      "cents_each": 200.0
+    },
+    "candidate": {
+      "attempts": 5,
+      "verified": 3,
+      "feedback_s": {
+        "fern-1": 500,
+        "fern-2": 400,
+        "fern-3": 450
+      },
+      "median_s": 450,
+      "billed_s": 1285,
+      "cents": 630,
+      "cents_each": 210.0
+    }
+  },
+  "decision": "pilot",
+  "faster_pct": 25.0,
+  "dearer_pct": 5.0
+}
