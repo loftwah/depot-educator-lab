@@ -1,0 +1,11 @@
+lane,change,source,lock,cache,attempt,result,checks,artifact,queue,setup,checkout,restore,execute,upload,verify,idle,billed_seconds,compute_cents,transfer_cents,storage_cents
+incumbent,reed-1,pr0,v1,cold,1,failed,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+incumbent,reed-1,pr0,v1,cold,2,pass,count+retry,reed-1-bundle,15,10,15,50,285,15,20,0,395,172,5,3
+incumbent,reed-2,pr1,v1,warm,1,cancelled,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+incumbent,reed-2,pr1,v1,warm,2,pass,count+retry,reed-2-bundle,15,10,15,5,230,15,20,0,295,172,5,3
+incumbent,reed-3,pr2,v2,changed,1,pass,count+retry,reed-3-bundle,15,10,15,35,310,15,20,0,405,172,5,3
+candidate,reed-1,pr0,v1,cold,1,failed,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+candidate,reed-1,pr0,v1,cold,2,pass,count+retry,reed-1-bundle,15,10,15,50,165,15,20,0,275,192,5,3
+candidate,reed-2,pr1,v1,warm,1,cancelled,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+candidate,reed-2,pr1,v1,warm,2,pass,count+retry,reed-2-bundle,15,10,15,5,110,15,20,0,175,192,5,3
+candidate,reed-3,pr2,v2,changed,1,pass,count+retry,reed-3-bundle,15,10,15,35,190,15,20,0,285,,5,3
