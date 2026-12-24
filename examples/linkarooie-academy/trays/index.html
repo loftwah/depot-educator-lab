@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The spare ticket · Linkarooie</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#edf2ef;--paper:white;--ink:#142933;--hint:#9fe4c5;--ticket:#ffbe80;--line:#8a9caa}
+@media(prefers-color-scheme:dark){:root{--bg:#101825;--paper:#192638;--ink:#eff5ff;--line:#8199ac}}
+body{margin:0 auto;padding:24px 16px;max-width:780px;color:var(--ink);background:var(--bg);font:17px/1.45 system-ui}
+header,nav,.rack{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:bold clamp(33px,7vw,61px)/1.06 Georgia;margin:.45em 0}
+h2{font-size:1.25em;margin:.8em 0 .55em;line-height:1.2}
+small,header{font:700 14px ui-monospace,monospace}
+.rack{background:var(--paper);border-radius:16px;padding:16px;justify-content:start}
+.rack span{display:flex;align-items:center;gap:7px;font-weight:700}
+b{display:inline-grid;place-items:center;width:34px;height:48px;background:var(--ticket);color:#142933;font:700 24px monospace;border-radius:4px;border-bottom:3px dashed #543c32}
+span+span b{background:var(--hint)}
+button,a{font:inherit;color:inherit}
+button{padding:11px 14px;min-height:46px;border:1px solid var(--line);background:var(--paper);text-align:left;border-radius:9px;cursor:pointer}
+button:hover,:focus-visible{outline:3px solid #4688e6;outline-offset:2px}
+#options{display:grid;gap:10px;margin-bottom:16px}
+#note:not(:empty){margin:16px 0;padding:14px;background:var(--ticket);color:#142933;border-radius:9px}
+#note.ok:not(:empty){background:var(--hint)}
+details{margin:20px 0}
+summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<header>LINKAROOIE / PR CHECK <small id="count"></small></header>
+<main>
+<h1>The spare ticket</h1>
+<div class="rack" id="rack"></div>
+<section aria-labelledby="question">
+<p id="context"></p>
+<h2 id="question" tabindex="-1"></h2>
+<div id="options"></div>
+<div role="status" id="note"></div>
+<nav><button id="hint">Hint</button><button id="save">Save receipt</button><button id="reset">Reset</button></nav>
+</section>
+</main>
+<details><summary>Read the tickets</summary>
+<p>Each letter identifies an event for one tenant. A retry carries the same letter. Each tenant owns its own set of letters. The daily report counts visits to the links profile on 5 December.</p>
+<p>Continuous integration checks small changes as the team combines them. A runner executes the job. A scheduler chooses when and where to send it. The time you spend waiting includes the queue, even before a runner starts.</p>
+</details>
+<details><summary>Reproduce the incident</summary>
+<p>Offline model using the <a href="https://github.com/loftwah/spring-boot-microservices-lab/tree/3689a22b7286aaf15da35b099df9bcd6f7088122/services/linkarooie-analytics-worker">Spring worker fixture</a>. The final PR and job timings are fictional. No live cluster or release.</p>
+<p>Developer · From the pinned worker directory, run <code>./gradlew test --rerun-tasks --console=plain</code>. Check the daily total and distinct stored IDs for both tenants.</p>
+<p>Reviewer · A retry can inflate the customer report. Hold the merge until the log covers the same inputs and patch, then check release approval separately.</p>
+<p>Prompt · Ask me which evidence covers this checkout. Let me predict the Fern and Moss totals before showing the result. Ask for my smallest fix, then give me a fresh case and check my handover. Stay offline.</p>
+<a href="https://github.com/loftwah/depot-educator-lab/tree/main/examples/linkarooie-academy/trays">Source, commands and recovery</a>
+</details>
+<p id="persist"></p>
+<script>
+const $=id=>document.getElementById(id)
+const key="spare-ticket-v1"
+const deck=[
+ ['Delivery check passed for one ticket. PR 42 now writes the daily total after every delivery. Retries leave stored IDs unchanged.',
+ 'What will the daily report show?', ['Fern 2 · Moss 1','Fern 3 · Moss 1','Fern 2 · Moss 0'],1,
+ 'Follow the daily write.', 'The second A misses the insert but reaches the daily write.',
+ 'The store has A and B for Fern. Its report shows 3. A single delivery never tested the retry.'],
+ ['Green · PR 41 · same filenames. PR 42 · only the one-ticket check has run.',
+ 'Which result belongs on this PR?', ['Accept the green job for 41','Check that the app boots on 42','Test both tenants and the retry on 42'],2,
+ 'Compare revisions first.','A healthy service can still miscount.',
+ 'RED · PR 42 · Fern expected 2, observed 3. Moss expected 1, observed 1.'],
+ ['The worker already inserts each tenant and event ID once. A duplicate insert writes zero rows.',
+ 'When should the daily count rise?', ['After every delivery','When the insert writes a row','Once per event ID across all tenants'],1,
+ 'Moss owns an A too.','Follow the insert result in the transaction.',
+ 'The same assertion passes. Fern 2, Moss 1. A new Fern C raises Fern to 3. Keep the worker transaction.'],
+ ['Five teams ask for a second opinion. The check takes 40 ms with local inputs. The PR job is mandatory.',
+ 'Where can I check an edit now?',null,0,'Keep the PR result.','A quick check can run twice.','Run locally for feedback. Still require the shared check.'],
+ ['The workflow meets its target. The report failed because the assertion omitted retries.',
+ 'What should change after fixing the test?',null,1,'A faster runner would miss the same bug.','The workflow is healthy.','Keep the existing GitHub workflow.'],
+ ['An organisation wants GitHub scheduling. The ready queue is short. Matched tests spend most of their time executing on the worker.',
+ 'Which trial preserves scheduling?',null,2,'Keep the workflow and compare hardware.','This organisation can try a new runner.','Trial runner hardware with the same checks. Preserve a fallback.'],
+ ['Tests take twelve seconds. Packaging the image takes six minutes. The team wants the same tests and scheduler.',
+ 'Which stage deserves the trial?',null,3,'Follow the longest stage.','Move only the image build.','Compare the Docker build alone and verify the returned digest.'],
+ ['A personal repo needs separate scheduling. The owner is willing to check workflow compatibility.',
+ 'Which option can change dispatch?',null,4,'A runner alone still waits on GitHub dispatch.','The separate scheduler supports personal repositories.','Evaluate Depot CI. Check every action and permission first. No migration is authorised.'],
+ ['Transfer · PR 53. A boot check is green on this revision. The last full test covered 52. The new worker groups event IDs across both tenants.',
+ 'Can the release owner promote 53?', ['Yes. The service started on 53.','Hold. Retry the image upload.','Hold. Test the tenant boundary on 53.'],2,
+ 'What does a boot check prove?','The new report can lose an event for Moss even though both profiles are healthy.',
+ 'Hold. Startup passed on 53. The earlier suite covers 52. Check tenant isolation before any release.']
+]
+const lanes=['Run locally too','Keep GitHub Actions','Trial a Depot runner','Trial a remote Docker build','Evaluate Depot CI']
+const select=i=>deck[i][2]||lanes
+const data={revision:'3689a22b7286aaf15da35b099df9bcd6f7088122',mode:'offline model',history:[]}
+let i=0,hints=0
+function score(a){
+  if(a===null){hints++;return}
+  if(a===deck[i][3]){i++;hints=0}
+}
+function display(){
+  $('count').textContent=i===deck.length?'HANDOVER':(i+1)+' / '+deck.length
+  $('options').replaceChildren()
+  $('hint').hidden=i===deck.length
+  $('rack').innerHTML=i>=8?'<span>Fern <b>A</b><b>C</b><b>C</b></span><span>Moss <b>C</b><b>B</b></span>':'<span>Fern <b>A</b><b>A</b><b>B</b></span><span>Moss <b>A</b></span>'
+  if(i===deck.length){
+    $('question').textContent='Keep the release on hold'
+    $('context').textContent='Fern needs two visits and Moss needs two. Ask for the retry and tenant check on PR 53. Keep the receipt for the next reviewer.'
+    return
+  }
+  $('question').textContent=deck[i][1]
+  $('context').textContent=deck[i][0]
+  select(i).forEach((option,a)=>{
+    const b=document.createElement('button')
+    b.textContent=option
+    b.onclick=()=>act(a)
+    $('options').append(b)
+  })
+}
+function persist(){
+  try{
+    localStorage.setItem(key,JSON.stringify(data))
+    $('persist').textContent='Attempts resume in this browser. Reset clears them.'
+  }catch{$('persist').textContent='Storage unavailable. Save a receipt before leaving.'}
+}
+function act(a){
+  const d=deck[i],ok=a===d[3]
+  const note=a===null?d[hints===0?4:5]:ok?d[6]:wrong(i,a)
+  data.history.push({i,a,choice:a===null?'Hint':select(i)[a],ok,note,ms:Date.now()-data.start})
+  score(a)
+  persist()
+  if(ok){display();$('question').focus()}
+  $('note').className=ok?'ok':''
+  $('note').textContent=note
+  $('note').scrollIntoView({block:'nearest'})
+}
+function wrong(i,a){
+  if(i===0)return 'The daily write still runs for Fern’s second A. Count the writes separately from the stored IDs.'
+  if(i===1)return a===0?'Green on 41 cannot test a change on 42.':'Startup succeeds even with a wrong daily count.'
+  if(i===2)return a===0?'Fern got 3. The retry reached the total.':'Moss got 0 because Fern used A first.'
+  if(i===8)return 'The total for Moss is 1 instead of 2. Check what the shared C displaced in the worker.'
+  return [ 'A remote queue delays instant feedback.', 'The scheduler and hardware meet the target.', 'The team wants the same scheduler and faster test execution.', 'Test execution is only twelve seconds.', 'The scheduler must change. Runner swaps still rely on GitHub.'][i-3]
+}
+$('hint').onclick=()=>act(null)
+$('save').onclick=()=>{
+  const file=new Blob([JSON.stringify({...data,complete:i===deck.length},null,2)],{type:'application/json'})
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(file);a.download='pr-handover.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('reset').onclick=()=>{data.start=Date.now();data.history=[];i=hints=0;$('note').textContent='';display();persist();$('question').focus()}
+data.start=Date.now()
+try{
+  const prior=JSON.parse(localStorage.getItem(key))
+  if(prior&&prior.revision===data.revision&&Number.isFinite(prior.start)&&Array.isArray(prior.history)){
+    for(const row of prior.history){
+      if(i!==row.i||i>=deck.length||!(row.a===null||Number.isInteger(row.a)&&select(i)[row.a]))break
+      data.history.push(row);score(row.a)
+    }
+    data.start=prior.start
+  }
+}catch{}
+display();persist()
+</script>
+</html>
