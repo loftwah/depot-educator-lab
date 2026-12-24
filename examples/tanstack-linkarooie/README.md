@@ -57,3 +57,5 @@ Vite produces three isolated previews. The seeded link to a previous release typ
 ![Repaired signed-out phone preview](../../evidence/linkarooie-profile-destination/recovery-mobile-touch-profile.png)
 
 [Revision-to-preview receipt](../../evidence/linkarooie-profile-destination/receipt.json) · [Hosting decisions and provider boundaries](../../docs/LINKAROOIE_ACADEMY.md#platform-handoff)
+
+[Replay the same failure in a local Worker and challenge three hosting plans](HANDOVER.md).
