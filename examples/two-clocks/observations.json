@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "kind": "local-working-tree-replay",
+  "run_id": "public-proof",
+  "status": "passed",
+  "claim_scope": "Local synthetic fixture only; no Depot run, speed comparison, video or human replay.",
+  "remote": {
+    "status": "unverified",
+    "provider": "Depot CI",
+    "run_id": null,
+    "run_url": null
+  },
+  "source": {
+    "snapshot_sha256": "dac6e9820af76f72cd56b2b2a567998cd54cee623c140f69ff263f72775b765f",
+    "files": {
+      "examples/working-tree-proof/app.py": "fec7aa11f44b689448d6a23f08ecb890d5da23e07073f83035c27e38f639d390",
+      "examples/working-tree-proof/test_app.py": "daa1ed3a74c6d3f0481d50d8f8a4c5b7ed3fa63495c9535725ea700f237cfa63",
+      "scripts/proof.py": "122e264b07ea79c4d48927370e01b42e00e520f53dc0a24785d5e390fa8c7dfb",
+      ".depot/workflows/proof.yml": "8aaf16d08c2f299645dad7f384dff92e717ede9a197e0f0e3b9a9a9a427438e8"
+    },
+    "lab_git_commit": "28aed33287ee657abe0a6817d4e229fa5543f312",
+    "identity_note": "File hashes identify these exact working-tree inputs. A commit alone is insufficient."
+  },
+  "fixture_baseline_commit": "4dc311a347b2d0183440fa1c5bba0598f67cb267",
+  "environment": {
+    "python": "3.13.14 (main, Jun 10 2026, 12:24:04) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "logical_cpu_count": 14,
+    "hardware_equivalence": "not established",
+    "region": null,
+    "depot_cli": "not invoked",
+    "dependencies": "Python standard library only"
+  },
+  "cache": {
+    "intended": "not benchmarked",
+    "observed": "not measured"
+  },
+  "started_at": {
+    "utc": "2026/12/24 00:48:52 UTC",
+    "melbourne": "2026/12/24 11:48:52 AEDT (Australia/Melbourne)"
+  },
+  "finished_at": {
+    "utc": "2026/12/24 00:48:53 UTC",
+    "melbourne": "2026/12/24 11:48:53 AEDT (Australia/Melbourne)"
+  },
+  "total_harness_seconds": 0.394956,
+  "measurement_note": "Wall duration of local test processes, not provider performance. Queue is unobserved.",
+  "cost": {
+    "currency": null,
+    "actual": null,
+    "estimated": null,
+    "external_billable_calls": 0,
+    "note": "No external calls; local compute cost unmeasured."
+  },
+  "phases": [
+    {
+      "name": "baseline",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expectation_met": true,
+      "fixture_head": "4dc311a347b2d0183440fa1c5bba0598f67cb267",
+      "working_tree_status": "",
+      "started_at": {
+        "utc": "2026/12/24 00:48:52 UTC",
+        "melbourne": "2026/12/24 11:48:52 AEDT (Australia/Melbourne)"
+      },
+      "finished_at": {
+        "utc": "2026/12/24 00:48:52 UTC",
+        "melbourne": "2026/12/24 11:48:52 AEDT (Australia/Melbourne)"
+      },
+      "execution_seconds": 0.037857,
+      "queue_seconds": null,
+      "log": "baseline.log",
+      "patch": "baseline.patch",
+      "app": "baseline.app.py"
+    },
+    {
+      "name": "regression",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expectation_met": true,
+      "fixture_head": "4dc311a347b2d0183440fa1c5bba0598f67cb267",
+      "working_tree_status": "M app.py",
+      "started_at": {
+        "utc": "2026/12/24 00:48:52 UTC",
+        "melbourne": "2026/12/24 11:48:52 AEDT (Australia/Melbourne)"
+      },
+      "finished_at": {
+        "utc": "2026/12/24 00:48:53 UTC",
+        "melbourne": "2026/12/24 11:48:53 AEDT (Australia/Melbourne)"
+      },
+      "execution_seconds": 0.044238,
+      "queue_seconds": null,
+      "log": "regression.log",
+      "patch": "regression.patch",
+      "app": "regression.app.py"
+    },
+    {
+      "name": "fixed",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expectation_met": true,
+      "fixture_head": "4dc311a347b2d0183440fa1c5bba0598f67cb267",
+      "working_tree_status": "",
+      "started_at": {
+        "utc": "2026/12/24 00:48:53 UTC",
+        "melbourne": "2026/12/24 11:48:53 AEDT (Australia/Melbourne)"
+      },
+      "finished_at": {
+        "utc": "2026/12/24 00:48:53 UTC",
+        "melbourne": "2026/12/24 11:48:53 AEDT (Australia/Melbourne)"
+      },
+      "execution_seconds": 0.039388,
+      "queue_seconds": null,
+      "log": "fixed.log",
+      "patch": "fixed.patch",
+      "app": "fixed.app.py"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "source/examples/working-tree-proof/app.py",
+      "sha256": "fec7aa11f44b689448d6a23f08ecb890d5da23e07073f83035c27e38f639d390",
+      "bytes": 734
+    },
+    {
+      "path": "source/examples/working-tree-proof/test_app.py",
+      "sha256": "daa1ed3a74c6d3f0481d50d8f8a4c5b7ed3fa63495c9535725ea700f237cfa63",
+      "bytes": 853
+    },
+    {
+      "path": "source/scripts/proof.py",
+      "sha256": "122e264b07ea79c4d48927370e01b42e00e520f53dc0a24785d5e390fa8c7dfb",
+      "bytes": 13387
+    },
+    {
+      "path": "source/.depot/workflows/proof.yml",
+      "sha256": "8aaf16d08c2f299645dad7f384dff92e717ede9a197e0f0e3b9a9a9a427438e8",
+      "bytes": 795
+    },
+    {
+      "path": "baseline.log",
+      "sha256": "3061d2703cf38b9fe21771c451827f9fbc521e22b61059768d60b1b71dbe5331",
+      "bytes": 476
+    },
+    {
+      "path": "baseline.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "baseline.app.py",
+      "sha256": "fec7aa11f44b689448d6a23f08ecb890d5da23e07073f83035c27e38f639d390",
+      "bytes": 734
+    },
+    {
+      "path": "regression.log",
+      "sha256": "974f7f26f21435bc51554395a2fb3b5dbb9ec77f63e33e3a6b649ffea3503d37",
+      "bytes": 987
+    },
+    {
+      "path": "regression.patch",
+      "sha256": "561cfc642c9dd4d680c08c4923632b4e16c05bc1daeba15902d0deacf6ccda3e",
+      "bytes": 612
+    },
+    {
+      "path": "regression.app.py",
+      "sha256": "66272d3203623566de13498c4c73e209d7969af22024be1132f7879ea90094ed",
+      "bytes": 734
+    },
+    {
+      "path": "fixed.log",
+      "sha256": "3061d2703cf38b9fe21771c451827f9fbc521e22b61059768d60b1b71dbe5331",
+      "bytes": 476
+    },
+    {
+      "path": "fixed.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "fixed.app.py",
+      "sha256": "fec7aa11f44b689448d6a23f08ecb890d5da23e07073f83035c27e38f639d390",
+      "bytes": 734
+    }
+  ],
+  "independent_replay": {
+    "status": "pending",
+    "reviewer": null
+  },
+  "human_recording": {
+    "status": "pending",
+    "uncut_seconds": null
+  },
+  "approval": null,
+  "publication_receipt": null,
+  "integrity_limit": "Unsigned local manifest: hashes detect edited bytes, not fabrication by an author."
+}

@@ -6,6 +6,8 @@
 
 [Try the offline build clinic](examples/clinic/README.md). Change one line and predict whether Docker will reinstall the dependencies.
 
+[Where did the eight seconds go?](examples/two-clocks/README.md) Replay the timing bug and inspect a Maestro release with 270 milliseconds to spare.
+
 ## Current release boundary
 
 **The first Maestro Academy release is deliberately empty.** It has a branded shell and navigation, with **zero** published lessons, courses, learning paths, workshops or placeholders. Old learning artefacts stay as source/history and do not appear in build manifests, search, offline bundles or public navigation. Do not present an archived lesson link as a current working Academy destination.

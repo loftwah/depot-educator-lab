@@ -1,0 +1,73 @@
+{
+  "checked": "2026-12-24T00:47:29.853825+00:00",
+  "origin": "public",
+  "rights": "Links and factual references only. No republication of source pages.",
+  "sources": {
+    "app.py": {
+      "kind": "fixture",
+      "url": "https://raw.githubusercontent.com/loftwah/depot-educator-lab/28aed33287ee657abe0a6817d4e229fa5543f312/examples/working-tree-proof/app.py",
+      "anchor": "return finished_at - queued_at",
+      "sha256": "fec7aa11f44b689448d6a23f08ecb890d5da23e07073f83035c27e38f639d390"
+    },
+    "test_app.py": {
+      "kind": "test",
+      "url": "https://raw.githubusercontent.com/loftwah/depot-educator-lab/28aed33287ee657abe0a6817d4e229fa5543f312/examples/working-tree-proof/test_app.py",
+      "anchor": "elapsed_seconds(0, 8, 20), 20",
+      "sha256": "daa1ed3a74c6d3f0481d50d8f8a4c5b7ed3fa63495c9535725ea700f237cfa63"
+    },
+    "proof.py": {
+      "kind": "verifier",
+      "url": "https://raw.githubusercontent.com/loftwah/depot-educator-lab/28aed33287ee657abe0a6817d4e229fa5543f312/scripts/proof.py",
+      "anchor": "[0, 1, 0]",
+      "sha256": "122e264b07ea79c4d48927370e01b42e00e520f53dc0a24785d5e390fa8c7dfb"
+    },
+    "release": {
+      "kind": "field report",
+      "url": "https://api.github.com/repos/loftwah/app-composer/issues/comments/8013486874",
+      "anchor": "119.730",
+      "sha256": "c4b4cc56d668218321a667b0839519f43609fc937ff3d26b1086018a970bfdbb"
+    },
+    "before": {
+      "kind": "old source",
+      "url": "https://raw.githubusercontent.com/loftwah/app-composer/7034690a23fa718fa3a3211f0cefed814ef162e2/scripts/audit-publication.mjs",
+      "anchor": "let result = await get(path);",
+      "sha256": "12c85b9fcc595bc4dcebdecdfb05a922bbeecd929e1b6cd3505f4c371ae599c9"
+    },
+    "after": {
+      "kind": "revised source",
+      "url": "https://raw.githubusercontent.com/loftwah/app-composer/feaf57472cd575ca12d0adb5b1d5f475bdcd46db/scripts/audit-publication.mjs",
+      "anchor": "const results = await Promise.all(paths.map(get));",
+      "sha256": "4fd4759f8fe70e93a676f8ab3d0e68782d01cb439aff4be07f858cda7107dd56"
+    },
+    "depot": {
+      "kind": "vendor guide",
+      "url": "https://depot.dev/resources/guides/how-can-i-benchmark-build-execution-speed-across-ci-platforms",
+      "anchor": "queue time",
+      "sha256": "f356be17539ae50b24c9b98dc9f693c3040d6c39924411c9db92b81d442ce931"
+    },
+    "mcp": {
+      "kind": "consent",
+      "url": "https://developers.google.com/notebook/docs/mcp",
+      "anchor": "https://www.googleapis.com/auth/notebook",
+      "sha256": "c3963e10c52646ae9d8c43599cbc2f44f23669ce9bb9b9ff4a779633527f6114"
+    },
+    "list": {
+      "kind": "REST reference",
+      "url": "https://developers.google.com/notebook/reference/rest/v1/notebooks/list",
+      "anchor": "GET https://notebook.googleapis.com/v1/notebooks",
+      "sha256": "c05dfa1dae6832a6e87b1629c1d262b130c816ac9067da6d6a1b2225b893f7bb"
+    },
+    "tools": {
+      "kind": "MCP discovery",
+      "url": "https://notebook.googleapis.com/mcp",
+      "anchor": "ask_notebook",
+      "sha256": "5dc72d579b085d14ff773a6526811cc9f1ac4bf447d94c580bf0d3522046ce8c"
+    },
+    "roadmap": {
+      "kind": "preview roadmap",
+      "url": "https://developers.google.com/notebook/docs/roadmap",
+      "anchor": "Generating artifacts",
+      "sha256": "01f250f3361e82cccdda09ee704fbb8b1ad78dee17b2163d665e583b0b06b1c0"
+    }
+  }
+}

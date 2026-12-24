@@ -1,0 +1,18 @@
+{
+  "status": "DRY RUN ONLY",
+  "question": "Would a faster build machine have saved the Maestro release that took 119.730 seconds?",
+  "evidence": "manifest.json",
+  "links": [
+    "https://raw.githubusercontent.com/loftwah/depot-educator-lab/28aed33287ee657abe0a6817d4e229fa5543f312/examples/working-tree-proof/app.py",
+    "https://raw.githubusercontent.com/loftwah/depot-educator-lab/28aed33287ee657abe0a6817d4e229fa5543f312/examples/working-tree-proof/test_app.py",
+    "https://raw.githubusercontent.com/loftwah/depot-educator-lab/28aed33287ee657abe0a6817d4e229fa5543f312/scripts/proof.py",
+    "https://api.github.com/repos/loftwah/app-composer/issues/comments/8013486874",
+    "https://raw.githubusercontent.com/loftwah/app-composer/7034690a23fa718fa3a3211f0cefed814ef162e2/scripts/audit-publication.mjs",
+    "https://raw.githubusercontent.com/loftwah/app-composer/feaf57472cd575ca12d0adb5b1d5f475bdcd46db/scripts/audit-publication.mjs",
+    "https://depot.dev/resources/guides/how-can-i-benchmark-build-execution-speed-across-ci-platforms",
+    "https://developers.google.com/notebook/docs/mcp",
+    "https://developers.google.com/notebook/reference/rest/v1/notebooks/list",
+    "https://developers.google.com/notebook/docs/roadmap"
+  ],
+  "excluded": "tools/list is a POST. Review separately. No consent or uploads."
+}
