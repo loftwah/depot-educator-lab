@@ -43,4 +43,25 @@ function assemble(list, rate = 44100) {
   return { samples, blob: new Blob([data], { type: "audio/wav" }), cues };
 }
 
-if (typeof module !== "undefined") module.exports = { assemble };
+// Match only our canonical 44-byte header. Browser decoders can change a
+// sample by one unit on the way through floating point. Other formats use
+// the normal decoder for downmixing and resampling.
+function readMaster(data, rate = 44100) {
+  if (data.byteLength <= 44 || data.byteLength % 2) return null;
+  const view = new DataView(data);
+  const tag = offset => view.getUint32(offset);
+  const size = offset => view.getUint32(offset, true);
+  const word = offset => view.getUint16(offset, true);
+  if (
+    tag(0) !== 0x52494646 || size(4) !== data.byteLength - 8 || // RIFF
+    tag(8) !== 0x57415645 || tag(12) !== 0x666d7420 || // WAVE, fmt
+    size(16) !== 16 || word(20) !== 1 || word(22) !== 1 ||
+    size(24) !== rate || size(28) !== rate * 2 || word(32) !== 2 || word(34) !== 16 ||
+    tag(36) !== 0x64617461 || size(40) !== data.byteLength - 44 // data
+  ) return null;
+  const samples = new Int16Array(size(40) / 2);
+  for (let i = 0; i < samples.length; i++) samples[i] = view.getInt16(44 + i * 2, true);
+  return samples;
+}
+
+if (typeof module !== "undefined") module.exports = { assemble, readMaster };
