@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two green lights · Incident mirror</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:720px;margin:0 auto;padding:clamp(14px,3vw,32px);background:#102532;color:#fcf7ed;font:18px/1.45 system-ui}
+h1{font:700 clamp(32px,7vw,54px)/1 Georgia;margin:16px 0}
+h2{font-size:1.2em;margin-bottom:.5em}
+p{margin:.65em 0}
+input{width:100%;font:inherit;padding:8px 0}
+input::file-selector-button,button{background:#fff6df;color:#102532;cursor:pointer;padding:12px;border:0;border-radius:7px;font-weight:700;min-height:46px}
+input::file-selector-button{margin-right:12px}
+button{font-size:1em;text-align:left}
+button:hover,:focus-visible{outline:3px solid #55e3cb;outline-offset:4px}
+#calls,#runs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr))}
+article{border-top:1px solid #91aab4;padding:10px 0}
+b{display:block;font:700 22px monospace;color:#87eacf}
+small{font:700 14px monospace;letter-spacing:.06em;color:#87eacf}
+#out:not(:empty){padding:12px;background:#ffc583;color:#102532;border-radius:6px}
+#out.done{background:#87eacf}
+</style>
+<small>MAESTRO / INCIDENT MIRROR</small>
+<h1>Two green lights</h1>
+<label for="file">Open the local receipt from compare.py</label>
+<input type="file" id="file" accept=".json">
+<section hidden>
+<p id="match"></p>
+<div id="runs"></div>
+<p>CPU is the whole Linux VM, including other work.</p>
+<h2 id="question">Which request proves a fresh copy recovered?</h2>
+<div id="calls"></div>
+</section>
+<p role="status" id="out"></p>
+<script>
+const file=document.querySelector('input'),section=document.querySelector('section')
+const output=document.querySelector('#out')
+let current=0
+file.onchange=async()=>{
+  const request=++current
+  section.hidden=true
+  output.textContent=''
+  output.className=''
+  try{
+    const f=file.files[0]
+    if(!f||f.size>200000)throw Error()
+    const r=JSON.parse(await f.text())
+    if(request!==current)return
+    const demand=x=>{if(!x)throw Error()}
+    demand(r.complete===true&&r.clean===true&&r.lanes.length===2)
+    const on=r.lanes.find(x=>x.lane==='on-vm')
+    const off=r.lanes.find(x=>x.lane==='off-vm')
+    const ref=on.serve.image
+    demand(/^127\.0\.0\.1:\d+\/incident-[a-f0-9]+@sha256:[a-f0-9]{64}$/.test(ref))
+    demand(r.unhealthy.status===503&&r.unhealthy.image!==ref)
+    for(const evidence of [on.serve,off.serve,r.retained,r.rollback]){
+      demand(evidence.image===ref&&evidence.status===200&&evidence.observed.version===r.public.commit)
+      demand(evidence.observed.page==='sha256:'+r.public.sha256)
+    }
+    const runs=document.querySelector('#runs')
+    runs.replaceChildren()
+    for(const row of [on,off]){
+      demand(Number.isFinite(row.total)&&row.total>0&&Number.isFinite(row.vm_busy_fraction)&&row.vm_busy_fraction>=0&&row.vm_busy_fraction<=1)
+      const item=document.createElement('article')
+      const number=document.createElement('b')
+      number.textContent=row.total.toFixed(2)+' s'
+      item.append(row===on?'Build on VM':'Build on Mac',number,(100*row.vm_busy_fraction).toFixed(2)+'% CPU busy')
+      runs.append(item)
+    }
+    document.querySelector('#match').textContent='Same image · '+ref.split('@sha256:')[1].slice(0,12)+'…'
+    const calls=document.querySelector('#calls')
+    calls.replaceChildren()
+    for(const [label,response,lesson] of [
+      ['Staging',r.unhealthy,'The new configuration failed. Keep it out of service.'],
+      ['Original',r.retained,'The old copy still answered. It did not restart.'],
+      ['Restored',r.rollback,'Right. A fresh process served the last good digest and the exact incident card.']
+    ]){
+      const button=document.createElement('button')
+      button.textContent=label+' · '+response.status
+      button.onclick=()=>{
+        output.className=response===r.rollback?'done':''
+        output.textContent=lesson
+        output.scrollIntoView({block:'nearest'})
+      }
+      calls.append(button)
+    }
+    section.hidden=false
+  }catch{
+    output.textContent='Hold. Use a complete matching receipt with all three service checks.'
+  }
+}
+</script>
+</html>
