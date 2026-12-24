@@ -244,19 +244,25 @@ read('add', async (files) => {
     if (project && !project.keys.has(key))
       throw Error('This file does not match the saved edit. Your current cut is intact.');
     if (!staged.has(key)) {
-      const raw = await audio.decodeAudioData(bytes).catch(() => {
-        throw Error('Could not decode this audio. Try a shorter WAV.');
-      });
-      total += raw.length;
-      if (raw.sampleRate !== rate || raw.length > limit || total > rate * 480)
-        throw Error('Use clips up to two minutes and eight minutes of sources per tab.');
-      const pcm = new Int16Array(raw.length);
-      const channels = Array.from({ length: raw.numberOfChannels }, (_, i) => raw.getChannelData(i));
-      for (let j = 0; j < pcm.length; j++) {
-        let value = 0;
-        for (const channel of channels) value += channel[j];
-        pcm[j] = Math.min(32767, Math.max(-32768, Math.round((value * 32768) / channels.length)));
+      let pcm = readMaster(bytes, rate);
+      if (!pcm) {
+        const raw = await audio.decodeAudioData(bytes).catch(() => {
+          throw Error('Could not decode this audio. Try a shorter WAV.');
+        });
+
+        if (raw.sampleRate !== rate || raw.length > limit)
+          throw Error('Use clips up to two minutes and eight minutes of sources per tab.');
+        pcm = new Int16Array(raw.length);
+        const channels = Array.from({ length: raw.numberOfChannels }, (_, i) => raw.getChannelData(i));
+        for (let j = 0; j < pcm.length; j++) {
+          let value = 0;
+          for (const channel of channels) value += channel[j];
+          pcm[j] = Math.min(32767, Math.max(-32768, Math.round((value * 32768) / channels.length)));
+        }
       }
+      total += pcm.length;
+      if (pcm.length > limit || total > rate * 480)
+        throw Error('Use clips up to two minutes and eight minutes of sources per tab.');
       staged.set(key, pcm);
     }
     additions.push({

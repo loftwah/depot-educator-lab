@@ -1,6 +1,6 @@
 
 const assert = require("node:assert/strict");
-const { assemble } = require("./splice.js");
+const { assemble, readMaster } = require("./splice.js");
 
 const a = { s: 0, i: 5, who: "Host", line: "Line one", samples: Int16Array.of(-32768, 0, 32767) };
 const b = { s: 1, i: 3, who: "Guest", line: "Line two", samples: Int16Array.of(10, -2) };
@@ -8,10 +8,14 @@ const checks = {
   order() { assert.deepEqual([...assemble([b, a, b]).samples], [10,-2,-32768,0,32767,10,-2]); },
   async header() {
     const { blob } = assemble([a,b]);
-    const bytes = Buffer.from(await blob.arrayBuffer());
+    const data = await blob.arrayBuffer();
+    assert.equal(readMaster(data,48000), null);
+    assert.equal(readMaster(data.slice(0,-2)), null);
+    const bytes = Buffer.from(data);
     assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
     assert.equal(bytes.readUInt32LE(4), bytes.length - 8);
     assert.equal(bytes.readUInt32LE(40), 10);
+    assert.deepEqual([...readMaster(data)], [-32768,0,32767,10,-2]);
     assert.equal(bytes.readInt16LE(44), -32768);
     assert.equal(bytes.readInt16LE(52), -2);
   },
