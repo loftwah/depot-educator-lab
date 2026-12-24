@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The night van</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:24px 16px;color:#fff1be;background:#12131b;font:18px system-ui;max-width:560px}
+header,footer{display:flex;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(20px,6vw,34px)}
+output{font:700 17px monospace;color:#69ded5}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#29283a;border-radius:10px}
+footer{margin-top:16px}
+button{color:#12131b;background:#69ded5;border-radius:8px;border:0;font:bold 17px system-ui;padding:13px;flex:1}
+button+button{background:#fff1be}
+button:focus-visible{outline:3px solid salmon;outline-offset:4px}
+</style>
+<header><h1>The night van</h1><output aria-live="off">Loading</output></header>
+<canvas width="64" height="40" aria-label="Coral broadcast van with a moving radio meter"></canvas>
+<footer><button disabled>Play</button><button disabled>Step</button></footer>
+<script>
+const [play,step]=document.querySelectorAll('button')
+const ctx=document.querySelector('canvas').getContext('2d')
+const label=document.querySelector('output')
+let i=0,timer
+const image=new Image()
+function show(){
+  ctx.clearRect(0,0,64,40)
+  ctx.drawImage(image,i*64,0,64,40,0,0,64,40)
+  label.textContent=(i+1)+' / 8'
+}
+function next(){ i=(i+1)%8;show() }
+function pause(){ clearInterval(timer);timer=null;play.textContent='Play' }
+step.onclick=()=>{pause();next()}
+play.onclick=()=>{
+  if(timer) return pause()
+  play.textContent='Pause'
+  timer=setInterval(next,125)
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause() })
+image.onerror=()=>label.textContent='Check van.png'
+image.onload=()=>{
+  if(image.width!==512||image.height!==40)return image.onerror()
+  play.disabled=step.disabled=false
+  show()
+}
+image.src='van.png'
+</script>
+</html>
