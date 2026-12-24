@@ -7,6 +7,9 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
+import { localWorker } from './local-worker.mjs';
+
+const worker = process.argv[4] === 'worker';
 
 const lab = fileURLToPath(new URL('.', import.meta.url));
 const output = resolve(process.argv[2] ?? join(lab, 'browser-proof'));
@@ -42,7 +45,7 @@ async function acceptJourney(page, profile, origin, stage, result) {
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort()
   );
   const response = await page.goto(origin + missingProfile);
-  assert.equal(response.status(), 200, 'Vite SPA shell responds');
+  assert.equal(response.status(), 200, 'SPA shell responds');
   await page.getByRole('heading', { name: 'Profile not found', exact: true }).waitFor();
   result.events.push('missing_profile_rendered');
 
@@ -119,14 +122,14 @@ async function runBuild(browser, source, stage) {
       name: fileName,
       sha256: sha256(await readFile(join(root, 'dist', fileName))),
     })));
-    const service = await preview({
+    const service = worker ? await localWorker(root) : await preview({
       root,
       configFile: false,
       logLevel: 'silent',
       preview: { host: '127.0.0.1', port: 0, strictPort: true },
     });
     try {
-      const origin = `http://127.0.0.1:${service.httpServer.address().port}`;
+      const origin = worker ? service.origin : `http://127.0.0.1:${service.httpServer.address().port}`;
       const screens = [];
       for (const profile of profiles) {
         const { name, viewport, hasTouch } = profile;
@@ -193,13 +196,19 @@ try {
     assert.notEqual(healthy.sourceSha256, broken.sourceSha256);
     assert(broken.screens.every(screen => screen.outcome === 'failed'));
     builds.push(transfer);
+    if (worker) {
+      const restored = await runBuild(browser, source, 'restore');
+      assert.deepEqual(restored.assets, healthy.assets);
+      assert(restored.screens.every(screen => screen.outcome === 'passed'));
+      builds.push(restored);
+    }
   }
   const receipt = {
     schemaVersion: 1,
     observedAt: new Date().toISOString(),
     revision,
     fixtureClean: sourceStatus === '',
-    lane: process.env.PROOF_LANE ?? 'local',
+    lane: worker ? 'wrangler-local' : process.env.PROOF_LANE ?? 'local',
     node: process.version,
     platform: process.platform,
     architecture: process.arch,
