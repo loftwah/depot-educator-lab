@@ -1,0 +1,151 @@
+{
+  "workspace": "incident-f23c4ea9ce",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "lanes": [
+    {
+      "lane": "on-vm",
+      "binary": "sha256:182108e68ae81eb085c75e49ef3a545adbd9e5fbe1ae4ebbd94e35822ff9842b",
+      "manifest": {
+        "config": {
+          "digest": "sha256:42b6f6f823f870a6b0a4b93e7ee00cc1ef60c10ca73befb278c062c0d093dfaf",
+          "mediaType": "application/vnd.oci.image.config.v1+json",
+          "size": 255
+        },
+        "layers": [
+          {
+            "digest": "sha256:f7a6ae23e914640f757487bee3111c7a31bb34867fb6fbfdba75c7bd03ca1473",
+            "mediaType": "application/vnd.oci.image.layer.v1.tar",
+            "size": 8161280
+          }
+        ],
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "schemaVersion": 2
+      },
+      "compile": 7.411042708088644,
+      "pack": 0.013907041982747614,
+      "push": 0.08491195796523243,
+      "serve": {
+        "image": "127.0.0.1:32837/incident-f23c4ea9ce@sha256:91a1ad29833b9572f7df4d543a01498aa248b790ada357ea4d0c79cf5edaa818",
+        "status": 200,
+        "observed": {
+          "arch": "arm64",
+          "page": "sha256:6d1d07ea5b404bf6dd293bac6399d08deecb0b3596f541c8f02afb1d4801d34b",
+          "version": "5a97d67404f81fe2df734b88cb201478019459d7"
+        },
+        "seconds": 0.3617331670830026
+      },
+      "total": 7.871601750026457,
+      "cpu_ticks": [
+        1199,
+        0,
+        120,
+        8918,
+        10,
+        0,
+        41,
+        0
+      ],
+      "vm_busy_fraction": 0.1321928460342146
+    },
+    {
+      "lane": "off-vm",
+      "binary": "sha256:182108e68ae81eb085c75e49ef3a545adbd9e5fbe1ae4ebbd94e35822ff9842b",
+      "manifest": {
+        "config": {
+          "digest": "sha256:42b6f6f823f870a6b0a4b93e7ee00cc1ef60c10ca73befb278c062c0d093dfaf",
+          "mediaType": "application/vnd.oci.image.config.v1+json",
+          "size": 255
+        },
+        "layers": [
+          {
+            "digest": "sha256:f7a6ae23e914640f757487bee3111c7a31bb34867fb6fbfdba75c7bd03ca1473",
+            "mediaType": "application/vnd.oci.image.layer.v1.tar",
+            "size": 8161280
+          }
+        ],
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "schemaVersion": 2
+      },
+      "compile": 7.1978475420037284,
+      "pack": 0.010692249983549118,
+      "push": 0.1229142079828307,
+      "serve": {
+        "image": "127.0.0.1:32837/incident-f23c4ea9ce@sha256:91a1ad29833b9572f7df4d543a01498aa248b790ada357ea4d0c79cf5edaa818",
+        "status": 200,
+        "observed": {
+          "arch": "arm64",
+          "page": "sha256:6d1d07ea5b404bf6dd293bac6399d08deecb0b3596f541c8f02afb1d4801d34b",
+          "version": "5a97d67404f81fe2df734b88cb201478019459d7"
+        },
+        "seconds": 0.4077906250022352
+      },
+      "total": 7.739257083972916,
+      "cpu_ticks": [
+        28,
+        0,
+        23,
+        10715,
+        7,
+        0,
+        18,
+        0
+      ],
+      "vm_busy_fraction": 0.006394217403391716
+    }
+  ],
+  "new_provider_spend_usd": 0,
+  "total_cost": null,
+  "complete": true,
+  "engine": "OrbStack aarch64 14 16818343936",
+  "go": "go version go1.26.1 darwin/arm64",
+  "source": "f2a646342cf5cba41d896e0715ed8a848ea56cbd",
+  "inputs": {
+    "compare.py": "sha256:09f3902f67095f507702a9ba5f06607a5a3f8182c534356578ac1ca72966fb44",
+    "main.go": "sha256:aac00fd2809e6cc54cb03ddae9dab3404ebb76f02df491442cd7249691d2d0a8",
+    "Dockerfile": "sha256:3fba50ab301d34d788230217dc191bdd51babf142dc8ce5dbbde0dc8ff086d94"
+  },
+  "public": {
+    "url": "https://composer.loftwah.com/resources/v1/incident.md",
+    "sha256": "6d1d07ea5b404bf6dd293bac6399d08deecb0b3596f541c8f02afb1d4801d34b",
+    "commit": "5a97d67404f81fe2df734b88cb201478019459d7"
+  },
+  "unhealthy": {
+    "image": "127.0.0.1:32837/incident-f23c4ea9ce@sha256:ae729db3ca7f96b6607dd3a02a46a9d21dfc317acadb2371812ca98813152b21",
+    "status": 503,
+    "observed": {
+      "arch": "arm64",
+      "page": "sha256:6d1d07ea5b404bf6dd293bac6399d08deecb0b3596f541c8f02afb1d4801d34b",
+      "version": "5a97d67404f81fe2df734b88cb201478019459d7"
+    },
+    "seconds": 0.3290718749631196
+  },
+  "retained": {
+    "image": "127.0.0.1:32837/incident-f23c4ea9ce@sha256:91a1ad29833b9572f7df4d543a01498aa248b790ada357ea4d0c79cf5edaa818",
+    "status": 200,
+    "observed": {
+      "arch": "arm64",
+      "page": "sha256:6d1d07ea5b404bf6dd293bac6399d08deecb0b3596f541c8f02afb1d4801d34b",
+      "version": "5a97d67404f81fe2df734b88cb201478019459d7"
+    }
+  },
+  "rollback": {
+    "image": "127.0.0.1:32837/incident-f23c4ea9ce@sha256:91a1ad29833b9572f7df4d543a01498aa248b790ada357ea4d0c79cf5edaa818",
+    "status": 200,
+    "observed": {
+      "arch": "arm64",
+      "page": "sha256:6d1d07ea5b404bf6dd293bac6399d08deecb0b3596f541c8f02afb1d4801d34b",
+      "version": "5a97d67404f81fe2df734b88cb201478019459d7"
+    },
+    "seconds": 0.5189833330223337
+  },
+  "container_starts": [
+    "golang@sha256:2389ebfa5b7f43eeafbd6be0c3700cc46690ef842ad962f6c5bd6be49ed82039",
+    "registry@sha256:5632e29d4a6e320ed59c1a137df0eb5180f5902d27f737f7ff0e337b5c4efa04",
+    "golang@sha256:2389ebfa5b7f43eeafbd6be0c3700cc46690ef842ad962f6c5bd6be49ed82039",
+    "127.0.0.1:32837/incident-f23c4ea9ce@sha256:91a1ad29833b9572f7df4d543a01498aa248b790ada357ea4d0c79cf5edaa818",
+    "127.0.0.1:32837/incident-f23c4ea9ce@sha256:91a1ad29833b9572f7df4d543a01498aa248b790ada357ea4d0c79cf5edaa818",
+    "127.0.0.1:32837/incident-f23c4ea9ce@sha256:ae729db3ca7f96b6607dd3a02a46a9d21dfc317acadb2371812ca98813152b21",
+    "127.0.0.1:32837/incident-f23c4ea9ce@sha256:91a1ad29833b9572f7df4d543a01498aa248b790ada357ea4d0c79cf5edaa818"
+  ],
+  "clean": true
+}
