@@ -1,0 +1,11 @@
+lane,change,source,lock,cache,attempt,result,checks,artifact,queue,setup,checkout,restore,execute,upload,verify,idle,billed_seconds,compute_cents,transfer_cents,storage_cents
+incumbent,lark-1,pr0,v1,cold,1,failed,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+incumbent,lark-1,pr0,v1,cold,2,pass,count+retry,lark-1-bundle,15,10,15,50,365,15,20,0,475,172,5,3
+incumbent,lark-2,pr1,v1,warm,1,cancelled,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+incumbent,lark-2,pr1,v1,warm,2,pass,count+retry,lark-2-bundle,15,10,15,5,310,15,20,0,375,172,5,3
+incumbent,lark-3,pr2,v2,changed,1,pass,count+retry,lark-3-bundle,15,10,15,35,390,15,20,0,485,172,5,3
+candidate,lark-1,pr0,v1,cold,1,failed,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+candidate,lark-1,pr0,v1,cold,2,pass,count+retry,lark-1-bundle,15,10,15,50,240,15,20,0,350,182,5,3
+candidate,lark-2,pr1,v1,warm,1,cancelled,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+candidate,lark-2,pr1,v1,warm,2,pass,count,lark-2-bundle,15,10,15,5,185,15,20,0,250,182,5,3
+candidate,lark-3,pr2,v2,changed,1,pass,count+retry,lark-3-bundle,15,10,15,35,265,15,20,0,360,182,5,3
