@@ -35,6 +35,7 @@ function proposal(cloud) {
 }
 
 function review(cloud, plan) {
+  if (!plan || typeof plan !== 'object' || Array.isArray(plan)) return 'expected a JSON object';
   const target = proposal(cloud);
   for (const key of Object.keys(target)) {
     if (!isDeepStrictEqual(plan[key], target[key])) return key;
@@ -96,9 +97,14 @@ if (action === 'replay' && a && b) {
   if (a === 'azure') plan.platform = 'linux/arm64';
   console.log(JSON.stringify(plan, null, 2));
 } else if (action === 'check' && Object.hasOwn(routes, a) && b) {
-  const result = review(a, read(b));
-  console.log(result);
-  if (result !== 'eligible for review only') process.exitCode = 1;
+  try {
+    const result = review(a, read(b));
+    console.log(result);
+    if (result !== 'eligible for review only') process.exitCode = 1;
+  } catch (error) {
+    console.error(error instanceof SyntaxError ? 'Invalid JSON. Start from a fresh case.' : 'Cannot read the plan file.');
+    process.exitCode = 2;
+  }
 } else {
   console.error('Use replay VITE_RECEIPT WORKER_RECEIPT, case aws|gcp|azure, or check CLOUD FILE.');
   process.exitCode = 2;
