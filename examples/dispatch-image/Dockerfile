@@ -1,0 +1,6 @@
+FROM scratch
+ARG TARGETARCH
+COPY app-${TARGETARCH} /server
+COPY desk/ /desk/
+USER 65532:65532
+ENTRYPOINT ["/server"]
