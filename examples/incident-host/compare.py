@@ -197,7 +197,10 @@ def rehearse(out):
             check(records["lanes"][0]["serve"]["image"]==ref,"build mismatch")
             failed=publish(image(binary,page,True))
             records["unhealthy"],_,_=probe(failed,503)
-            check(request(endpoint,"/release")[0]==200,"live copy lost during staging")
+            status,body,_=request(endpoint,"/release")
+            records["retained"]=dict(image=ref,status=status,observed=json.loads(body))
+            check(status==200 and records["retained"]["observed"]==verified["observed"],
+                  "live copy lost during staging")
             records["rollback"],_,_=probe(ref,200)
             starts=docker("events","--since","15m","--until",str(int(time())+1),
                           "--filter","type=container","--filter","event=start",
