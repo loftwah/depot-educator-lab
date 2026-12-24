@@ -52,7 +52,23 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 <p id="persist"></p>
 <script>
 const $=id=>document.getElementById(id)
-const key="spare-ticket-v1"
+const key="spare-ticket-v2"
+function count(events, rule) {
+  const seen = new Set()
+  const totals = {fern:0,moss:0}
+  for(const pair of events){
+    const [tenant,id] = pair.split(':')
+    const key = rule==='global' ? id : pair
+    if(rule==='delivery'||!seen.has(key))totals[tenant]++
+    seen.add(key)
+  }
+  return totals
+}
+
+function run(rule){
+  const totals=count(['fern:A','fern:A','fern:B','moss:A'],rule)
+  return 'Expected Fern 2, Moss 1. Observed Fern '+totals.fern+', Moss '+totals.moss+'. '
+}
 const deck=[
  ['Delivery check passed for one ticket. PR 42 now writes the daily total after every delivery. Retries leave stored IDs unchanged.',
  'What will the daily report show?', ['Fern 2 · Moss 1','Fern 3 · Moss 1','Fern 2 · Moss 0'],1,
@@ -61,12 +77,12 @@ const deck=[
  ['Green · PR 41 · same filenames. PR 42 · only the one-ticket check has run.',
  'Which result belongs on this PR?', ['Accept the green job for 41','Check that the app boots on 42','Test both tenants and the retry on 42'],2,
  'Compare revisions first.','A healthy service can still miscount.',
- 'RED · PR 42 · Fern expected 2, observed 3. Moss expected 1, observed 1.'],
+ 'RED · PR 42 · '+run('delivery')],
  ['The worker already inserts each tenant and event ID once. A duplicate insert writes zero rows.',
  'When should the daily count rise?', ['After every delivery','When the insert writes a row','Once per event ID across all tenants'],1,
  'Moss owns an A too.','Follow the insert result in the transaction.',
- 'The same assertion passes. Fern 2, Moss 1. A new Fern C raises Fern to 3. Keep the worker transaction.'],
- ['Five teams ask for a second opinion. The check takes 40 ms with local inputs. The PR job is mandatory.',
+ 'GREEN · '+run('insert')+'A new Fern C raises Fern to 3.'],
+ ['Five teams need a decision. The check takes 40 ms with local inputs. The PR job is mandatory.',
  'Where can I check an edit now?',null,0,'Keep the PR result.','A quick check can run twice.','Run locally for feedback. Still require the shared check.'],
  ['The workflow meets its target. The report failed because the assertion omitted retries.',
  'What should change after fixing the test?',null,1,'A faster runner would miss the same bug.','The workflow is healthy.','Keep the existing GitHub workflow.'],
@@ -79,10 +95,14 @@ const deck=[
  ['Transfer · PR 53. A boot check is green on this revision. The last full test covered 52. The new worker groups event IDs across both tenants.',
  'Can the release owner promote 53?', ['Yes. The service started on 53.','Hold. Retry the image upload.','Hold. Test the tenant boundary on 53.'],2,
  'What does a boot check prove?','The new report can lose an event for Moss even though both profiles are healthy.',
- 'Hold. Startup passed on 53. The earlier suite covers 52. Check tenant isolation before any release.']
+ 'Hold. Startup passed on 53. The earlier suite covers 52. Check tenant isolation before any release.'],
+ ['PR 53 · the fixed transaction is ready for a test. The repeated C belongs to Fern. Moss has its own C.',
+ 'What should the reviewer require?', ['Fern 2 · Moss 2','Fern 3 · Moss 2','Fern 2 · Moss 1'],0,
+ 'Cross out only a retry.','Keep C in each tenant.','Test both totals against the new patch. An expected answer cannot stand in for a passing run.']
 ]
 const lanes=['Run locally too','Keep GitHub Actions','Trial a Depot runner','Trial a remote Docker build','Evaluate Depot CI']
 const select=i=>deck[i][2]||lanes
+const layouts=[[4,3,0,1,2],[1,0,4,2,3],[4,1,3,2,0],[3,2,4,1,0],[2,4,1,3,0]]
 const data={revision:'3689a22b7286aaf15da35b099df9bcd6f7088122',mode:'offline model',history:[]}
 let i=0,hints=0
 function score(a){
@@ -101,7 +121,9 @@ function display(){
   }
   $('question').textContent=deck[i][1]
   $('context').textContent=deck[i][0]
-  select(i).forEach((option,a)=>{
+  const order=deck[i][2]?select(i).map((_,a)=>a):layouts[i-3]
+  order.forEach(a=>{
+    const option=select(i)[a]
     const b=document.createElement('button')
     b.textContent=option
     b.onclick=()=>act(a)
@@ -128,13 +150,18 @@ function act(a){
 function wrong(i,a){
   if(i===0)return 'The daily write still runs for Fern’s second A. Count the writes separately from the stored IDs.'
   if(i===1)return a===0?'Green on 41 cannot test a change on 42.':'Startup succeeds even with a wrong daily count.'
-  if(i===2)return a===0?'Fern got 3. The retry reached the total.':'Moss got 0 because Fern used A first.'
+  if(i===2)return run(a===0?'delivery':'global')+(a===0?'The retry reached the total.':'Fern used A first.')
   if(i===8)return 'The total for Moss is 1 instead of 2. Check what the shared C displaced in the worker.'
+  if(i===9)return a===1?'Fern’s retry is still in the report.':'Moss owns its own C.'
   return [ 'A remote queue delays instant feedback.', 'The scheduler and hardware meet the target.', 'The team wants the same scheduler and faster test execution.', 'Test execution is only twelve seconds.', 'The scheduler must change. Runner swaps still rely on GitHub.'][i-3]
 }
 $('hint').onclick=()=>act(null)
 $('save').onclick=()=>{
-  const file=new Blob([JSON.stringify({...data,complete:i===deck.length},null,2)],{type:'application/json'})
+  const first=data.history.find(row=>row.ok)
+  const decision=i===deck.length?'Hold 53. Startup passed but 52 tested other code. Repeat the tenant check.':'Review pending'
+  const file=new Blob([JSON.stringify({...data,complete:i===deck.length,decision,firstCorrectMs:first?.ms,
+    hints:data.history.filter(row=>row.a===null).length,
+    transfer:data.history.filter(row=>row.i>=8).map(row=>row.choice)},null,2)],{type:'application/json'})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(file);a.download='pr-handover.json';a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
