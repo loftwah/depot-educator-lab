@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.032 --> 00:00:09.034
+Which seconds could a faster builder save?
+
+00:00:09.034 --> 00:00:18.037
+Predict the wait before the test runs.
+
+00:00:18.037 --> 00:00:24.033
+Watch the actual exits.
+
+00:00:24.033 --> 00:00:32.037
+The job failed on purpose. Did the right test catch it?
+
+00:00:32.037 --> 00:00:42.035
+Eight queued. Twelve running. Twenty seconds in total.
+
+00:00:42.035 --> 00:00:52.037
+The commit never changed. The tested bytes did.
+
+00:00:52.037 --> 00:01:03.034
+Start the clock when the work enters the queue.
+
+00:01:03.034 --> 00:01:13.033
+The receipt checks local files. It cannot prove a release.
+
+00:01:13.033 --> 00:01:24.032
+Even the remaining time includes more than building.
+
+00:01:24.032 --> 00:01:34.039
+Measure the stage you intend to move.

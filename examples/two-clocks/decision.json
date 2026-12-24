@@ -1,0 +1,64 @@
+{
+  "project": "Maestro DevRel",
+  "question": "Would a faster build machine have saved the Maestro release that took 119.730 seconds?",
+  "context": "Worker upload took 44.758 seconds. The residual includes several stages. No matched remote run.",
+  "requestId": "1d61c4d0-7a8c-5702-91fe-0cafd9cb2c3d",
+  "sources": [
+    {
+      "label": "Release report",
+      "url": "https://github.com/loftwah/app-composer/issues/11#issuecomment-8013486874"
+    },
+    {
+      "label": "old source",
+      "url": "https://raw.githubusercontent.com/loftwah/app-composer/7034690a23fa718fa3a3211f0cefed814ef162e2/scripts/audit-publication.mjs"
+    },
+    {
+      "label": "revised source",
+      "url": "https://raw.githubusercontent.com/loftwah/app-composer/feaf57472cd575ca12d0adb5b1d5f475bdcd46db/scripts/audit-publication.mjs"
+    },
+    {
+      "label": "vendor guide",
+      "url": "https://depot.dev/resources/guides/how-can-i-benchmark-build-execution-speed-across-ci-platforms"
+    },
+    {
+      "label": "test",
+      "url": "https://raw.githubusercontent.com/loftwah/depot-educator-lab/28aed33287ee657abe0a6817d4e229fa5543f312/examples/working-tree-proof/test_app.py"
+    }
+  ],
+  "maxSelections": 1,
+  "tags": [
+    "release",
+    "measurement"
+  ],
+  "recommendation": {
+    "choice": "revise",
+    "confidence": 0.9,
+    "basis": "The report cannot isolate builder time. Measure before moving any workload."
+  },
+  "options": [
+    {
+      "id": "revise",
+      "title": "Split the clocks",
+      "pitch": "Time the build separately at the next release.",
+      "outcome": "Keep end-to-end verification.",
+      "pro": "Locates the delay.",
+      "con": "Needs another release."
+    },
+    {
+      "id": "adopt",
+      "title": "Trial another runner",
+      "pitch": "Compare the same revision and cache state with approval.",
+      "outcome": "Estimate a build-only delta.",
+      "pro": "Tests the hypothesis.",
+      "con": "Needs budget and a matched control."
+    },
+    {
+      "id": "defer",
+      "title": "Keep only total time",
+      "pitch": "Take no further measurements.",
+      "outcome": "Retain the existing release target.",
+      "pro": "No instrumentation.",
+      "con": "A miss stays hard to diagnose."
+    }
+  ]
+}
