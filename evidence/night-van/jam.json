@@ -1,0 +1,36 @@
+{
+  "ok": false,
+  "source": {
+    "build.mjs": "8c23d68ada3a92372b3a82eba91ec99094e909d0b231357f49e0c256281e53b2",
+    "van.mjs": "e4d773dd6b8c3fd8c03a19801e9dfd970035f25ca6a803b1bb5a7da8275ca455"
+  },
+  "node": "v22.23.4",
+  "os": "darwin",
+  "cpu": "arm64",
+  "command": "node build.mjs NEW_DIRECTORY --jam",
+  "ms": {
+    "setup": 31.968624000000002,
+    "render": 1.564708999999997,
+    "encode": 1.3260000000000005,
+    "uploadLoopback": 11.472875000000002,
+    "validate": 0.8055000000000021,
+    "processToCheck": 47.137708
+  },
+  "width": 64,
+  "height": 40,
+  "frames": 8,
+  "fps": 8,
+  "bytes": 885,
+  "png": "a214c328ebe7b78046d2745dcb273cc465dcdc1910c8d3f8b78b8e0cb43986f0",
+  "rgba": "fc2e016919877497c47b12ce56a0f99e5dc0d1bd32dec4d880ed6c6f784399c6",
+  "hashes": [
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d"
+  ]
+}
