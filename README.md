@@ -8,7 +8,7 @@
 
 [Where did the eight seconds go?](examples/two-clocks/README.md) Replay the timing bug and inspect a Maestro release with 270 milliseconds to spare.
 
-[Replay the Moss workshop in Maestro Films](https://composer.loftwah.com/media-studio/films#moss-replay). Watch Part 1, download the archived exercise and open **Catch the duplicate** offline. Test a rule, try the fresh case and choose **Download my receipt**. Back in Films, select the JSON file to check both results. The receipt stays in your browser. Optional group counts last for one tab and measure practice runs only. The workshop sits outside the Academy.
+[Replay the Moss workshop in Maestro Films](https://composer.loftwah.com/media-studio/films#moss-replay). Watch Part 1, download the archived exercise and open **Catch the duplicate** offline. Test a rule, try the fresh case and choose **Download my receipt**. Back in Films, select the JSON file to check both results. The receipt stays in your browser. Optional group counts last for one tab and measure practice runs only. The workshop sits outside the Academy. [Replay the saved rules locally](examples/choices/README.md#replay-a-partners-result) to check a result before a guest build.
 
 ## Current release boundary
 
