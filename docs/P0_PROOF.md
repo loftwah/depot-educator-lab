@@ -27,7 +27,9 @@ A second person then starts from the take and the pinned instructions and attemp
 
 ## Non-agent quickstart
 
-Use a clean checkout, Python 3.11+ and Git. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. No third-party packages are required.
+A job queues at second 0, starts at 8 and finishes at 20. Before you run the test, predict which two numbers you’d subtract to tell someone how long they waited for the result.
+
+Start in an empty directory or a clean checkout. You’ll need Python 3.11+ and Git. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. No third-party packages are required.
 
 ```sh
 (
@@ -54,8 +56,18 @@ Use a clean checkout, Python 3.11+ and Git. If your shell shows an older Python,
 )
 ```
 
-The harness creates an isolated local Git repository, commits its synthetic baseline, runs the test, edits one line without committing, runs the same test and restores the line before running it again. Your checkout is not modified. A new `.lab-runs/` directory retains all three logs, patches, source snapshots and `receipt.json`.
+The harness creates a temporary Git repository and commits a synthetic baseline. It runs the same four tests three times. Expect exit codes `0` for the baseline, `1` after a one-line edit and `0` after the repair.
 
+Open the directory containing the printed receipt. Compare `regression.patch` with the failed assertion in `regression.log`. Where did the missing eight seconds go?
+
+<details>
+<summary>Reveal the calculation</summary>
+
+The edit subtracts the start time. That gives 20 − 8 = 12 seconds of execution. The person waiting for the result also spent eight seconds in the queue. Subtract the queue entry time to get 20 − 0 = 20 seconds.
+
+</details>
+
+Try the same calculation on the [App Composer build receipt](../evidence/depot-trial-20261204.json). Find run `bhc3jd82t3`. Which interval includes the queue? Check your answer against the recorded execution and elapsed times.
 
 Keep the failed log. The verifier checks hashes, actual exit sequence, named failing assertion, unchanged fixture commit and restored source. It is an unsigned local integrity check, not an authenticity attestation or independent human approval.
 
