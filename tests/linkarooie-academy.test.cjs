@@ -238,3 +238,70 @@ test('each mandatory gate can independently stop the release and name the next a
   p.snyk.scope.environment = 'production';
   match(checks.review(p), /staging/);
 });
+
+const course = require('../academy/linkarooie/units.js');
+const sheet = (id, transfer = false, report = '') =>
+  course.exerciseSheet(course.find(unit => unit.id === id), transfer, checks, report);
+
+test('every tutor handoff carries its current read-only exercise without a worked answer', () => {
+  for (const unit of course) {
+    const practice = sheet(unit.id);
+    const fresh = sheet(unit.id, true);
+    equal(practice.prompt === fresh.prompt, false, unit.id);
+    for (const { input, prompt } of [practice, fresh]) {
+      equal(prompt.includes(input), true);
+      equal(prompt.includes(unit.task), true);
+      equal(prompt.includes(unit.role), true);
+      equal(prompt.includes(unit.expect), false);
+      match(prompt, /read-only.*Do not request credentials.*deploy or publish/);
+    }
+  }
+  const source = require('../academy/linkarooie/release.json').source;
+  const revision = source.split('/tree/')[1].split('/')[0];
+  equal(sheet('ci').prompt.includes(revision), true);
+  match(sheet('ci', true).prompt, /A · A · B · C\nmoss .* A/);
+  match(sheet('dispatch', true).prompt, /#8843.*#2210/);
+  match(sheet('rollout').prompt, /via pod · ready=false/);
+  match(sheet('rollout', true).prompt, /via service · ready=true/);
+  match(sheet('hosting').prompt, /preview: profile-42 · \/old/);
+  match(sheet('hosting', true).prompt, /Plan: production/);
+});
+
+test('runner prompts include only this batch, with failed and cancelled charges in USD', () => {
+  const first = sheet('provider');
+  const next = sheet('provider', true);
+  equal(first.rows.length, 8);
+  equal(next.rows.length, 6);
+  match(first.prompt, /fail \| 0\.80/);
+  match(first.prompt, /cancelled \| 0\.80/);
+  for (const item of [first, next]) {
+    match(item.prompt, /≥20%.*≤10%/);
+    const other = item === first ? next : first;
+    for (const row of item.rows) {
+      equal(item.prompt.includes(row.join(' | ')), true);
+      equal(other.prompt.includes(row.join(' | ')), false);
+    }
+  }
+});
+
+test('approval identifies the actual reviewer, time window and selected digest without mutating the fixture', () => {
+  const packet = structuredClone(checks.packet);
+  for (const transfer of [false, true]) {
+    const { prompt } = sheet('controls', transfer);
+    match(prompt, /Review date: 2026-12-06/);
+    match(prompt, /Approval: staging · reviewer \(change-manager\)/);
+    match(prompt, /requested by dev/);
+    const digest = transfer ? packet.candidate.digest : packet.lastGood.digest;
+    equal(prompt.includes('Starts 2026-12-05 · expires 2026-12-07\n' + digest + '\n'), true);
+  }
+  deepEqual(checks.packet, packet);
+});
+
+test('a selected BI report travels without another case or the provider ledger', () => {
+  const report = 'Fern viewer: fern: 2\nMoss viewer: moss: 1';
+  const { prompt, rows } = sheet('bi', false, report);
+  equal(prompt.includes(report), true);
+  equal(prompt.includes('release-42: 3'), false);
+  equal(prompt.includes(checks.packet.build.digest), false);
+  deepEqual(rows, []);
+});
