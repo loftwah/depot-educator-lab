@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-24T00:55:04.868Z",
+  "revision": "4801077600d0b009ed6c5badaf612b40764d9bcd",
+  "fixtureClean": true,
+  "lane": "wrangler-local",
+  "node": "v22.23.4",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "chromium": "159.0.8154.6",
+  "lockSha256": "4523acac476ea49c44b8629782d1233fb79de1194ad8ac2de44b9e622ce335ab",
+  "missingProfile": "/profiles/missing-handle",
+  "recoverableProfile": "/profiles/release-demo",
+  "scenario": "profile-destination",
+  "builds": [
+    {
+      "stage": "regression",
+      "sourceSha256": "74635e8065d2c48122a7f8e6272c10fd04bfd57df2c63b2a0ae4d562306dae93",
+      "typecheck": "passed",
+      "buildMs": 77,
+      "assets": [
+        {
+          "name": "assets/index-DnA4fMlT.js",
+          "sha256": "cc4966731eeea321b00e4d5b30f075ae57c01fa59f6f47ab0f96d6d715c64ad7"
+        },
+        {
+          "name": "assets/index-D-nrznen.css",
+          "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+        },
+        {
+          "name": "index.html",
+          "sha256": "ca7151437c47411241b88f1f7410281196a4788fdc53a90090c49b934c68ce2f"
+        }
+      ],
+      "screens": [
+        {
+          "name": "desktop-keyboard",
+          "viewport": {
+            "width": 1050,
+            "height": 650
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered"
+          ],
+          "captures": [
+            {
+              "file": "regression-desktop-keyboard-recovery.png",
+              "sha256": "8c49628a1b704aa5d8ee3abb96f36b1f1d4b83371860a8455e2626fe8a990fa7"
+            },
+            {
+              "file": "regression-desktop-keyboard-wrong-link.png",
+              "sha256": "4626fcdb52e5eec204cb5d379ece0d5b39516c1c99535319c134062dfa8f97a2"
+            }
+          ],
+          "destinations": {
+            "destination": "https://example.invalid/previous-release",
+            "otherLink": "https://github.com/loftwah/devops-roundrobin"
+          },
+          "outcome": "failed",
+          "assertion": "profile_link_destination_mismatch"
+        },
+        {
+          "name": "mobile-touch",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered"
+          ],
+          "captures": [
+            {
+              "file": "regression-mobile-touch-recovery.png",
+              "sha256": "4437b43d49abba33c31a9042f0d3ef948b05d6b252eac209bc9f00047ea9ca86"
+            },
+            {
+              "file": "regression-mobile-touch-wrong-link.png",
+              "sha256": "4ce293a51bbd299c71ddd84658fcf8baeb99b865f3d8bfc24271ec662f8d481a"
+            }
+          ],
+          "destinations": {
+            "destination": "https://example.invalid/previous-release",
+            "otherLink": "https://github.com/loftwah/devops-roundrobin"
+          },
+          "outcome": "failed",
+          "assertion": "profile_link_destination_mismatch"
+        }
+      ]
+    },
+    {
+      "stage": "recovery",
+      "sourceSha256": "0a65dfbcd152582fb2f79aca178ff71aa30bb20ad3bea077c76602b9fe982476",
+      "typecheck": "passed",
+      "buildMs": 55,
+      "assets": [
+        {
+          "name": "assets/index-D4hs9mye.js",
+          "sha256": "b25790bd9906b704ae7f5634e6f6fd5829ef016a4855f455a4647ddc34053e21"
+        },
+        {
+          "name": "assets/index-D-nrznen.css",
+          "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+        },
+        {
+          "name": "index.html",
+          "sha256": "6879754fa9bbfb403e5e3569c87dbb479dc05a84cde39145edd0238c0901ee2f"
+        }
+      ],
+      "screens": [
+        {
+          "name": "desktop-keyboard",
+          "viewport": {
+            "width": 1050,
+            "height": 650
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered",
+            "release_demo_reached"
+          ],
+          "captures": [
+            {
+              "file": "recovery-desktop-keyboard-recovery.png",
+              "sha256": "8c49628a1b704aa5d8ee3abb96f36b1f1d4b83371860a8455e2626fe8a990fa7"
+            },
+            {
+              "file": "recovery-desktop-keyboard-profile.png",
+              "sha256": "3fae10d759da0ded86b3f4e35ec4a59758aab9d0cd0f0de12aee47b7c4fb5bd8"
+            }
+          ],
+          "destinations": {
+            "destination": "https://github.com/loftwah/depot-educator-lab",
+            "otherLink": "https://github.com/loftwah/devops-roundrobin"
+          },
+          "outcome": "passed"
+        },
+        {
+          "name": "mobile-touch",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered",
+            "release_demo_reached"
+          ],
+          "captures": [
+            {
+              "file": "recovery-mobile-touch-recovery.png",
+              "sha256": "4437b43d49abba33c31a9042f0d3ef948b05d6b252eac209bc9f00047ea9ca86"
+            },
+            {
+              "file": "recovery-mobile-touch-profile.png",
+              "sha256": "ddd535de49b6cf02de3dbd243c7db8ed6616e5dec66a57951126c9bfd8493811"
+            }
+          ],
+          "destinations": {
+            "destination": "https://github.com/loftwah/depot-educator-lab",
+            "otherLink": "https://github.com/loftwah/devops-roundrobin"
+          },
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "stage": "transfer",
+      "sourceSha256": "33bc56f5c50e5a20f17ea005a148d71d4c99c794a508514a75f7c502a0023082",
+      "typecheck": "passed",
+      "buildMs": 53,
+      "assets": [
+        {
+          "name": "assets/index-DrpIGolK.js",
+          "sha256": "e0949153eb330ea428b699d2ea38cf405346d64ef0024fdd33e7507f93613b29"
+        },
+        {
+          "name": "assets/index-D-nrznen.css",
+          "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+        },
+        {
+          "name": "index.html",
+          "sha256": "746d4016d7f7208529f63327352ada572b4cc206c9117ff2e90c2e5199a7287e"
+        }
+      ],
+      "screens": [
+        {
+          "name": "desktop-keyboard",
+          "viewport": {
+            "width": 1050,
+            "height": 650
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered"
+          ],
+          "captures": [
+            {
+              "file": "transfer-desktop-keyboard-recovery.png",
+              "sha256": "8c49628a1b704aa5d8ee3abb96f36b1f1d4b83371860a8455e2626fe8a990fa7"
+            },
+            {
+              "file": "transfer-desktop-keyboard-wrong-link.png",
+              "sha256": "29493350cc2e152a47d33ab8583cb30e8d869797efe4eb4c4f676b680c29e4e8"
+            }
+          ],
+          "destinations": {
+            "destination": "https://github.com/loftwah/depot-educator-lab",
+            "otherLink": "https://example.invalid/previous-release"
+          },
+          "outcome": "failed",
+          "assertion": "profile_link_destination_mismatch"
+        },
+        {
+          "name": "mobile-touch",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered"
+          ],
+          "captures": [
+            {
+              "file": "transfer-mobile-touch-recovery.png",
+              "sha256": "4437b43d49abba33c31a9042f0d3ef948b05d6b252eac209bc9f00047ea9ca86"
+            },
+            {
+              "file": "transfer-mobile-touch-wrong-link.png",
+              "sha256": "a123f46573cba4653d892937c7b9de072682a8759c4830099ee237575cf3aa7b"
+            }
+          ],
+          "destinations": {
+            "destination": "https://github.com/loftwah/depot-educator-lab",
+            "otherLink": "https://example.invalid/previous-release"
+          },
+          "outcome": "failed",
+          "assertion": "profile_link_destination_mismatch"
+        }
+      ]
+    },
+    {
+      "stage": "restore",
+      "sourceSha256": "0a65dfbcd152582fb2f79aca178ff71aa30bb20ad3bea077c76602b9fe982476",
+      "typecheck": "passed",
+      "buildMs": 62,
+      "assets": [
+        {
+          "name": "assets/index-D4hs9mye.js",
+          "sha256": "b25790bd9906b704ae7f5634e6f6fd5829ef016a4855f455a4647ddc34053e21"
+        },
+        {
+          "name": "assets/index-D-nrznen.css",
+          "sha256": "70032ddbc0b71a68ed2c66a7b33927a2b9b7fb72a93b0fcc73e6088663e9fe86"
+        },
+        {
+          "name": "index.html",
+          "sha256": "6879754fa9bbfb403e5e3569c87dbb479dc05a84cde39145edd0238c0901ee2f"
+        }
+      ],
+      "screens": [
+        {
+          "name": "desktop-keyboard",
+          "viewport": {
+            "width": 1050,
+            "height": 650
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered",
+            "release_demo_reached"
+          ],
+          "captures": [
+            {
+              "file": "restore-desktop-keyboard-recovery.png",
+              "sha256": "8c49628a1b704aa5d8ee3abb96f36b1f1d4b83371860a8455e2626fe8a990fa7"
+            },
+            {
+              "file": "restore-desktop-keyboard-profile.png",
+              "sha256": "3fae10d759da0ded86b3f4e35ec4a59758aab9d0cd0f0de12aee47b7c4fb5bd8"
+            }
+          ],
+          "destinations": {
+            "destination": "https://github.com/loftwah/depot-educator-lab",
+            "otherLink": "https://github.com/loftwah/devops-roundrobin"
+          },
+          "outcome": "passed"
+        },
+        {
+          "name": "mobile-touch",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "events": [
+            "missing_profile_rendered",
+            "missing_profile_recovered",
+            "release_demo_reached"
+          ],
+          "captures": [
+            {
+              "file": "restore-mobile-touch-recovery.png",
+              "sha256": "4437b43d49abba33c31a9042f0d3ef948b05d6b252eac209bc9f00047ea9ca86"
+            },
+            {
+              "file": "restore-mobile-touch-profile.png",
+              "sha256": "ddd535de49b6cf02de3dbd243c7db8ed6616e5dec66a57951126c9bfd8493811"
+            }
+          ],
+          "destinations": {
+            "destination": "https://github.com/loftwah/depot-educator-lab",
+            "otherLink": "https://github.com/loftwah/devops-roundrobin"
+          },
+          "outcome": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+> **Maestro-first extension (2026/12/10 AEDT UTC+11 / 2026/12/10 UTC).** For software entertainment, keep **technical truth (hard gate)** separate from **entertainment/craft** (story clarity, original sound/visuals, host authenticity, practical enjoyment), **audience behaviour** (actual available views/watch/discussion/return), **useful developer outcomes** (reproducible learned result) and **Maestro product outcomes** (qualified trial, real Cloudflare deployment, repeat usage). Denominators, costs and missing metrics are explicit. Old Depot role targets are historical, not Maestro quotas. [Creative direction](SOFTWARE_ENTERTAINMENT.md) · [programme](MAESTRO_PROGRAMME.md).
+
 # Measurement: result, lesson and production
 
 **TL;DR.** Use the [package definition](EDUCATIONAL_PACKAGE.md) to set the learner action, evidence, release state and observation window before production. Report completion by state and count one package ID once. A released lesson can still be awaiting evaluation.

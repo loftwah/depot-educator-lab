@@ -1,0 +1,153 @@
+Your CI pipeline is part of your production infrastructure
+
+GitHub has published the outages. Your release plan still assumes they did not happen.
+
+8 December 2026
+
+The questionThe recordThe control planeTry itLimits
+
+Original Academy artwork built from the retained status records and the CI failure-domain diagram. Evidence pack fixed at 2026-12-08T00:00:00Z.
+
+G’day, there is something seriously up with that instance of WordPress.
+
+I've spent another night on it, just trying to deploy and keep running into the same problem. I could update all the way on my infrastructure, and get it all working properly. The current state of the live site is the best I can get it to, everything is working as it should be and people can't select the incorrect dates, but the whole codebase is very messy after all this time.
+
+I ended up having to back up from Plesk, and when I restored it didn't quite restore properly. I think what has happened is that it leaves a bunch of entries, and files in places that it shouldn't and it is very much interfering with everything else. I'd be looking at running a diff on my set up and theirs to see what the differences are, because the way it was done, it should have really ended up being the same. It would explain why everything is very sluggish in their live environment too (mine was fast, and like brand new).
+
+Dean Lofts, deployment recovery email · 23 March 2021
+
+I’ve been asking this since 2020
+
+I've been moving towards a CI/CD workflow with my local dev environment running on Docker. I've spent quite a bit of money buying up lifetime licenses for WordPress plugins just in case I need to lean on them for anything. My strategy is to have 3 options for almost every scenario, with one being a SaaS product I have a lifetime license for, the second being a WordPress plugin I own licenses for and the third being something I've made myself. I tend to end up in situations where I have to support something that I don't always have time for so building and maintaining my own software/plugins is less preferred to something that is commercial off the shelf.
+
+Dean Lofts, client email · 11 August 2020
+
+What would be the next step in getting this approved and integrated into the production system? I haven't updated the BAM Git repo at this stage just in case there are hooks and things working behind the scenes I'm not aware of.
+
+Dean Lofts, client email · 22 September 2020
+
+What is DevOps? DevOps is the process of creating a software development process that is centered around the development of software that is used to automate the deployment and management of software.
+
+What are the key benefits of DevOps? What can it do for you? Collaboration. Improved delivery. Security. Speed. Scale. Reliability.
+
+How would you describe a successful DevOps engineer or a team? A team of people who are passionate about DevOps. A team of people who are passionate about DevOps and have a good understanding of the DevOps process.
+
+What are the anti-patterns of DevOps? Having one person in charge of a specific task, say for example being the only person allowed to merge a pull request. Treating production differently from any other environment, someone should to be able to push to production at any time.
+
+One of your team members suggests to set a goal of "deploying at least 20 times a day" in regards to CD. What is your take on that? To answer this, you could go through: Why is this an important goal? Does it impact the business, one of the KPIs? The kind of requirement could introduce the risk of losing quality in favor of speed. You could compromise and agree to the requirement of being able to deploy whenever the team needs to be able to deploy.
+
+What do you take into consideration when choosing a tool/technology? Is the tool/technology mature and stable? Or is it cutting edge and is it still in development? Is there an active community in case I run into problems? Or am I on my own if something goes wrong? What is the architecture of the tool we are using? Does it fit in with our current architecture? Is it easy to use? How long does it take for people to learn to use it? Will our current engineers already know how to use it?
+
+A team member of yours, suggests to replace the current CI/CD platform used by the organization with a new one. How would you reply? What we gain from doing so? Are there new features in the new platform? Does the new platform deal with some of the limitations presented in the current platform? What this suggestion is based on? In other words, did he/she try out the new platform? Was there extensive technical research? What does the switch from one platform to another require from the organization? For example, training users who use the platform? How much time the team has to invest in such move?
+
+Dean Lofts, technical interview notes · 21 June 2022
+
+Some companies will have a specific release where they're really strict about what gets in and there's a release process and there's a person who manages the release and there'll be a release branch potentially and that'll go out to different environments and you'll have to then make sure it's all good, testing and QA might get involved. But it could be simple and quick too. Sometimes it's automatically just deployed to production and you kind of just yolo it a bit. I've worked in both environments.
+
+Dean Lofts, recorded interview · 5 December 2026
+
+I designed and developed a completely hands-off, drop-ship based e-commerce system based on WordPress. I can scale it almost infinitely, I get a commission on the sales, it is heavily customized with incredible performance that costs almost nothing to run. I have proven my concept and the solution is running in production for multiple clients.
+
+I participated in a Covid hackathon heavily backed by slack where our team built a real-time video chat application somewhat similar to Zoom, with the ability to interact together on a shared, synchronized screen to simulate sharing a TV or a game console from the couch. We didn't win anything but we did quite well in the competition.
+
+I have been trying to come up with a way to put more of a professional face on my side projects, which I like to do for a challenge and to keep up with the latest in the industry. WPShark allows me to act as a small web development agency and also gives me a platform to build some software I had an idea for, which is all built on top of WordPress in the form of plugins.
+
+Since I finished up with Lions Eye I've worked on the following projects, it can be hard to explain because there is such a wide range of things I've worked with.
+
+I made and released a song for Trouble Gaming, I like to work with clients with these sort of requirements when I can.
+
+I also made a video presentation to demonstrate what I've built without technical jargon that confuses everyone.
+
+I filled in as a recording engineer at Shake Down Studio, which is also one of my web clients.
+
+This is all on top of the typical tech stuff, I hope it isn't too much.
+
+Dean Lofts, work summary · 3 November 2020
+
+Do you have any project management software that you guys use (JIRA, Trello type stuff)? I host my own version of almost everything that I am happy to share for this work too.
+
+Dean Lofts, client email · 11 August 2020
+
+Hi Guys, I've covered all of the requirements for this work. I spent most of the time trying to work out what the custom changes were and what they were doing.
+
+Dean Lofts, client email · 22 September 2020
+
+Let me know what you think the best move from here is, I wouldn't be pushing WordPress too much further in its current form, we've got a combination of loads of plugins, a child theme that depends on things that possibly aren't present anymore and WordPress phasing out jQuery faster than anyone imagined.
+
+Dean Lofts, deployment recovery email · 23 March 2021
+
+What the record showed
+
+Fixed end:
+
+8 December 2026, 00:00 UTC
+
+. Exact Actions component ID, not a name match.
+
+28 in 90 days. 83 in a year.
+
+Download the 90-day CSV
+
+Incident
+
+Public status window
+
+What GitHub reported
+
+53t083fsgv4t
+
+7 Dec · 40 min
+
+Critical. Actions and Pages. Backlog delays after mitigation.
+
+v78mpshn6902
+
+4 Dec · 89.7 min
+
+Minor. Delayed starts and stale logs.
+
+121bhnw0ptrb
+
+2 Dec · 265.4 min
+
+Critical. Actions recovered before the broader incident.
+
+GitHub Actions has fully recovered, and most other affected services are recovering. Notifications are still delayed, and we are gradually restoring notification processing. Some workflow-triggering events from earlier in the incident were not processed and may need to be repeated by pushing a new commit, updating the pull request, or re-running the workflow.
+
+GitHub Status incident 121bhnw0ptrb, 2 December 2026
+
+The bit I kept forgetting to draw
+
+Where a release can be blocked. Original diagram from the evidence pack. Architecture boundaries, not a reliability ranking. Open the full diagram.
+
+56-second captioned briefing. Local synthetic narration, not an ElevenLabs performance. Read the transcript.
+
+The runner still waits for dispatch. Depot CI has its own orchestration, but GitHub-backed events and checks can still fail.
+
+Try the failure before you need it
+
+Open the resilience labTry the Linkarooie releaseExplore Depot Academy
+
+What I’m not saying
+
+Not downtime. Not an SLA. Not proof Depot never fails. The public record shows repeated disruption of a shared control plane.
+
+I don’t care how fast your runner is if nobody can dispatch a job to it.
+
+By Dean Lofts. AI assisted with research and editing.
+
+Download and verify
+
+90-day Actions incident CSV
+
+365-day Actions incident CSV
+
+Monthly frequency CSV
+
+Full summary JSON
+
+Source-to-claim map
+
+Editorial fact-check ledger
+
+Full evidence pack, raw snapshots and replay script

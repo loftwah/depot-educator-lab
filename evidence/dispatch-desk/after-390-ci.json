@@ -1,0 +1,27 @@
+{
+  "academy": "linkarooie-v1",
+  "mode": "browser practice",
+  "savedAt": "2026-12-23T17:44:34.897Z",
+  "checkpoints": {
+    "ci": {
+      "practice": {
+        "failed": {
+          "choice": "global",
+          "output": "Fern: 2 (expected 2) · Moss: 0 (expected 1)"
+        },
+        "choice": "logical",
+        "pass": true,
+        "output": "Fern: 2 (expected 2) · Moss: 1 (expected 1)",
+        "note": "Check passed. Fern: 2 (expected 2) · Moss: 1 (expected 1)",
+        "attempts": 2
+      },
+      "transfer": {
+        "choice": "logical",
+        "pass": true,
+        "output": "Fern: 3 (expected 3) · Moss: 1 (expected 1)",
+        "note": "Check passed. Fern: 3 (expected 3) · Moss: 1 (expected 1)",
+        "attempts": 1
+      }
+    }
+  }
+}

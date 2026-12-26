@@ -1,3 +1,49 @@
+# Maestro DevRel and software entertainment roadmap
+
+**Current direction: 2026/12/10 AEDT (UTC+11) / 2026/12/10 UTC.** This is Dean's independent Maestro plan, not a Depot job-application or employment 30/60/90-day agreement. [Maestro programme](MAESTRO_PROGRAMME.md) · [Software Entertainment](SOFTWARE_ENTERTAINMENT.md) · [First show #2296](https://github.com/loftwah/app-composer/issues/2296).
+
+## Outcomes, not quotas
+
+Maestro should become a product developers can **use**, a technical world they want to **watch**, and a community they can **participate in**. Keep the original engineering truth, authentic host personality and quality sound/visual craft together. Real independent developer tasks matter more than blind output counts.
+
+## Priority 0 — truthful product and brand foundations
+
+- **Maestro Academy** name and first-party identity, accessible empty landing, repeatable zero-item export, compatible old route redirects, domain/nav/discovery and mobile/desktop readback: [Academy #118](https://github.com/loftwah/depot-educator-lab/issues/118), [Maestro host #2280](https://github.com/loftwah/app-composer/issues/2280).
+- Shared neutral Liquid Glass with comparable ink-blue versus oxblood-red accents, still to be chosen: [Maestro #2281](https://github.com/loftwah/app-composer/issues/2281).
+- Keep the DevRel entertainment publishing channel **separate** from the initially empty Academy: existing public Maestro articles, Media Studio/Share, [campaign #1770](https://github.com/loftwah/app-composer/issues/1770).
+- Record decisions and blockers in [#1432](https://github.com/loftwah/app-composer/issues/1432) / [#117](https://github.com/loftwah/app-composer/issues/117); no competing content governance system.
+
+## Priority 1 — one signature Maestro software entertainment pilot
+
+**Owner:** [show #2296](https://github.com/loftwah/app-composer/issues/2296), implemented in [editorial #71](https://github.com/loftwah/depot-educator-lab/issues/71), Media Studio, the [original audio/ident kit #116](https://github.com/loftwah/depot-educator-lab/issues/116), Share and the existing campaign pipeline.
+
+- Pick a real Maestro story with technical stakes and personality. Example candidates: local agent builds/deploys a Worker, a surprising real bug gets fixed, or a strange useful game/mini-app ships. Choose on evidence and interest, not because a script was written for Depot.
+- Prove the result, retain commands/revisions and an independent replay. Tell a genuinely entertaining story: useful opening, technical demonstration, failure/recovery, original sound/visual payoff and a useful viewer action.
+- Create one excellent editable show/master and a purposeful native vertical adaptation, captioned and rights-clear. Compare meaningful treatments, record Dean's preferred cut and keep the rejected attempts.
+- Publish only through authorised Maestro channels, distinguish ready/draft/public and inspect the actual URL/result. Gather real observations and decide the next experiment.
+
+**Definition of done:** finished film/episode and assets, real project proof, exact review/permission, honest publication state, meaningful next decision. Not simply the GitHub issue, a teaser or a docs PR.
+
+## Priority 2 — establish sustainable formats from actual results
+
+- **Original developer entertainment:** tool investigations, genuine build challenges, game/media projects and deeper technical films. Use Fireship, Monstercat, ThePrimeagen and Theo as *craft references* only.
+- **Developer Adventures:** remote-first guest builds, current engineering problems, client-safe examples and follow-up; eventually local/APAC live events when useful and feasible. [#83](https://github.com/loftwah/depot-educator-lab/issues/83).
+- **Developer talks:** evidence-first technical sessions, podcast appearances and CFP packages; submit/contact only through Dean's authorised actions. [#85](https://github.com/loftwah/depot-educator-lab/issues/85), [#111](https://github.com/loftwah/depot-educator-lab/issues/111).
+- **Education:** audience/prosumer research informs an actual Maestro Academy course or practical challenge, with scenario, expected outcome, replay and measured learning. Don't publish content merely because it exists. [#49](https://github.com/loftwah/depot-educator-lab/issues/49), [Maestro #2282](https://github.com/loftwah/app-composer/issues/2282).
+
+## Optional source tracks, not first-party commitments
+
+Legacy Depot CI, Sandboxes, Code, builders, GitHub Actions and Spring/Linkarooie material stay as factual research, technical fixtures, fair comparisons and possible future episodes. Preserve original proof. No active employment/onboarding milestone, Depot sponsor identity, job application, mandated course quota or vendor-centric launch. External execution tools remain opt-in according to actual Maestro needs.
+
+## Decision/review cadence
+
+Dean chooses when and what to produce. After meaningful releases, review real technical, creative, audience and product outcomes with costs/unknowns; keep exact feedback and continue, change or stop. No automatic weekly public posting, company approval chain or fabricated targets.
+
+---
+
+<details>
+<summary>Archived original Depot interview and proposed 30/60/90-day plan — not current work instructions</summary>
+
 # Roadmap — the first useful lesson, then a repeatable programme
 
 **TL;DR:** Finish the interview proof first. If the role is agreed, use the opening week to settle the audience, outcomes, access and working arrangement; aim to have the first package ready for review by working day 10; propose two useful lesson packages by day 30, four by day 60 and six by day 90. Judge the work by usefulness, trustworthy proof and sustainable production. The studio and the record grow only through explicit decisions supported by real work.
@@ -106,3 +152,5 @@ The [working agreement](WORKING_AGREEMENT.md) includes complete Melbourne/UTC su
 Pick the audience, first successful action, exact lesson and review owners. Confirm the conditions in the [working agreement](WORKING_AGREEMENT.md). Then use the existing three work definitions in [NEXT_WORK.md](NEXT_WORK.md); do not turn this roadmap into a speculative issue catalogue.
 
 Confidence: **90% as planning judgement** in this sequence. The numerical cadence is a negotiable capacity hypothesis, not an employer commitment or a claim of measured performance.
+
+</details>

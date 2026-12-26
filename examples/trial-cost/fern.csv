@@ -1,0 +1,11 @@
+lane,change,source,lock,cache,attempt,result,checks,artifact,queue,setup,checkout,restore,execute,upload,verify,idle,billed_seconds,compute_cents,transfer_cents,storage_cents
+incumbent,fern-1,pr0,v1,cold,1,failed,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+incumbent,fern-1,pr0,v1,cold,2,pass,count+retry,fern-1-bundle,15,10,15,50,465,15,20,0,575,172,5,3
+incumbent,fern-2,pr1,v1,warm,1,cancelled,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+incumbent,fern-2,pr1,v1,warm,2,pass,count+retry,fern-2-bundle,15,10,15,5,410,15,20,0,475,172,5,3
+incumbent,fern-3,pr2,v2,changed,1,pass,count+retry,fern-3-bundle,15,10,15,35,490,15,20,0,585,172,5,3
+candidate,fern-1,pr0,v1,cold,1,failed,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+candidate,fern-1,pr0,v1,cold,2,pass,count+retry,fern-1-bundle,15,10,15,50,315,15,20,0,425,182,5,3
+candidate,fern-2,pr1,v1,warm,1,cancelled,count+retry,-,10,5,10,10,20,0,0,5,50,27,2,1
+candidate,fern-2,pr1,v1,warm,2,pass,count+retry,fern-2-bundle,15,10,15,5,260,15,20,0,325,182,5,3
+candidate,fern-3,pr2,v2,changed,1,pass,count+retry,fern-3-bundle,15,10,15,35,340,15,20,0,435,182,5,3

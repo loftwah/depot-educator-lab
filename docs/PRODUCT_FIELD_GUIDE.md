@@ -1,37 +1,51 @@
-# Where does Depot fit?
+# Where does Maestro run your change?
 
-Start with the part of a normal change that takes too long or is hard to operate. Depot can build an image, execute a GitHub Actions job, orchestrate Linux CI, distribute artifacts and dependencies, or provide compute for an agent. Each product takes on a different part of the workflow. Your team decides what is correct, where to deploy and how to run production. [Canonical product map](RESEARCH.md#product-map-choose-the-seam-the-lesson-needs)
+You close the laptop halfway through a fix. What stops?
 
-A capable team can run its own BuildKit builders, runners or sandbox service. Consider paying Depot if it improves the whole loop at acceptable cost and control: how long developers wait, whether the result is dependable, and how much fleet, cache and support work the team carries. Keep your setup if it meets the need. Like Vercel, Depot packages cloud infrastructure around a developer workflow. Vercel also serves applications, so follow the actual responsibility boundary of each product. [Architecture and business model](BUSINESS_STRATEGY.md) · [Fair buying comparison](COMPOSER_BUILD_COMPARISON.md)
+Your local editor stops. A job already accepted by a remote runner can finish. A public request still goes to the deployed Worker. Maestro gives you a place to start, choose a tool and check what shipped. Your chosen agent needs its own access to edit the project. Moving the build changes neither the serving account nor the right to deploy.
 
-**Evidence.** The product descriptions are documented capabilities. The scenarios are proposed decisions, with no Depot runs or independent scenario replay in this lab. Roles and first-success events are hypotheses. The [customer map](CUSTOMER_MAP.md) attributes vendor-reported results. Sources used here were reviewed **2026/12/04 AEDT (Australia/Melbourne) / 2026/12/03 UTC** alongside the [research source manifest](intel/business-sources.json).
+**Map M1, checked 2026/12/23 UTC.** The date applies to every row. Documentation describes the interface. The run column says what this exercise actually observed. Keep the host and billing owner visible even when one person pays for everything.
 
-## Follow one change
+## Follow a change
 
 ```mermaid
 flowchart LR
-    change["Developer or agent edits source"] --> check["Build or test: local, CI or Depot"]
-    check --> result["Test report, bundle or image digest"]
-    result --> release["Your release step approves and deploys"]
-    release --> runtime["Your destination serves the request"]
+    A["Maestro brief"] --> B["Developer or chosen agent edits a checkout"]
+    B --> C["Build and test locally or in CI"]
+    C --> D["Store the checked bundle or digest"]
+    D --> E["Authorised release step"]
+    E --> F["Cloudflare Worker"]
+    G["Browser request"] --> F
+    F --> H["Response"]
+    C -->|fails| B
 ```
 
-A failed check sends the developer back to the change. A passed check yields evidence or an artifact. Capture that identity so the release step can promote the same output. Scope production credentials to the deployment step.
+Try [Spin](https://spin.loftwah.com/). Start a best of three and leave after the first spin. Return to the same browser and choose **Resume draw**. The browser remembers which unfinished draw to request. The Worker reads the score. The build machine has no part in that request.
 
-## Choose the smallest change
+On 2026/12/23 the browser change went through local checks, a Worker build, static asset upload and deployment. Some browsers still received an unavailable script during rollout. Repeating the first action caught what the version check missed. The interface was exercised against disposable draw data. No production score was created for that check.
+
+For a smaller failure you can inspect without an account, compare the [original working tree](../evidence/local-starter/receipt.json) and [independent replay](../evidence/agent-replay/receipt.json). Both use a local fixture. The [Composer receipt](../evidence/composer-build-local.json) measures a separate build. Do not combine the three into a hosted speed claim.
+
+## Pick the part to move
+
+Keep fast checks local. If the wait is a network transfer, time that leg before renting compute. Stop if the replay costs more than it saves, or a required source boundary is unavailable. For an expensive image try a remote builder first. If only one GitHub job is slow, keep its orchestration. Consider moving the workflow when scheduling itself is the problem. Move an agent only when the task needs to continue unattended.
+
+**The naming trap.** Depot Code stores source. Managed Agents run agent tasks. A mirrored repository cannot finish a conversation after the laptop closes.
+
+## Optional Depot adapters
 
 The account running the selected service owns the applicable Depot usage. Check its entitlement and price before enabling it. The deployment destination and model provider have their own accounts and meters. [Pricing and billing boundaries](BUSINESS_STRATEGY.md#3-what-does-a-customer-pay-for)
 
-| Need | Input and result | Operator, permissions and billing |
-| --- | --- | --- |
-| Faster Dockerfile builds or native x86/Arm | **Container Builds.** Send the checked build context and target platforms. Receive an OCI image or published digest. | Depot operates remote BuildKit. Scope build-project source and registry access. The Depot account pays applicable build usage. Your host pulls and serves the image. [Builds][builds] |
-| Different compute for existing GitHub CI | **GitHub Actions runners.** Keep the workflow and change one eligible job's runner. Read the result in GitHub. | GitHub dispatches jobs from an organisation-owned repository to Depot compute. The organisation authorises runner access and owns applicable usage. Linux, macOS and Windows options are documented. [Runners][runners] |
-| Remote Linux checks from a working tree or new orchestration | **Depot CI.** Submit a compatible workflow and source revision or patch, then collect logs, results and artifacts. | Depot schedules and executes Linux jobs. Scope Code Access to the personal or organisation repository. The Depot account uses the shared sandbox compute allowance. Submitting from a laptop runs the job remotely. [CI versus runners][ci-choice] · [Compatibility][ci-compat] |
-| Reuse build outputs or distribute inputs | **Cache** reuses compatible build outputs. **Registry** stores OCI artifacts and caches upstream images. **Packages** hosts private packages, caches dependencies and combines supported sources. | Depot serves the data paths. Scope writers, readers and upstream trust. The owning Depot account has shared storage terms and applicable transfer charges. [Cache][cache] · [Registry][registry] · [Packages][packages] |
-| A supported agent should finish a bounded task remotely | **Managed Agents.** Connect a supported provider, submit the task and collect its result. | Depot provides compute. Scope the provider connection and repository. The Depot account uses the shared sandbox allowance. Model/provider charges are separate. [Managed Agents][agents] |
-| Your application needs temporary programmable execution | **Sandboxes.** Start a Linux environment through the SDK, run a command, retrieve output and stop it. | Depot operates sandbox compute. The platform account owns SDK access and compute usage. The platform owns user identity, limits and cleanup. File snapshots preserve files and a stopped sandbox cannot restart. [Sandboxes][sandboxes] |
-| Git access is the bottleneck | **Code.** Use hosted Git or a scoped GitHub mirror. | Depot operates the Git service. Set repository and mirror permissions. The public beta is currently free. Check required Git, review and governance features. [Code][code] |
-| Depot build/cache or runner compute must run in your AWS account | **Managed.** Qualify AWS build/cache infrastructure or Managed runners with Depot. | Depot operates the documented data plane in the customer's AWS account with customer-approved access. Confirm AWS charges, Depot contract and plan/product coverage. [Managed][managed] · [Managed runners][runners] |
+| Need | Input and result | Operator, permissions and billing | Documentation · run · next recipe |
+| --- | --- | --- | --- |
+| Faster Dockerfile builds or native x86/Arm | **Container Builds.** Send the checked build context and target platforms. Receive an OCI image or published digest. | Depot operates remote BuildKit. Scope build-project source and registry access. The Depot account pays applicable build usage. Your host pulls and serves the image. [Builds][builds] | Documented · no new provider run · [#14](https://github.com/loftwah/depot-educator-lab/issues/14) |
+| Different compute for existing GitHub CI | **GitHub Actions runners.** Keep the workflow and change one eligible job's runner. Read the result in GitHub. | GitHub dispatches jobs from an organisation-owned repository to Depot compute. The organisation authorises runner access and owns applicable usage. Linux, macOS and Windows options are documented. [Runners][runners] | Documented · no new provider run · [#9](https://github.com/loftwah/depot-educator-lab/issues/9) |
+| Remote checks from a working tree or new orchestration | **Depot CI.** Submit a compatible workflow and source revision or patch, then collect logs, results and artifacts. | Depot schedules Linux and Arm macOS jobs. [Check current eligibility][ci-choice]. Scope Code Access to the personal or organisation repository. The Depot account uses the shared sandbox compute allowance. Submitting from a laptop runs the job remotely. [CI versus runners][ci-choice] · [Compatibility][ci-compat] | Documented · no new provider run · [#9](https://github.com/loftwah/depot-educator-lab/issues/9) |
+| Reuse build outputs or distribute inputs | **Cache** reuses compatible build outputs. **Registry** stores OCI artifacts and caches upstream images. **Packages** hosts private packages, caches dependencies and combines supported sources. | Depot serves the data paths. Scope writers, readers and upstream trust. The owning Depot account has shared storage terms and applicable transfer charges. [Cache][cache] · [Registry][registry] · [Packages][packages] | Documented · no new provider run · [#17](https://github.com/loftwah/depot-educator-lab/issues/17) |
+| A supported agent should finish a bounded task remotely | **Managed Agents.** Connect a supported provider, submit the task and collect its result. | Depot provides compute. Scope the provider connection and repository. The Depot account uses the shared sandbox allowance. Model/provider charges are separate. [Managed Agents][agents] | Documented · no new provider run · [#11](https://github.com/loftwah/depot-educator-lab/issues/11) |
+| Your application needs temporary programmable execution | **Sandboxes.** Start a Linux environment through the SDK, run a command, retrieve output and stop it. | Depot operates sandbox compute. The platform account owns SDK access and compute usage. The platform owns user identity, limits and cleanup. File snapshots preserve files and a stopped sandbox cannot restart. [Sandboxes][sandboxes] | Documented · no new provider run · [#26](https://github.com/loftwah/depot-educator-lab/issues/26) |
+| Git access is the bottleneck | **Code.** Use hosted Git or a scoped GitHub mirror. | Depot operates the Git service. Set repository and mirror permissions. Confirm the repository plan and who pays for storage. Check required Git, review and governance features. [Code][code] | Documented · no new provider run · [#22](https://github.com/loftwah/depot-educator-lab/issues/22) |
+| Depot build/cache or runner compute must run in your AWS account | **Managed.** Qualify AWS build/cache infrastructure or Managed runners with Depot. | Depot operates the documented data plane in the customer's AWS account with customer-approved access. Confirm AWS charges, Depot contract and plan/product coverage. [Managed][managed] · [Managed runners][runners] | Documented · no new provider run · [#24](https://github.com/loftwah/depot-educator-lab/issues/24) |
 
 For every row, the application still runs at its deployment destination. The three “bring your own” questions are separate. Keeping the **application host** means handing off the artifact it accepts. Keeping **compute in your AWS account** means qualifying the scope of Managed. Keeping your **agent/model provider** means checking connection, identity and billing.
 
@@ -94,16 +108,24 @@ Evaluate the **Container Builds API** for the image pipeline with one synthetic 
 
 </details>
 
-## Check the destination before trying it
+## Who takes the request?
 
-| Destination | Documented interface and proposed handoff | Execution here |
-| --- | --- | --- |
-| Cloudflare Workers and Pages | Build/test externally where useful, then use the appropriate Workers deployment path or the existing Pages project's documented prebuilt Direct Upload. | Composed workflow. [The Composer comparison](COMPOSER_BUILD_COMPARISON.md) covers the build stage. [Workers][workers] · [Pages][pages] · [#10](https://github.com/loftwah/depot-educator-lab/issues/10) |
-| Cloudflare Containers | Follow the registry and image rules for the selected scheduling policy. | Composed design, untested here. [Image management][cf-images] · [#10](https://github.com/loftwah/depot-educator-lab/issues/10) |
-| Vercel | Vercel documents prebuilt deployment. Check framework and build-time environment requirements. | Composed design, untested here. [Vercel CLI][vercel] · [#18](https://github.com/loftwah/depot-educator-lab/issues/18) |
-| Coolify on a VPS | Coolify uses Docker on a connected server. Check the VPS plan, registry access, pull-by-digest and rollback. Check Docker eligibility independently for shared web hosting. | Composed design, untested here. [Coolify apps][coolify] · [Hostinger VPS][hostinger] · [#19](https://github.com/loftwah/depot-educator-lab/issues/19) |
-| Managed container hosts or Kubernetes | Match registry access, architecture, runtime configuration and rollback by digest to the destination. ECS/ECR is one documented handoff. | Composed design, untested here. [ECS][ecs] · [Kubernetes][k8s] · [#20](https://github.com/loftwah/depot-educator-lab/issues/20) |
-| Desktop/mobile | Check runner OS, SDK, signing and distribution. Linux can run portable checks. The app runs on the user's device. | Documented runner interface. Packaging and signing untested here. [Runner types][runner-types] · [#25](https://github.com/loftwah/depot-educator-lab/issues/25) |
+The execution, permissions and payer columns below are for the destination. Check the account that owns the service before granting access.
+
+| Product and interface | Input → output and execution location | Authority and payer | Serving owner | Run and recipe |
+| --- | --- | --- | --- | --- |
+| [Maestro](https://maestro.loftwah.com/ready), composed | Brief → chosen agent → patch in its workspace | Project owner grants repository scope and funds any model use | Existing application operator | Browser handoff checked, model billing unknown · [#11](https://github.com/loftwah/depot-educator-lab/issues/11) |
+| [Workers][workers], documented | Bundle → request handler at Cloudflare | Worker deploy scope, Cloudflare account | Worker operator | Spin interface exercised · [#10](https://github.com/loftwah/depot-educator-lab/issues/10) |
+| [Pages][pages], documented | Prebuilt files → site on Pages | Project upload scope, Cloudflare account | Pages operator | Untested · [#10](https://github.com/loftwah/depot-educator-lab/issues/10) |
+| [Cloudflare Containers][cf-images], composed | Image → container behind Worker | Registry and deploy scopes, Cloudflare account | Worker and container operator | Untested · [#10](https://github.com/loftwah/depot-educator-lab/issues/10) |
+| [Vercel][vercel], documented | Project or prebuilt output → Vercel deployment | Project token, team account | Vercel project operator | Untested · [#18](https://github.com/loftwah/depot-educator-lab/issues/18) |
+| [Hostinger web or cloud][host-node], documented | Eligible Node app → managed deployment | Site access, plan subscriber | Site operator on Hostinger | Untested, check plan limits and persistent process support · [#19](https://github.com/loftwah/depot-educator-lab/issues/19) |
+| [Hostinger VPS][hostinger] and [Coolify][coolify], composed | Docker image → service on your VPS | Server and pull access, VPS subscriber | Your server team | Untested, check ports and rollback · [#19](https://github.com/loftwah/depot-educator-lab/issues/19) |
+| [ECS][ecs], composed | Registry image → AWS task | Task role and registry pull, AWS account | Service operator on ECS | Untested · [#20](https://github.com/loftwah/depot-educator-lab/issues/20) |
+| [Kubernetes][k8s], composed | Image digest → pod on cluster nodes | Namespace deploy and registry pull, cluster customer | Cluster and workload teams | Untested here · [#20](https://github.com/loftwah/depot-educator-lab/issues/20) |
+| [Desktop and mobile][runner-types], composed | Signed package → installed app | Signing identity and distribution grant, developer account | Device user runs the app | Signing and device untested · [#25](https://github.com/loftwah/depot-educator-lab/issues/25) |
+
+[host-node]: https://www.hostinger.com/support/node-js-hosting-options-at-hostinger/
 
 Education can help a developer choose a worthwhile job, give their champion a reproducible check and fallback, and show the buyer which costs and responsibilities change. For the first unaided replay, record correct product **and** runtime choices out of attempted scenarios, with the original reasoning and friction. Track successful first workloads out of eligible attempts separately. Depot's actual activation event, attribution window and priority cohort are interview questions. Refresh this guide when eligibility, OS, runtime handoff or billing changes. [Replay template](../templates/replay-report.md) · [Measurement](MEASUREMENT.md) · [Owner #7](https://github.com/loftwah/depot-educator-lab/issues/7)
 

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-AU">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Where did the cache go? · Maestro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101327;
+      color: #f9f9ff;
+      font: 17px/1.5 system-ui;
+    }
+    main {
+      overflow-wrap: anywhere;
+      max-width: 920px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 48px);
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin: 0.4em 0;
+    }
+    h2 {
+      margin-block-start: 16px;
+      line-height: 1.2;
+      font-size: 1.4rem;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    small,
+    summary,
+    a {
+      color: #bcf4e1;
+    }
+    small {
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+    section,
+    details {
+      background: #20253e;
+      padding: clamp(15px, 3vw, 26px);
+      border-radius: 18px;
+      margin: 16px 0;
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .grid section {
+      margin: 0;
+    }
+    pre,
+    code {
+      font:
+        0.92em/1.55 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    pre {
+      background: #101327;
+      padding: 14px;
+      border-radius: 10px;
+    }
+    mark {
+      background: #cfbaff;
+      padding: 2px 4px;
+    }
+    button,
+    select,
+    textarea,
+    input {
+      font: inherit;
+      max-width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #8189b6;
+      background: #151a34;
+      color: inherit;
+      margin: 5px 0;
+      min-height: 46px;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 650;
+      padding: 10px 14px;
+    }
+    button:hover {
+      border-color: #c6ffeb;
+    }
+    .primary {
+      background: #9ff2d2;
+      color: #131331;
+      border-color: transparent;
+    }
+    textarea,
+    select {
+      display: block;
+      width: 100%;
+    }
+    :focus-visible {
+      outline: 3px solid #ffca7a;
+      outline-offset: 3px;
+    }
+    p {
+      margin: 0.7em 0;
+    }
+    #card,
+    #reply {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #saveState,
+    #match {
+      color: #bfccfa;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      body {
+        background: #eef1fa;
+        color: #141938;
+      }
+      section,
+      details {
+        background: white;
+      }
+      small,
+      summary,
+      a,
+      #saveState,
+      #match {
+        color: #235486;
+      }
+      pre,
+      button,
+      select,
+      textarea,
+      input {
+        background: #eff3ff;
+      }
+    }
+    #replay { background: #152540; color: white; border-top: 5px solid #7df0ca; }
+    #replay summary, #beat { color: #7df0ca; font-weight: 750; }
+    #copy { min-height: 7em; color: #fff; background: #0e1426; }
+    #caption { min-height: 5em; }
+    #replay button { color: #101327; background: #edf1ff; min-height: 44px; }
+    #replay button:disabled { opacity: .58; }
+    #replay button:focus-visible { outline-color: #7df0ca; }
+    #replay details { background: transparent; padding: 0; }
+    #replay[hidden] { display: none; }
+    #resultLink { display: inline-block; padding: 12px 0; }
+  </style>
+  <main>
+    <header>
+      <small>MAESTRO / BUILD CLINIC</small>
+      <h1>Where did the cache go?</h1>
+      <p>
+        Try a build problem offline. No account needed. Pick Worker hosting
+        if you want to know who serves the app after the build.
+      </p>
+    </header>
+    <div class="grid">
+      <section>
+        <label for="case">Choose a case</label
+        ><select id="case"></select>
+        <h2 id="question"></h2>
+        <pre id="lines"></pre>
+        <label for="prediction">What do you expect and why?</label>
+        <textarea rows="3" id="prediction" maxlength="600"></textarea>
+        <button id="save" class="primary">Save on this device</button>
+        <button id="forget">Forget session</button>
+        <p id="saveState" role="status">
+          Only save on a trusted browser. Anyone using it can read your answers.
+        </p>
+      </section>
+      <section>
+        <h2>Check your reasoning</h2>
+        <details id="replay">
+          <summary>Watch the app edit with captions</summary>
+          <p>Silent reconstruction of a local run. Make your prediction first.</p>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="beat"></p><pre id="copy"></pre><p id="caption"></p>
+          </div>
+          <button id="advance">Play</button>
+          <button id="prior">Back</button>
+          <button id="next">Next</button>
+          <details><summary>Read the transcript</summary><div id="transcript"></div></details>
+        </details>
+        <button data-step="hint">Hint</button>
+        <button data-step="explain" class="primary">Explain</button>
+        <button data-step="pack">Teach my agent</button>
+        <p id="reply" aria-live="polite">
+          Try it without help. From the lab root, run
+          <code>make docker-cache</code> with Python 3 and Docker running. The
+          first run downloads public images.
+        </p>
+        <div id="links"></div>
+        <a id="resultLink" href="#work">Record what happened →</a>
+        <div id="inspect">
+          <label for="file">Compare a Dockerfile</label>
+          <p>
+            Try examples/docker-cache/Dockerfile.before. Only this file is read.
+            Its bytes stay in this tab.
+          </p>
+          <input type="file" id="file" />
+          <button data-step="proposal">Suggest a patch</button>
+          <p id="match" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <details id="work">
+      <summary>Keep your reasoning or correct a suggestion</summary>
+      <p>
+        Nothing here runs a command or changes your project. Check your output
+        first.
+      </p>
+      <label for="correction">What happened and why?</label
+      ><textarea id="correction" maxlength="600" rows="3"></textarea>
+      <p>Include your prediction, what you ran and what changed. Mark a walkthrough as untested if you only read the code.</p>
+      <button id="record">Record result</button>
+      <button id="export">Download session</button>
+      <p>
+        The download includes the latest 100 help and result entries and your
+        predictions and unfinished notes for each case. It leaves out file contents.
+      </p>
+      <label
+        >Open a session <input type="file" id="open" accept=".json"
+      /></label>
+      <p id="notice" role="status"></p>
+      <ol id="history"></ol>
+      <h2>Work with a partner</h2>
+      <p>
+        Use the note above for a question or a result. Include the step,
+        what happened, your setup and any help you used. Leave out secrets.
+        Preview exactly what goes into the file. Nothing gets posted.
+      </p>
+      <button id="help">Preview a help request</button>
+      <button id="proof">Preview a result</button>
+      <p id="prompt" role="status"></p>
+      <div id="review" hidden>
+        <pre id="card"></pre>
+        <button class="primary" id="download">Download this card</button>
+        <button id="dismiss">Discard preview</button>
+      </div>
+      <p><a href="workshop.html">Run a paired replay</a></p>
+    </details>
+    <footer>
+      <p>Fixture <a href="https://github.com/loftwah/depot-educator-lab/tree/ea60cd53fd197a4c3eb822afe8f5d14baa460b34/examples/docker-cache">ea60cd5</a> · Clinic 2</p>
+      <p>Tested with Docker 29.8.2 and Python 3.13.14. A cached local build tells you nothing about live traffic.
+      <a href="https://github.com/loftwah/depot-educator-lab/issues/32">Report a correction</a> without private notes.</p>
+    </footer>
+  </main>
+  <script src="lesson.js"></script>
+  <script src="ui.js"></script>
+  <script src="replay.js"></script>
+</html>

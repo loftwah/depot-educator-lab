@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Boot.dev course catalogue</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+@font-face{font-family:BarlowCondensed;font-style:normal;font-weight:700;font-display:swap;src:url('fonts/BarlowCondensed-Bold.ttf') format('truetype')}
+@font-face{font-family:BarlowCondensed;font-style:normal;font-weight:800;font-display:swap;src:url('fonts/BarlowCondensed-ExtraBold.ttf') format('truetype')}
+:root{--canvas:#151822;--canvas-ink:#8e98ab;--canvas-ink-strong:#e8ecf1;--canvas-panel:rgba(28,30,41,.94);--canvas-line:rgba(255,255,255,.1);--canvas-focus:#e5ae3c}
+:root{--taste-ground:#1c1e29;--taste-body:#252936;--taste-ink:#e8ecf1;--taste-ink-soft:#a3b3c7;--taste-line:#3c424f;--taste-accent:#e5ae3c;--taste-display:'DM Sans',sans-serif;--taste-sans:'DM Sans',sans-serif;--taste-ease:cubic-bezier(.4,0,.2,1)}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · Boot.dev course catalogue
+Source:   https://www.boot.dev/learn · captured 2026/12/08 AEDT
+Feels:    adventurous and catalogue-led; dark slate, warm gold, compact metadata and strong course titles
+Rules:     - Course titles 20px/25px at 800; metadata 12px/16px at 400; body 16px/24px
+          - Ground #1c1e29, body #252936, ink #e8ecf1, muted #a3b3c7, accent #e5ae3c
+          - Catalogue rows use 4px radii and 1px #3c424f borders; two columns hold six visible choices
+          - Progress and status use 12px labels and 6px bars, never oversized celebratory metrics
+Swaps:    Arcuata → Barlow Condensed; DM Sans retained as an open-licence face
+Avoid:    fantasy pastiche, unreadable texture behind copy, fake ratings or invented learner counts
+-->
+<template id="source" data-name="Source · Boot.dev course catalogue" data-w="720">
+<style>:host{display:block;background:#1c1e29;color:#a3b3c7;font:12px/18px var(--taste-sans)}.wrap{padding:24px}img{display:block;width:100%;height:auto;border:1px solid #3c424f}p{margin:12px 0 0}</style>
+<div class="wrap"><img src="source.png" alt="Reference capture of the Boot.dev course catalogue"><p>Reference only. Not committed; remove before sharing.</p></div>
+</template>
+<template id="palette" data-name="Palette · slate, parchment ink and gold" data-w="640">
+<style>:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font:13px/18px var(--taste-sans)}.wrap{padding:28px}.strip{display:flex;height:112px;overflow:hidden;border:1px solid var(--taste-line)}.strip i{display:block}.keys{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.keys b{display:block;font-weight:500}.keys span{color:var(--taste-ink-soft)}</style>
+<div class="wrap"><div class="strip"><i style="flex:50;background:#1c1e29"></i><i style="flex:28;background:#252936"></i><i style="flex:16;background:#a3b3c7"></i><i style="flex:6;background:#e5ae3c"></i></div><div class="keys"><div><b>#1C1E29</b><span>ground · catalogue</span></div><div><b>#252936</b><span>body · page field</span></div><div><b>#A3B3C7</b><span>ink · metadata</span></div><div><b>#E5AE3C</b><span>accent · progress</span></div></div></div>
+</template>
+<template id="fonts" data-name="Fonts · Barlow Condensed and DM Sans" data-w="560">
+<style>:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans)}.card{padding:28px;display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:end}.aa{font:800 108px/.8 var(--taste-display);letter-spacing:-.02em}.set{font-size:14px;line-height:22px;color:var(--taste-ink-soft);word-break:break-word}.name{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--taste-line);font-size:12px;color:var(--taste-ink-soft)}</style>
+<div class="card"><div class="aa">Aa</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</div><div class="name">DM Sans 400/500/600/800 · open-licence swap for the source display face</div></div>
+</template>
+<template id="type-scale" data-name="Type scale · course title to metadata" data-w="720">
+<style>:host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans)}.row{display:grid;grid-template-columns:1fr 210px;gap:24px;align-items:baseline;padding:16px 28px;border-top:1px solid var(--taste-line)}.row:first-child{border-top:0;padding-top:28px}.row:last-child{padding-bottom:28px}.label{font-size:12px;line-height:17px;color:var(--taste-ink-soft)}</style>
+<div class="row"><span style="font:800 20px/25px var(--taste-display)">Learn Production Systems</span><span class="label">course · 800 · 20/25 · 0</span></div>
+<div class="row"><span style="font:500 20px/28px var(--taste-sans)">Choose the problem you want to solve.</span><span class="label">heading · 500 · 20/28 · 0</span></div>
+<div class="row"><span style="font:400 16px/24px var(--taste-sans);color:var(--taste-ink-soft)">Trace a release from commit to customer.</span><span class="label">body · 400 · 16/24 · 0</span></div>
+<div class="row"><span style="font:400 12px/16px var(--taste-sans);color:var(--taste-ink-soft)">12 lessons · 3 hours · Updated Dec 2026</span><span class="label">metadata · 400 · 12/16 · 0</span></div>
+</template>
+<template id="signature" data-name="Signature · a catalogue that promises a next action" data-w="960">
+<style>:host{display:block;background:var(--taste-body);color:var(--taste-ink);font:16px/24px var(--taste-sans)}.wrap{padding:42px}.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.head h2{font:800 44px/1 var(--taste-display);margin:0}.head p{color:var(--taste-ink-soft);max-width:34ch;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.course{position:relative;padding:20px;border:1px solid var(--taste-line);border-radius:4px;background:var(--taste-ground);min-height:154px}.course b{display:block;font:800 24px/28px var(--taste-display);margin:8px 0 12px}.course p{color:var(--taste-ink-soft);font-size:13px;line-height:19px;margin:0}.meta{display:flex;justify-content:space-between;color:var(--taste-ink-soft);font-size:12px}.tag{color:var(--taste-accent);font-size:11px;text-transform:uppercase;letter-spacing:.08em}</style>
+<div class="wrap"><div class="head"><h2>Learn what production asks of you.</h2><p>Every path starts with a failure you can reproduce and ends with evidence you can hand over.</p></div><div class="grid"><article class="course"><div class="meta"><span>PATH · CI FOUNDATIONS</span><span class="tag">Start here</span></div><b>Keep a green build honest</b><p>Find the stale check, repair the assertion and prove the right revision.</p></article><article class="course"><div class="meta"><span>PATH · RELIABILITY</span><span>6 lessons</span></div><b>Deploy when the control plane is down</b><p>Separate dispatch, execution and release authority before the next outage.</p></article></div></div>
+</template>
+<template id="application" data-name="Application · a lesson row with proof" data-w="560">
+<style>:host{display:block;background:var(--taste-body);color:var(--taste-ink);font:16px/24px var(--taste-sans)}.card{margin:28px;padding:22px;background:var(--taste-ground);border:1px solid var(--taste-line);border-radius:8px}.top{display:flex;justify-content:space-between;color:var(--taste-ink-soft);font-size:12px}.card h3{font:800 26px/30px var(--taste-display);margin:14px 0 8px}.card p{color:var(--taste-ink-soft);font-size:14px;line-height:21px}.bar{height:6px;background:#121620;margin:18px 0 10px}.bar i{display:block;width:62%;height:100%;background:var(--taste-accent)}button{font:600 14px/20px var(--taste-sans);background:var(--taste-accent);color:#181b26;border:0;border-radius:4px;padding:10px 14px;cursor:pointer}button:focus-visible{outline:2px solid #e8ecf1;outline-offset:3px}</style>
+<div class="card"><div class="top"><span>CI FOUNDATIONS · LESSON 3</span><span>8 min</span></div><h3>Catch the duplicate</h3><p>Choose the idempotency key, run the check and export the receipt.</p><div class="bar"><i></i></div><button type="button">Continue practice</button></div>
+</template>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-AU">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eight minutes · Maestro release desk</title>
+  <link rel="stylesheet" href="../desk/desk.css" />
+  <style>
+    main {
+      max-width: 900px;
+    }
+    #trace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    #trace div {
+      border: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 6em 1fr;
+    }
+    #trace div::before {
+      display: none;
+    }
+    form,
+    dd,
+    .ticket {
+      min-width: 0;
+    }
+    meter {
+      min-width: 0;
+    }
+    select {
+      display: block;
+    }
+    #trace dt {
+      font-size: 15px;
+    }
+    #trace dd {
+      display: grid;
+      grid-template-columns: 1fr 3em;
+      gap: 4px;
+      margin: 0;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    meter {
+      width: 100%;
+      height: 24px;
+      accent-color: var(--accent);
+    }
+    select {
+      font: inherit;
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    label {
+      display: block;
+      font-size: 16px;
+      margin: 10px 0;
+    }
+    #feedback {
+      color: var(--ink);
+      min-height: 3em;
+    }
+    button {
+      margin-top: 6px;
+    }
+    #reset {
+      display: block;
+    }
+    output {
+      display: block;
+    }
+    aside {
+      color: var(--muted);
+      font-size: 15px;
+    }
+  </style>
+  <main>
+    <header><strong>MAESTRO</strong> Linkarooie · Release desk</header>
+    <div class="kicker">Synthetic trace · <span id="step"></span> of 2</div>
+    <h1 tabindex="-1">Eight minutes. Where did they go?</h1>
+    <p class="lead">
+      An old profile link left a visitor stuck. Keep the recovery check and the protected release. Pick the
+      smallest change worth testing.
+    </p>
+    <div class="spread">
+      <section class="ticket">
+        <h2 id="case"></h2>
+        <dl id="trace"></dl>
+        <a href="README.md">Provider worksheet</a>
+      </section>
+      <form>
+        <label
+          >What would you try?
+          <select id="lane" required>
+            <option value="">Select an action</option>
+            <option>Keep the current compute</option>
+            <option>Compare just the image builder</option>
+            <option>Change the runner</option>
+            <option>Move orchestration to Depot CI</option>
+          </select></label
+        >
+        <label
+          >Which interval explains it?
+          <select id="why" required>
+            <option value="">Select evidence</option>
+            <option>Waiting on a reviewer</option>
+            <option>Checking the missing profile</option>
+            <option>Building the image</option>
+            <option>Waiting for a machine</option>
+          </select></label
+        >
+        <label
+          >Who can publish?
+          <select id="owner" required>
+            <option value="">Select a boundary</option>
+            <option>Both workflows</option>
+            <option>Only the existing protected job</option>
+            <option>The first job to pass</option>
+          </select></label
+        >
+        <label
+          >Eligible for Depot’s GitHub runner here?
+          <select id="eligible" required>
+            <option value="">Check the repository owner</option>
+            <option>Yes, subject to setup</option>
+            <option>No, personal repository</option>
+          </select></label
+        >
+        <button class="action">Check my call</button>
+      </form>
+    </div>
+    <output id="feedback" aria-live="polite"></output>
+    <button class="action" id="next" hidden>Try another release</button>
+    <a class="action" id="save" hidden download="provider-call.json">Save the handover</a>
+    <button id="reset">Start again</button>
+    <aside>
+      All timings here are invented. Check the actual browser receipts before proposing a trial. This exercise
+      sends nothing.
+    </aside>
+  </main>
+  <script src="lane.js"></script>
+</html>

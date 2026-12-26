@@ -1,0 +1,12 @@
+HOLD 1 distinct frames a214c328ebe7b78046d2745dcb273cc465dcdc1910c8d3f8b78b8e0cb43986f0
+Validation held the jammed sheet. Eight cells contain one pose. Retrying the frame selector.
+PASS 8 distinct frames cee751d0d0c601d8ef9f28479813e06202577f4b6d44b041779a4f39952dd580
+
+real	0m0.062s
+user	0m0.054s
+sys	0m0.011s
+PASS 8 distinct frames cee751d0d0c601d8ef9f28479813e06202577f4b6d44b041779a4f39952dd580
+
+real	0m0.342s
+user	0m0.017s
+sys	0m0.015s

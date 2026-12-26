@@ -1,0 +1,7 @@
+{
+  "name": "@fixture/card",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"@fixture/label": "1.0.0"}
+}

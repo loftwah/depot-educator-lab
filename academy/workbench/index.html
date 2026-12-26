@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Depot CI exercises and run receipts from Dean Lofts's independent Depot Educator Lab.">
+<title>Depot Academy · Why are we still waiting?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+<script defer src="lessons.js"></script>
+<script defer src="model.js"></script>
+<script defer src="missions.js"></script>
+<script defer src="arcade-cases.js"></script>
+<script defer src="incident.js"></script>
+<script defer src="app.js"></script>
+<script defer src="arcade.js"></script>
+<script defer src="project-archive.js"></script>
+<script defer src="project.js"></script>
+</head>
+<body data-review-revision="source-checkout">
+<a class="skip" href="#exercise">Skip to content</a>
+<header class="top">
+  <div class="top-identity">
+    <a class="brand" href="#course"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#111827"/><path d="M10 36 22 12h4l12 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 28h16" fill="none" stroke="#ff5a1f" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="36" r="3.5" fill="#34d399"/><circle cx="24" cy="12" r="3.5" fill="#60a5fa"/><circle cx="38" cy="36" r="3.5" fill="#ff5a1f"/></svg> Depot Academy</a>
+    <button id="workbench-solid" type="button" aria-pressed="false" hidden>Solid controls</button>
+  </div>
+  <nav class="top-nav" aria-label="Academy">
+    <a href="#course">Start here</a>
+    <a href="#project/repair" id="project-link">Patch lab</a>
+    <a id="mission-return" href="#release-desk">Release desk</a>
+    <a href="https://maestro.loftwah.com/depot-academy/linkarooie">Linkarooie course</a>
+    <a href="#course-path">All lessons</a>
+    <a href="https://maestro.loftwah.com/depot-academy">Academy home</a>
+    <a class="repo" href="https://github.com/loftwah/depot-educator-lab">Source lab</a>
+  </nav>
+</header>
+<noscript><p class="no-js">Practice needs JavaScript. <a href="https://github.com/loftwah/depot-educator-lab/blob/main/docs/P0_PROOF.md">Run the first check locally.</a></p></noscript>
+<main id="course" class="course" tabindex="-1" hidden>
+  <div id="course-overview">
+    <section class="project-intro" aria-labelledby="course-title">
+      <div>
+        <h1 id="course-title">The PR is ready<span>.</span><br>Why are we still waiting?</h1>
+        <p>You’ve opened a pull request for a fix. Your team needs the checks to finish before they can merge it. Is the work slow, or is it waiting for a machine?</p>
+        <div class="overview-actions"><a class="primary" href="#start-case">Read two runs</a><a href="#by-role">Find my starting point</a></div>
+      </div>
+      <section class="ci-map" aria-labelledby="ci-map-title">
+        <h2 id="ci-map-title">New to Depot?</h2>
+        <p>Continuous integration (CI) runs checks when code changes. A <strong>runner</strong> is the machine that runs a job. Depot can provide that machine to GitHub Actions. Depot CI can run the workflow itself.</p>
+        <p>Start here with two runs you can read in your browser. No account, terminal or YAML needed.</p>
+        <p><a href="https://depot.dev/docs/ci/quickstart">See how Depot CI runs a workflow</a></p>
+      </section>
+    </section>
+    <section id="start-case" class="entry-case" tabindex="-1" aria-labelledby="entry-case-title">
+      <div class="entry-case-brief">
+        <h2 id="entry-case-title">Where’d the time go?</h2>
+        <p>At PlanetScale, a single Vitess pull request could start 200–400 jobs. Depot’s case study reports builds backing up for 20–30 minutes on the old runners.</p>
+        <p><a href="https://depot.dev/customers/planetscale#the-solution">Read PlanetScale’s story</a></p>
+        <p>Try the same diagnosis on a smaller example. Compare two runs of the same check below. The timings are made up for practice.</p>
+      </div>
+      <div class="entry-case-work">
+        <table class="entry-run-table">
+          <caption>Same check, two afternoons</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col">Waiting</th><th scope="col">Running</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Yesterday</th><td>30s</td><td>1m 30s</td><td>2m</td></tr>
+            <tr class="entry-chart-row" aria-hidden="true"><td colspan="4"><div class="entry-bar entry-bar-previous"><i></i><i></i></div></td></tr>
+            <tr><th scope="row">Today</th><td>8m</td><td>1m 30s</td><td>9m 30s</td></tr>
+            <tr class="entry-chart-row" aria-hidden="true"><td colspan="4"><div class="entry-bar entry-bar-current"><i></i><i></i></div></td></tr>
+          </tbody>
+        </table>
+        <form id="entry-check">
+          <fieldset>
+            <legend>What would you look at first?</legend>
+            <label><input type="radio" name="first-look" value="queue" required> How many jobs are waiting for a runner</label>
+            <label><input type="radio" name="first-look" value="cpu"> Whether the runner needs more CPU</label>
+            <label><input type="radio" name="first-look" value="tests"> Which test took the longest</label>
+          </fieldset>
+          <button type="submit" class="primary">Check my call</button>
+          <p id="entry-result" role="status" aria-atomic="true"></p>
+          <a id="entry-next" href="#by-role" hidden>Take this into my work</a>
+        </form>
+      </div>
+    </section>
+    <section id="by-role" class="entry-roles" tabindex="-1" aria-labelledby="entry-roles-title">
+      <h2 id="entry-roles-title">Start with the work you do</h2>
+      <div class="entry-role-grid">
+        <section aria-labelledby="role-developer">
+          <h3 id="role-developer">I ship code</h3>
+          <p>My fix is ready. I need to know whether the red check belongs to my change.</p>
+          <a href="#maestro-pr">Compare a real red PR with main</a>
+          <a href="#parallel">Move lint beside the build</a>
+        </section>
+        <section aria-labelledby="role-platform">
+          <h3 id="role-platform">I look after CI</h3>
+          <p>A burst of jobs holds up other teams. I need to tell waiting time from running time.</p>
+          <a href="#planetscale">Try giving the queue more room</a>
+        </section>
+        <section aria-labelledby="role-release">
+          <h3 id="role-release">I maintain releases</h3>
+          <p>The x86 build is green. I still need the build for customers on Arm.</p>
+          <a href="#astral">Read Astral’s timings</a>
+          <a href="https://github.com/astral-sh/uv/blob/main/.github/workflows/build-docker.yml">Open uv’s Arm and x86 build</a>
+          <a href="#xcode">Check what a macOS build can reuse</a>
+        </section>
+        <section aria-labelledby="role-integration">
+          <h3 id="role-integration">I build or support a product with builds</h3>
+          <p>A game developer refreshes during a container build. Use the original build ID to find its status. Hathora uses Depot’s build sharing links to show developer logs in its console.</p>
+          <a href="https://depot.dev/customers/hathora">See how Hathora exposes build logs</a>
+        </section>
+        <section aria-labelledby="role-agent">
+          <h3 id="role-agent">I review an agent’s change</h3>
+          <p>The agent says it passed. The green check ran before the edit. Follow the patch and run the same check on the code you’re about to ship.</p>
+          <a href="#project/repair">Compare a failed run and its fix</a>
+        </section>
+        <section aria-labelledby="role-lead">
+          <h3 id="role-lead">I decide whether we try Depot</h3>
+          <p>Whether I’m paying for CI myself or signing off a team’s bill, I need the time, cost and result of the check people wait for.</p>
+          <a href="#capstone">Write a trial plan for one check</a>
+        </section>
+        <section aria-labelledby="role-security">
+          <h3 id="role-security">I review access and dependencies</h3>
+          <p>Find out where a token goes and what it can reach. Decide which package versions your builds should be able to install.</p>
+          <a href="#mcp">Trace a Managed Agents credential</a>
+          <a href="#packages">Try delaying new dependencies</a>
+        </section>
+      </div>
+    </section>
+    <section id="maestro-pr" class="entry-case" tabindex="-1" aria-labelledby="maestro-pr-title">
+      <div class="entry-case-brief">
+        <h2 id="maestro-pr-title">Did the PR add those errors?</h2>
+        <p>We added a CI selector to Maestro. Depot ran <code>pnpm check</code> on the pull request, and TypeScript reported 33 errors. Before we dug into the patch, we ran the same command on the recorded main revision.</p>
+        <p><a href="https://github.com/loftwah/app-composer/pull/1825#issuecomment-7384629203">Open the Maestro PR and its checks</a></p>
+      </div>
+      <div class="entry-case-work">
+        <table class="entry-run-table">
+          <caption>Two runs of the same command</caption>
+          <thead><tr><th scope="col">Code checked</th><th scope="col">Where</th><th scope="col">Errors</th></tr></thead>
+          <tbody><tr><th scope="row">Pull request</th><td>Depot CI</td><td>33</td></tr><tr><th scope="row">Main revision</th><td>Local</td><td>33</td></tr></tbody>
+        </table>
+        <details class="entry-reveal">
+          <summary>Both show 33 errors. What would you check next?</summary>
+          <p>Compare file, line, column and TypeScript error code. The recorded comparison matched all 33. Both checks failed. Keep the red result and review the change with that baseline beside it.</p>
+          <p><a href="https://github.com/loftwah/depot-educator-lab/blob/main/evidence/maestro-pr-diagnostic-comparison.json">Inspect the matching diagnostics</a></p>
+        </details>
+      </div>
+    </section>
+  </div>
+  <div id="project" hidden>
+    <script type="application/json" id="project-files">{}</script>
+    <nav class="project-stages" aria-label="Project checkpoints">
+      <a href="#project/repair"><span>01</span><strong>Fix the check</strong><small id="checkpoint-repair">To do</small></a>
+      <a href="#project/schedule"><span>02</span><strong>Move the work</strong><small id="checkpoint-schedule">To do</small></a>
+      <a href="#project/shards"><span>03</span><strong>Balance the shards</strong><small id="checkpoint-shards">To do</small></a>
+      <a href="#project/export"><span>04</span><strong>Keep the project</strong><small id="checkpoint-export">To do</small></a>
+    </nav>
+    <section id="project-checkpoint" aria-labelledby="checkpoint-title" class="project-checkpoint" tabindex="-1">
+      <div class="checkpoint-heading">
+        <div>
+          <h1 id="checkpoint-title">Fix the check</h1>
+          <p id="checkpoint-task"></p>
+        </div>
+        <a id="checkpoint-source" href="#parallel">Open the lab</a>
+      </div>
+      <div id="repair-guide" class="repair-guide">
+        <figure class="repair-illustration" aria-labelledby="proof-context-title">
+          <img src="art/missing-eight-seconds.webp" width="1672" height="941" decoding="async" alt="An illustrated cutaway of a timing machine reveals an amber queue feeding a green running track.">
+          <figcaption>
+            <h2 id="proof-context-title">The missing eight seconds</h2>
+            <p>A developer waits 20 seconds for a job. The app reports 12. Use the timestamps below to find where the clock started.</p>
+            <p>The local edit changed the elapsed-time calculation in the first Depot run.</p>
+          </figcaption>
+        </figure>
+        <section class="proof-context" aria-labelledby="proof-log-title">
+          <h2 id="proof-log-title">Find the failure in Depot</h2>
+          <p>In <code>Educator lab working-tree proof</code>, open job <code>proof</code> and its last step, <code>Run the same assertion; propagate failure</code>. The step runs <code>python3 scripts/proof.py job</code>. Look for this test name and assertion in the output.</p>
+          <pre><code>FAIL: test_elapsed_includes_queue
+AssertionError: 12 != 20</code></pre>
+          <p>Python reports the value it got first. The app returned 12, and the test expected 20.</p>
+          <a href="https://github.com/loftwah/depot-educator-lab/blob/main/evidence/depot-trial-20261204.json">Compare both Depot runs</a>
+        </section>
+        <section class="proof-context" aria-labelledby="proof-test-title">
+          <h2 id="proof-test-title">Read the test</h2>
+          <p><a href="https://github.com/loftwah/depot-educator-lab/blob/03b5b912997c475cc98de7ca6e825584eee2f0f0/examples/working-tree-proof/test_app.py#L6-L12"><code>examples/working-tree-proof/test_app.py</code></a> calls the function with three timestamps. Zero is when the job was queued, eight is when it started and twenty is when it finished.</p>
+          <pre><code>self.assertEqual(elapsed_seconds(0, 8, 20), 20)</code></pre>
+          <div class="time-proof">
+            <div class="time-track" role="img" aria-label="Job queued at zero seconds, started at eight and finished at twenty. Eight seconds waiting, then twelve seconds running."><span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>8s waiting</span><span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m5 2 9 6-9 6z"/></svg>12s running</span></div>
+            <div class="time-edges" aria-hidden="true"><span>0s</span><span>8s</span><span>20s</span></div>
+          </div>
+          <p>These numbers come from the test fixture.</p>
+        </section>
+        <section class="proof-context" aria-labelledby="proof-fix-title">
+          <h2 id="proof-fix-title">Work out where the time went</h2>
+          <p>The editor shows the changed return line from <code>examples/working-tree-proof/app.py</code>. It subtracts <code>8</code> from <code>20</code>, which leaves out the wait. Change which timestamp it subtracts. Keep the assertion at 20 and run the check again.</p>
+          <p>The browser checks the arithmetic. The replay starter runs the same Python suite Depot ran.</p>
+        </section>
+      </div>
+      <div class="project-workspace">
+        <form id="project-form" class="project-editor">
+          <div id="project-fields"></div>
+          <div class="project-controls">
+            <button class="primary" id="run-project" type="submit">Run check</button>
+            <details id="project-hint"><summary>Hint</summary><p id="project-hint-text"></p></details>
+          </div>
+        </form>
+        <section id="project-output" class="project-output" aria-labelledby="project-result-title">
+          <div class="project-output-head"><h2 id="project-result-title">Check output</h2><span id="project-run-state"></span></div>
+          <p id="project-feedback" role="status"></p>
+          <pre id="project-console"></pre>
+          <div id="project-chart" class="project-chart" aria-hidden="true" hidden></div>
+          <a class="primary" id="project-next" href="#project/schedule" hidden>Next checkpoint</a>
+        </section>
+      </div>
+      <details id="repair-replay" class="proof-context repair-replay">
+        <summary>Replay the full test suite locally</summary>
+        <p><a href="https://github.com/loftwah/depot-educator-lab/archive/c37a570fda9bb975ddb90f034a0480dc666bdfbb.zip">Download the replay starter</a>. Open a terminal in the extracted folder with Python 3.11 or newer and Git installed.</p>
+        <pre><code>python3 scripts/proof.py run</code></pre>
+        <p>Expect pass, fail, pass. The replay starts with the original line, makes the one-line edit in a scratch repo, then restores it. Each run uses the same tests.</p>
+      </details>
+      <section id="project-export" class="project-export" hidden>
+        <div>
+          <h2>Your project files</h2>
+          <p id="project-export-status"></p>
+        </div>
+        <div class="export-links">
+          <button type="button" id="download-project" class="primary">Download project files</button>
+          <a id="project-starter" class="quiet" href="https://github.com/loftwah/depot-educator-lab/archive/c37a570fda9bb975ddb90f034a0480dc666bdfbb.zip">Download replay starter</a>
+        </div>
+        <p><a href="#release-desk">Run the release drill</a></p>
+        <p id="project-cli">In your project folder, run <code>python3 -m unittest discover -s examples/working-tree-proof</code>.</p>
+      </section>
+    </section>
+  </div>
+<div id="release-desk" tabindex="-1" hidden>
+  <div class="incident-head">
+    <div>
+      <h1 id="release-title">Get the fix out<span>.</span></h1>
+      <p>Practice release v2.4.1. Read the log, make a call and keep what the next person needs.</p>
+    </div>
+    <div class="incident-state" id="incident-state" role="status"></div>
+  </div>
+  <nav class="incident-tools" aria-label="Release tools">
+    <div id="station-list" aria-label="Pick a door"></div>
+    <div class="incident-utilities">
+      <button id="show-manifest" type="button" aria-controls="arcade-picker" aria-expanded="false">Top Nine</button>
+      <button id="draw-case" type="button" aria-controls="wheel-draw">Spin the wheel</button>
+      <a href="#missions">Role drills</a>
+    </div>
+  </nav>
+  <section id="arcade" class="arcade" tabindex="-1" aria-labelledby="arcade-case-title">
+    <div id="arcade-picker" hidden></div>
+    <div class="incident-wheel" id="wheel-draw" hidden><div id="wheel-face"></div><p id="wheel-result" role="status"></p></div>
+    <div class="incident-work">
+      <section class="case-evidence" aria-labelledby="case-file">
+        <div class="case-evidence-head"><h2 id="case-file"></h2><span id="case-kind"></span></div>
+        <pre id="case-lines" tabindex="0"></pre>
+        <div id="case-trace" class="case-trace" hidden></div>
+        <div id="case-outcome" class="case-outcome" hidden>
+          <h3 id="case-outcome-title">Result</h3>
+          <pre id="case-result" tabindex="0"></pre>
+        </div>
+        <div class="arcade-links" id="arcade-links" hidden><a id="arcade-lesson"></a><a id="arcade-source"></a></div>
+      </section>
+      <section class="arcade-case" aria-labelledby="arcade-case-title">
+        <p id="case-owner"></p>
+        <h2 id="arcade-case-title" tabindex="-1"></h2>
+        <form id="arcade-form">
+          <fieldset>
+            <legend id="arcade-question"></legend>
+            <div id="arcade-choices"></div>
+          </fieldset>
+          <div class="actions">
+            <button class="primary">Run this call</button>
+            <button class="quiet" type="button" id="arcade-hint" aria-controls="arcade-hint-text" aria-expanded="false">Hint</button>
+          </div>
+          <p id="arcade-hint-text" hidden></p>
+        </form>
+        <p id="arcade-feedback" role="status" aria-atomic="true"></p>
+        <button id="next-case" type="button" class="quiet" hidden>Next open job</button>
+      </section>
+    </div>
+    <section id="release-handoff" class="release-handoff" aria-labelledby="release-handoff-title" hidden>
+      <div><h3 id="release-handoff-title">Release handoff ready</h3>
+      <p>All nine checks accounted for. Keep the runs and decisions together.</p></div>
+      <button class="quiet" type="button" id="release-download">Download release handoff</button>
+    </section>
+    <details class="quiz-review" id="quiz-review">
+      <summary>Leave feedback</summary>
+      <div class="review-grid">
+        <form id="review-form">
+          <p id="review-target"></p>
+          <label for="review-vote">Would you keep it?</label>
+          <select id="review-vote"><option value="up">Keep it</option><option value="down">Needs work</option></select>
+          <fieldset><legend>What stood out?</legend><div id="review-reasons"></div></fieldset>
+          <label for="review-note">What would you keep or change?</label>
+          <textarea id="review-note" maxlength="1000" rows="3"></textarea>
+          <button type="submit" class="primary">Save feedback on this device</button>
+          <p id="review-status" role="status"></p>
+        </form>
+        <section aria-labelledby="review-download-title">
+          <h3 id="review-download-title">Take the feedback with you</h3>
+          <p>Records stay in this browser. Download the notes and quiz attempts to share them with the educator.</p>
+          <button id="review-export" type="button" class="quiet">Download review file</button>
+          <button id="review-copy" type="button" class="quiet">Copy feedback</button>
+          <p id="review-copy-status" role="status"></p>
+          <textarea id="review-copy-fallback" aria-label="Feedback to copy" rows="4" readonly hidden></textarea>
+        </section>
+      </div>
+    </details>
+  </section>
+  <section id="missions" class="missions" tabindex="-1" aria-labelledby="missions-title">
+    <div class="missions-heading">
+      <h2 id="missions-title">Pick a job on the release</h2>
+      <p id="mission-count"></p>
+    </div>
+    <div class="mission-board">
+      <nav id="mission-list" aria-label="Missions"></nav>
+      <section class="mission-detail" id="mission-detail" tabindex="-1" aria-labelledby="mission-title">
+        <h3 id="mission-title"></h3>
+        <p id="mission-goal"></p>
+        <ol id="mission-drills"></ol>
+        <form id="mission-form" hidden>
+          <p class="mission-case-label">Final check · practice scenario</p>
+          <fieldset>
+            <legend id="mission-scenario"></legend>
+            <div id="mission-choices"></div>
+          </fieldset>
+          <button class="primary">Check my call</button>
+        </form>
+        <p id="mission-feedback" role="status" aria-atomic="true"></p>
+        <button id="mission-download" type="button" class="quiet" hidden>Download my receipt</button>
+        <p id="mission-handoff" hidden></p>
+        <a id="mission-source"></a>
+      </section>
+    </div>
+  </section>
+  <p class="release-back"><a href="#course">Go to the CI project</a></p>
+</div>
+  <section id="course-path" tabindex="-1" aria-labelledby="path-title">
+    <h2 id="path-title">All lessons</h2>
+    <div id="modules"></div>
+  </section>
+</main>
+<div class="layout" id="lesson-layout">
+  <aside class="rail">
+    <details id="contents" open>
+      <summary>CI practice <span id="count">0 / 12</span></summary>
+      <progress id="progress" max="12" value="0" aria-label="Exercises passed"></progress>
+      <nav id="lesson-list" aria-label="Exercises"></nav>
+    </details>
+  </aside>
+  <main id="exercise" tabindex="-1">
+    <div class="lesson-head"><p class="category" id="position"></p><h1 id="title">Parallel steps</h1><p class="lead" id="question">Which steps can run together when the test needs a file from the build?</p></div>
+    <noscript><p>JavaScript is needed for practice. <a href="https://github.com/loftwah/depot-educator-lab#what-happened">Run the lab from a checkout.</a></p></noscript>
+    <div class="columns">
+      <div class="attempt" id="attempt" hidden>
+        <form id="form">
+          <fieldset><legend>Try it</legend><div id="choices"></div></fieldset>
+          <div class="actions"><button class="primary" id="check">Run check</button><button type="button" class="quiet" id="hint">Show hint</button></div>
+          <p id="hint-line" hidden></p>
+          <details id="editor" class="editor" hidden>
+            <summary>Edit the workflow</summary>
+            <label for="yaml">YAML fixture</label>
+            <textarea id="yaml" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            <button type="button" id="run-yaml" class="quiet">Run YAML</button>
+          </details>
+        </form>
+        <section id="practice-lab" class="practice-lab" hidden aria-labelledby="practice-title">
+          <h2 id="practice-title"></h2>
+          <p id="practice-brief"></p>
+          <form id="practice-form">
+            <div id="practice-fields"></div>
+            <button type="submit" class="primary" id="practice-check"></button>
+          </form>
+          <details id="worked-example" hidden>
+            <summary>Show a worked example</summary>
+            <pre id="practice-example"></pre>
+          </details>
+        </section>
+        <section class="result" aria-labelledby="result-heading">
+          <div class="result-head"><h2 id="result-heading">Result</h2><span id="badge"></span></div>
+          <p id="feedback" role="status" aria-atomic="true"></p>
+          <div id="timeline" hidden></div>
+          <pre id="output" tabindex="0" aria-label="Exercise output"></pre>
+        </section>
+        <section id="experiment" class="experiment" hidden aria-labelledby="experiment-title">
+          <h2 id="experiment-title">Change the input</h2>
+          <label id="experiment-label" for="experiment-choice"></label>
+          <select id="experiment-choice"></select>
+          <pre id="experiment-output" role="status" aria-atomic="true"></pre>
+        </section>
+        <div class="next-row">
+          <button class="quiet" type="button" id="save-plan" hidden>Download trial plan</button><button class="primary" type="button" id="next" hidden>Next exercise</button></div>
+      </div>
+      <aside class="evidence" id="evidence" hidden aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">Evidence</h2>
+        <div class="proof-kind" id="proof-kind"></div>
+        <pre id="proof" tabindex="0" aria-label="Evidence excerpt"></pre>
+        <p class="lesson-note" id="lesson-note"></p>
+        <details class="context" id="apply">
+          <summary id="next-step-title">Try it on a real job</summary>
+          <p id="next-step"></p>
+        </details>
+        <details id="recorded-run" class="context" data-steps="{}" hidden>
+          <summary>Inspect the real run</summary>
+          <label for="recorded-phase">Depot run phase</label>
+          <select id="recorded-phase">
+            <option value="serial">Serial</option>
+            <option value="parallel" selected>Parallel</option>
+            <option value="mixed">Mixed</option>
+          </select>
+          <div id="recorded-timeline"></div>
+        </details>
+        <div id="sources" class="sources"></div>
+        <details class="context" id="context">
+          <summary>Why shouldn’t I just use GitHub Actions?</summary>
+          <p>Using Depot or something like it should be something I can turn on or off, right? Same with GitHub Actions and local, or yolo mode with nothing.</p>
+          <p>Fixing one GitHub Actions runner? Keep your workflow and change its runner label. For a same-job parallel block, use Depot CI. In GitHub Actions, use jobs for workflow-level concurrency.</p>
+          <a href="https://github.com/loftwah/depot-educator-lab/blob/c7b6b5b92f2aa0a84de5457ec729f9a43d5307b3/README.md">Dean’s lab notes</a>
+          <a href="https://depot.dev/resources/guides/depot-ci-vs-github-actions-runners">Compare the two Depot products</a>
+        </details>
+        <details class="replay" id="replay">
+          <summary>Replay from a checkout</summary>
+          <p id="tools"></p>
+          <pre id="command" tabindex="0" aria-label="Replay command"></pre>
+          <button type="button" id="copy" class="quiet">Copy command</button><span id="copy-status" role="status"></span>
+          <p><a id="starter-download" href="https://github.com/loftwah/depot-educator-lab/archive/c37a570fda9bb975ddb90f034a0480dc666bdfbb.zip">Download the lab starter</a></p>
+        </details>
+      </aside>
+    </div>
+  </main>
+</div>
+<footer><p>Dean Lofts’s independent lab. AI helped write and edit the exercises and make the covers.</p><p>Progress stays in this browser. <a href="https://github.com/loftwah/depot-educator-lab/issues/32">Report an issue</a></p></footer>
+</body>
+</html>

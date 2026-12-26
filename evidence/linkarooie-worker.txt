@@ -1,0 +1,17 @@
+Source: 3689a22b7286aaf15da35b099df9bcd6f7088122
+Baseline: fbca7995bfc204b32a10bfd9ce5bff7415adc33a
+Clean checkout. Local agent replay, 2026-12-06 02:32 AEDT (2026-12-05 15:32 UTC).
+Temurin 21.0.13.1+2, Gradle 9.4.1, Docker 29.8.2, Kafka 4.1.2, Postgres 16.
+Fixture SHA-256: 3f747011bcd1ca3bba403bec886ba4c630a437e6e23b06d715ace0674c0a2945
+Fault patch SHA-256: 4f44b9011f8857ef1065c3eae0c373e83aff4652568f8fe91ad226db6bccdaee
+Working-tree inputs: exact source above plus fault patch for red; exact clean source for green.
+Consumer group offset is awaited before querying Postgres. Redis and HTTP were outside this replay.
+Receipts excerpted to show the assertion and the same fixture; teardown diagnostics omitted.
+
+./gradlew test --rerun-tasks --console=plain  · seeded patch, exit 1
+A,A,B → fern ids=[A, B] count=3; moss ids=[A] count=1
+fern daily logical event count: expected 2, observed 3
+
+./gradlew test --rerun-tasks --console=plain  · repair, exit 0
+A,A,B → fern ids=[A, B] count=2; moss ids=[A] count=1
+Transfer C → fern ids=[A, B, C] count=3; moss count=1

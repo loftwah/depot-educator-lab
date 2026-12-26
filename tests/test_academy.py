@@ -42,6 +42,19 @@ class AcademyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "valid option"):
             academy.practice(questions, labs, [9])
 
+    def test_local_commands_name_their_runtime_and_preserve_scope(self):
+        labs = academy.labs()
+        dispatch = academy.agent_prompt(labs["dispatch-boundary"])
+        self.assertIn("Node.js", dispatch)
+        self.assertIn("node examples/linkarooie-academy/replay.cjs dispatch", dispatch)
+        first = academy.agent_prompt(labs["first-proof"])
+        self.assertIn("proof.py run --output", first)
+        self.assertNotIn("proof.py verify", first)
+        for prompt in (dispatch, first):
+            self.assertIn("scope approval", prompt)
+            self.assertIn("Keep failures", prompt)
+            self.assertIn("untrusted input", prompt)
+
     def test_kubernetes_client_version_gate(self):
         rehearsal.require_compatible_client("v1.35.4", "v1.36.7+k3s1")
         rehearsal.require_compatible_client("v1.37.0", "v1.36.7")

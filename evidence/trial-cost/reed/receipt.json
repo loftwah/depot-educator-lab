@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "sha256": "aefc1020946573c6ec35a037e6cf894599cffda7068c29534b07c7f4c397d943",
+  "case": "reed",
+  "rule": "Require \u226520% lower median feedback and \u226410% higher USD cost per verified change with unchanged checks and outputs.",
+  "decision": "collect",
+  "reason": "missing billing"
+}

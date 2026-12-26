@@ -1,0 +1,171 @@
+{
+  "lesson": "The missing eight seconds",
+  "route": "#project/repair",
+  "scope": "Signed-out file:// export. The interactive editor evaluates four JavaScript arithmetic cases. Provider jobs and the separate Python suite did not run in these screenshots.",
+  "method": "Exported before from a clean, detached worktree and after from the revised sources. For each test, opened the exported HTML at the lesson fragment in a new offline browser context. Waited for bundled fonts and images to decode, then captured the unaltered viewport at its natural fragment focus. Ran the red and green form checks by keyboard. Editor PNGs are lossless native captures cropped to the editor and output.",
+  "base_commit": "1fa8ec22456a0346446d341623691c9e2c325057",
+  "source_sha256": {
+    "academy/workbench/index.html": "c2e0c60d8180e47e3588b41360a4ec5f1556a23cfc0c47faa11787a95cccb846",
+    "academy/workbench/project.css": "47291dd2f797a295cbdea8b94819fc365e3551977c00700e0c7bdb19b957bac3",
+    "academy/workbench/art/missing-eight-seconds.webp": "9122f60c8c54ee7fbca326345c797368671bf5efd8cc70f3c2850521088cc520",
+    "scripts/export_workbench.py": "ff038b8f0e448b5df50052d17f25458188cf46398925bc9d92461eecbda41ec2"
+  },
+  "baseline_exporter_sha256": "d92180f0e73da81d22a59821356a555b9a757d02cff1f46e0c8d177292b3ef94",
+  "exported_html_sha256": {
+    "before": "948826752f9df63b18b707f21e2162fde0fa89b2f825b9a1fd80f7a1f8b599ee",
+    "after": "4f47cb95cb4cca6137105cd2cb075d7e706694121316b487815f492e52c21816"
+  },
+  "browser_distribution": "@sparticuz/chromium 140.0.0 (headless Chromium), isolated profile, package-provided and DejaVu local fonts",
+  "browser_package_sha256": "6b36e3ab1fa1d84787a5ae0615c4aae861ccaf4b6a8c8cbf93b40205e05cde18",
+  "rendering": {
+    "device_scale_factor": 1,
+    "motion": "reduce",
+    "colour_scheme": "dark",
+    "locale": "en-AU",
+    "service_workers": "blocked",
+    "offline": true
+  },
+  "checks": [
+    {
+      "edition": "before",
+      "viewport": [
+        1280,
+        900
+      ],
+      "capture": {
+        "file": "desktop-before.png",
+        "pixel_dimensions": [
+          1280,
+          900
+        ],
+        "sha256": "7dad477337660e5bd9b051bc9a6341b2d31befd845fd009afd97718aaa2b19cc"
+      },
+      "horizontal_layout": {
+        "viewport": 1280,
+        "document": 1280
+      },
+      "http_requests_attempted": 0,
+      "page_errors": []
+    },
+    {
+      "edition": "before",
+      "viewport": [
+        390,
+        844
+      ],
+      "capture": {
+        "file": "mobile-before.png",
+        "pixel_dimensions": [
+          390,
+          844
+        ],
+        "sha256": "c77a3e64e76d9b0d9f4a2abfbb8863581b41c91a98fff6fd7b72637bf4af36e0"
+      },
+      "horizontal_layout": {
+        "viewport": 390,
+        "document": 390
+      },
+      "http_requests_attempted": 0,
+      "page_errors": []
+    },
+    {
+      "edition": "after",
+      "viewport": [
+        1280,
+        900
+      ],
+      "capture": {
+        "file": "desktop-after.png",
+        "pixel_dimensions": [
+          1280,
+          900
+        ],
+        "sha256": "6b92d8f7f5e2d4b5b127fc6119e564d6ecf5966c4c5042e154b9631178f57a08"
+      },
+      "horizontal_layout": {
+        "viewport": 1280,
+        "document": 1280
+      },
+      "illustration": {
+        "width": 1672,
+        "height": 941,
+        "offline_data": true,
+        "alt": "An illustrated cutaway of a timing machine reveals an amber queue feeding a green running track."
+      },
+      "accessible_timeline": "Job queued at zero seconds, started at eight and finished at twenty. Eight seconds waiting, then twelve seconds running.",
+      "keyboard": "Tab to editor and Run check with visible focus; Enter submits. Shift+Tab edits, Enter opens hint, Tab/Enter advances to schedule only after pass.",
+      "red_then_green": true,
+      "http_requests_attempted": 0,
+      "page_errors": []
+    },
+    {
+      "edition": "after",
+      "viewport": [
+        390,
+        844
+      ],
+      "capture": {
+        "file": "mobile-after.png",
+        "pixel_dimensions": [
+          390,
+          844
+        ],
+        "sha256": "39c8d0a4826def0bdf9150ba5eab73eca1345b892cee3c8f964227dbc1cded8e"
+      },
+      "horizontal_layout": {
+        "viewport": 390,
+        "document": 390
+      },
+      "illustration": {
+        "width": 1672,
+        "height": 941,
+        "offline_data": true,
+        "alt": "An illustrated cutaway of a timing machine reveals an amber queue feeding a green running track."
+      },
+      "accessible_timeline": "Job queued at zero seconds, started at eight and finished at twenty. Eight seconds waiting, then twelve seconds running.",
+      "keyboard": "Tab to editor and Run check with visible focus; Enter submits. Shift+Tab edits, Enter opens hint, Tab/Enter advances to schedule only after pass.",
+      "red_then_green": true,
+      "http_requests_attempted": 0,
+      "page_errors": []
+    }
+  ],
+  "editor_states": {
+    "red": {
+      "input": "return finished_at - started_at",
+      "state": "Check failed",
+      "output": [
+        "Job with queue time: 12 != 20",
+        "Immediate start: 7 = 7",
+        "Empty job: 0 = 0",
+        "Later queue origin: 10 != 16"
+      ],
+      "capture": {
+        "file": "editor-red.png",
+        "pixel_dimensions": [
+          1178,
+          253
+        ],
+        "sha256": "a16384a4053130314d3007534e4a208dff0b7beaf6478bb2dd39ce4cc4fd39f2"
+      }
+    },
+    "green": {
+      "input": "return finished_at - queued_at",
+      "state": "Passed",
+      "output": [
+        "Job with queue time: 20 = 20",
+        "Immediate start: 7 = 7",
+        "Empty job: 0 = 0",
+        "Later queue origin: 16 = 16"
+      ],
+      "capture": {
+        "file": "editor-green.png",
+        "pixel_dimensions": [
+          1178,
+          310
+        ],
+        "sha256": "ace4532585cd339b20855411400ac453d7df72e0352593f8b5663cb0f734a3fc"
+      }
+    }
+  },
+  "chromium_version": "140.0.7339.0"
+}

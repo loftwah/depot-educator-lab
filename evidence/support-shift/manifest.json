@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "document_type": "episode_manifest",
+  "id": "maestro-support-shift-1",
+  "title": "Did the customer see the green build?",
+  "owner": "loftwah",
+  "status": "draft",
+  "independent_lab": true,
+  "source": {
+    "repository": "https://github.com/loftwah/depot-educator-lab",
+    "revision": "44434d723bac57430d63cf501ff32a34427f2c78",
+    "working_tree_sha256": "9ccc968134b3ae42b953693524e2a1df6809299358d9d23f6366b18cf3964af2"
+  },
+  "artifact": {
+    "path": "../../examples/linkarooie-academy/support.py",
+    "revision_sha256": "9ccc968134b3ae42b953693524e2a1df6809299358d9d23f6366b18cf3964af2",
+    "duration_seconds": null,
+    "uncut": false
+  },
+  "claims": [
+    {
+      "id": "local-fixture",
+      "statement": "In the synthetic replay, the correct job with a wrong explanation fails. The next explanation passes. A withdrawn grant blocks access to the second log.",
+      "evidence_kind": "local_fixture",
+      "status": "illustrative",
+      "source_url": "https://github.com/loftwah/depot-educator-lab/issues/33#issuecomment-7996474024",
+      "reviewer_type": null,
+      "reviewer": null,
+      "checked_at_utc": null,
+      "visible_illustrative_label": true
+    },
+    {
+      "id": "remote-limit",
+      "statement": "Human learning and hosted execution remain unmeasured.",
+      "evidence_kind": "limitation",
+      "status": "unverified",
+      "source_url": "https://github.com/loftwah/depot-educator-lab/issues/2",
+      "reviewer_type": null,
+      "reviewer": null,
+      "checked_at_utc": null
+    }
+  ],
+  "evidence": {
+    "local_replay": {
+      "status": "verified",
+      "receipt_path": "replay.json",
+      "receipt_sha256": "6992ba7bd668fb5819fb92d04ca02375029a1abd30241d8f8a56d1ba02ef0d1d"
+    },
+    "remote_run": {
+      "status": "unverified",
+      "run_id": null,
+      "run_url": null,
+      "receipt_path": null,
+      "receipt_sha256": null
+    },
+    "independent_replay": {
+      "status": "pending",
+      "reviewer_type": null,
+      "reviewer": null,
+      "independent": null,
+      "source_revision": null,
+      "working_tree_sha256": null,
+      "artifact_revision_sha256": null,
+      "receipt_path": null,
+      "receipt_sha256": null
+    }
+  },
+  "remote_unverified_label": true,
+  "feedback": [
+    {
+      "target_revision_sha256": "783383e1c11f888609c71b31ceb77123c4237e6995049a626db1a9798b013982",
+      "original_text": "The command took a fraction of a second to check an answer. The reviewer took several seconds to read and act.",
+      "original_text_sha256": "e21028d00bc2ca94fd2f6aa1026844da05c5c7b077d55439c483316903bfb082",
+      "source_url": "https://github.com/loftwah/depot-educator-lab/issues/2#issuecomment-7996461946",
+      "kind": "published technical observation"
+    }
+  ],
+  "owner_decision": null,
+  "rights": {
+    "status": "unreviewed",
+    "reviewer_type": null,
+    "reviewer": null,
+    "artifact_revision_sha256": null,
+    "evidence": null
+  },
+  "technical_reviewed": false,
+  "caption_reviewed": false,
+  "destination": null,
+  "publication_approval": null,
+  "publishing_gate": false,
+  "learner": "A support engineer with a refreshed tab and a customer's original build report.",
+  "format": "Local command-line exercise",
+  "maintained_issue": "https://github.com/loftwah/depot-educator-lab/issues/33",
+  "command": "python3 examples/linkarooie-academy/support.py 1 start",
+  "feedback_route": "https://github.com/loftwah/depot-educator-lab/issues/2",
+  "refresh_on": [
+    "A change to event format, entitlement rules or receipt timing",
+    "Repeated confusion about which clock to read"
+  ],
+  "outcome": {
+    "first_result": "Identify the pre-refresh job and explain a permitted read using matching evidence.",
+    "window": "Within 15 minutes of starting this revision. Count the first shift per participant.",
+    "synthetic_first_result_slot": 3,
+    "synthetic_transfer_slot": 4,
+    "human_starts": 0,
+    "human_first_results": 0,
+    "human_rate": null,
+    "reason": "No human cohort observed."
+  }
+}

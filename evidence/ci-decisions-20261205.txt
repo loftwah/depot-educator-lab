@@ -1,0 +1,41 @@
+Synthetic exercise. Local output.
+
+packages
+24h gate: private 1.0.0, upstream 2.0.0
+ 0h gate: private 1.0.0, upstream 2.0.0, upstream 2.1.0
+
+shards
+by count [auth, billing, cache | health, queue, users] -> [100, 24]s; last shard at 100s
+by time  [auth, health | billing, cache, queue, users] -> [60, 64]s; last shard at 64s
+
+size
+ 2 CPUs: 150s, US$0.025; meets target: False
+ 4 CPUs:  72s, US$0.024; meets target: True
+ 8 CPUs:  61s, US$0.041; meets target: True
+16 CPUs:  59s, US$0.079; meets target: True
+Cheapest shape under 75s: 4 CPUs
+
+drain
+A: 1 jobs; last estimated finish in 30m
+B: 2 jobs; last estimated finish in 7m
+C: 2 jobs; last estimated finish in 12m
+Fewest jobs: A; earliest estimated drain: B
+
+burst
+15 slots: last of 300 jobs starts at 28m 30s
+30 slots: last of 300 jobs starts at 13m 30s
+60 slots: last of 300 jobs starts at 6m 00s
+
+xcode
+cold    v1: compile; store
+warm    v1: reuse
+edited  v2: compile; store
+opt-out v2: compile; bypass cache
+
+mcp
+connection-a read  allow
+connection-a write deny
+connection-b read  allow
+connection-b write deny
+other        read  deny
+other        write deny

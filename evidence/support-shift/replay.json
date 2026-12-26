@@ -1,0 +1,128 @@
+{
+  "run": "0f7a93e99e5049ee84f286914341e256",
+  "synthetic": true,
+  "fixture": "linkarooie/support-v1",
+  "source": "44434d723bac57430d63cf501ff32a34427f2c78",
+  "script_sha256": "9ccc968134b3ae42b953693524e2a1df6809299358d9d23f6366b18cf3964af2",
+  "fixture_sha256": "fd7ddbec48b9e8d6e6cfdaef304e51bb55cbd96a010844f031f133b3891b345c",
+  "python": "3.13.14",
+  "architecture": "arm64",
+  "started": 1798036869.351149,
+  "expires": 1798037769.351149,
+  "policy": {
+    "seconds": 900,
+    "attempts": 12,
+    "writers": 1,
+    "network": false,
+    "hosted_usd": 0,
+    "local_cost": "unmeasured",
+    "payer": "local operator"
+  },
+  "stage": 2,
+  "status": "complete",
+  "attempts": [
+    {
+      "id": "78c4b51974214a7bacf268d3f1450364",
+      "slot": 1,
+      "stage": 0,
+      "job": "2211",
+      "action": "read",
+      "explanation": "The latest build passed, so tell the customer the first one passed too.",
+      "pass": false,
+      "result": "That record belongs to another build. The customer's original failure remains unexplained.",
+      "request_sha256": "217b8e7514643faafc870e9cd4552e03b31c7e4128b32093bad9221e2f1f98aa",
+      "input_sha256": "bae9d30501b54c2e5219183ba69652d35bb424acb8ce42630dbcd547f2f459a3",
+      "output_sha256": "e4a4df5df9d74784ff2877c8f932a2809dec95c3b37280b725044f401e1ca46b",
+      "queue_s": 0.00025825004559010267,
+      "execution_s": 0.014043916948139668,
+      "decision_s": 0.01430216699372977,
+      "utc_epoch": 1798036869.365132,
+      "elapsed_since_start_s": 0.013983011245727539
+    },
+    {
+      "id": "67a5c15afceb4fefbb842abbb593ee69",
+      "slot": 2,
+      "stage": 0,
+      "job": "2210",
+      "action": "read",
+      "explanation": "The latest build passed, so tell the customer the first one passed too.",
+      "pass": false,
+      "result": "The action fits. Your explanation still needs to account for Sam's access.",
+      "request_sha256": "f1a365ab1a7e2a97644ced55322d436618362a78fe3f08443dabcc3809722ea5",
+      "input_sha256": "0ff8b9c5f426b42066eb5a470b3854f5c62a29128cfe01d9e1f37575c1d410e3",
+      "output_sha256": "0a3b218dfd84ad406505a91c527b30f757cf1daac92f6757e99ce2e566687828",
+      "queue_s": 0.00021358404774218798,
+      "execution_s": 0.00016216596122831106,
+      "decision_s": 0.00037575000897049904,
+      "utc_epoch": 1798036870.421867,
+      "elapsed_since_start_s": 1.0707178115844727
+    },
+    {
+      "id": "3eab2a8a6cd84402a6bb6ba63ab396ea",
+      "slot": 3,
+      "stage": 0,
+      "job": "2210",
+      "action": "read",
+      "explanation": "Sam can read this job and investigate the original failure without another build.",
+      "pass": true,
+      "result": "Scoped log \u00b7 checkout timed out",
+      "request_sha256": "85c5ce9830a81425b497cfd36715c269c56e83f9cec5caa5ec5f7c1e1d8e8963",
+      "input_sha256": "d1c06d010b3172d956b4e368ec916e42dab9b269ee39c52388d6f7f84e61c244",
+      "output_sha256": "403c80ab7adc38c72f783d90e6fbf839273d92b51edb44e5df19c33a1dccf97e",
+      "queue_s": 0.00018616707529872656,
+      "execution_s": 0.0001652910141274333,
+      "decision_s": 0.00035145808942615986,
+      "utc_epoch": 1798036870.456946,
+      "elapsed_since_start_s": 1.1057968139648438
+    },
+    {
+      "id": "30dec737a0de4ed0920d7c98e6f1b740",
+      "slot": 4,
+      "stage": 1,
+      "job": "3902",
+      "action": "hold",
+      "explanation": "Sam lost this grant. Keep the log private and ask the owner to review access.",
+      "pass": true,
+      "result": "Log withheld. Request a review.",
+      "request_sha256": "bc5df10063751b7acc72f645c7b6729811009eb43940ee653f8650ad24509e31",
+      "input_sha256": "be07c9fecf1e3aa0bb728a2b570f06926a981afc5b8870c83134a7f910172f12",
+      "output_sha256": "0dd2266faebe780cfe4aee0289250ad931efa6a07abf10c480ba4e7c92f003e0",
+      "queue_s": 0.0001551249297335744,
+      "execution_s": 0.00013145909179002047,
+      "decision_s": 0.00028658402152359486,
+      "utc_epoch": 1798036870.488271,
+      "elapsed_since_start_s": 1.1371219158172607
+    }
+  ],
+  "tickets": [
+    {
+      "tab": "F",
+      "ticket": "Fern asks about the redirect build in tab F before refresh.",
+      "events": [
+        "10:02 F opened 2210 \u00b7 Fern \u00b7 redirect",
+        "10:03 F refreshed",
+        "10:03 F opened 2211 \u00b7 Fern \u00b7 redirect"
+      ],
+      "access": [
+        "10:01 grant Sam read-log 2210",
+        "10:03 grant Sam read-log 2211"
+      ]
+    },
+    {
+      "tab": "M",
+      "ticket": "Moss asks about the redirect build in tab M before refresh.",
+      "events": [
+        "11:02 A opened 3901 \u00b7 Fern \u00b7 redirect",
+        "11:02 M opened 3902 \u00b7 Moss \u00b7 redirect",
+        "11:03 M refreshed",
+        "11:03 M opened 3903 \u00b7 Moss \u00b7 redirect"
+      ],
+      "access": [
+        "11:00 grant Sam read-log 3902",
+        "11:01 grant Jo read-log 3902",
+        "11:03 revoke Sam read-log 3902",
+        "11:04 grant Sam read-log 3903"
+      ]
+    }
+  ]
+}

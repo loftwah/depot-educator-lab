@@ -1,0 +1,233 @@
+{
+  "docker": "29.8.2 linux/arm64",
+  "buildx": "github.com/docker/buildx v0.37.2 2d379c0c3f22da0d2759d132a0ec81ca949098f0",
+  "buildkit": "moby/buildkit:v0.33.1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea",
+  "attempts": [
+    {
+      "attempt": "before-cold",
+      "base": "ruby:3.4.8-alpine3.23@sha256:8a8762cf2bbdc1501bd00811d644dbffce2b8801081b7e3295ff4134a42ef0c6",
+      "bundle_install_cached": false,
+      "elapsed_seconds": 10.797,
+      "response": {
+        "status": 200,
+        "state": "investigating",
+        "rack": "3.2.8",
+        "ruby": "3.4.8"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "7622de1f9a017d9ed5eb783cbb24d1064a7c254590265122aa9060b043c6ab81",
+        "app.rb": "20eb1ec217f36b8a27837c48d25e23b9651eeefd4cde97101877fe2059215eac",
+        "Dockerfile.before": "bdf13620bfd5006e58faf729d3fa4f1cf350f54dded1614ca45ca4f4f158302c"
+      },
+      "repeat_elapsed_seconds": 10.463,
+      "buildkit_event_sha256": [
+        "cf226010109c6ce8a3541fc20b70172572eb87dbae4a9e6b29df1a1ca8a836aa",
+        "dc68f2551d728b261b2dcdd4b8093e77db7b9528d776faa80fa7a3898a2b2bc6"
+      ]
+    },
+    {
+      "attempt": "before-warm",
+      "base": "ruby:3.4.8-alpine3.23@sha256:8a8762cf2bbdc1501bd00811d644dbffce2b8801081b7e3295ff4134a42ef0c6",
+      "bundle_install_cached": true,
+      "elapsed_seconds": 0.267,
+      "response": {
+        "status": 200,
+        "state": "investigating",
+        "rack": "3.2.8",
+        "ruby": "3.4.8"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "7622de1f9a017d9ed5eb783cbb24d1064a7c254590265122aa9060b043c6ab81",
+        "app.rb": "20eb1ec217f36b8a27837c48d25e23b9651eeefd4cde97101877fe2059215eac",
+        "Dockerfile.before": "bdf13620bfd5006e58faf729d3fa4f1cf350f54dded1614ca45ca4f4f158302c"
+      },
+      "repeat_elapsed_seconds": 0.249,
+      "buildkit_event_sha256": [
+        "e63ff9c853adbadabaca8bbf5c93639fe6cf7f40c238339839096e4ec87a7524",
+        "8a6a46d495891bede503b85af1d4bbb1304b96bcbaad5c8c3185ebbd3db4aeda"
+      ]
+    },
+    {
+      "attempt": "before-source-edit",
+      "base": "ruby:3.4.8-alpine3.23@sha256:8a8762cf2bbdc1501bd00811d644dbffce2b8801081b7e3295ff4134a42ef0c6",
+      "bundle_install_cached": false,
+      "elapsed_seconds": 3.103,
+      "response": {
+        "status": 200,
+        "state": "fixed",
+        "rack": "3.2.8",
+        "ruby": "3.4.8"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "7622de1f9a017d9ed5eb783cbb24d1064a7c254590265122aa9060b043c6ab81",
+        "app.rb": "29d6d1fb3b7d725bb237964fbfd3269dd932b87abc3db529509978755f208f90",
+        "Dockerfile.before": "bdf13620bfd5006e58faf729d3fa4f1cf350f54dded1614ca45ca4f4f158302c"
+      },
+      "repeat_elapsed_seconds": 3.138,
+      "buildkit_event_sha256": [
+        "e0eaa897506dede63bcb3def15aaa1a39b8f917eb1c8efedc77f1124e9755e45",
+        "6e6c9dd8ab3e2b0fbf0aee62256e6d4613ac82d4e72566bf1a3373d08905b2b4"
+      ]
+    },
+    {
+      "attempt": "after-first",
+      "base": "ruby:3.4.8-alpine3.23@sha256:8a8762cf2bbdc1501bd00811d644dbffce2b8801081b7e3295ff4134a42ef0c6",
+      "bundle_install_cached": false,
+      "elapsed_seconds": 3.184,
+      "response": {
+        "status": 200,
+        "state": "investigating",
+        "rack": "3.2.8",
+        "ruby": "3.4.8"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "7622de1f9a017d9ed5eb783cbb24d1064a7c254590265122aa9060b043c6ab81",
+        "app.rb": "20eb1ec217f36b8a27837c48d25e23b9651eeefd4cde97101877fe2059215eac",
+        "Dockerfile.after": "6220b3bbec022e5b0ce8375c76f3dfc97daaca3ce2a21fb91fd5a829a1edee6e"
+      },
+      "repeat_elapsed_seconds": 3.11,
+      "buildkit_event_sha256": [
+        "9602ad888591f124c6910c761d9a4101a2b659ebef493ddbadeaa92b36587c9c",
+        "1783128b89bcc49b46d923024170fec2ba118626bf6a8da76b18a9af23fa0fcf"
+      ]
+    },
+    {
+      "attempt": "after-warm",
+      "base": "ruby:3.4.8-alpine3.23@sha256:8a8762cf2bbdc1501bd00811d644dbffce2b8801081b7e3295ff4134a42ef0c6",
+      "bundle_install_cached": true,
+      "elapsed_seconds": 0.244,
+      "response": {
+        "status": 200,
+        "state": "investigating",
+        "rack": "3.2.8",
+        "ruby": "3.4.8"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "7622de1f9a017d9ed5eb783cbb24d1064a7c254590265122aa9060b043c6ab81",
+        "app.rb": "20eb1ec217f36b8a27837c48d25e23b9651eeefd4cde97101877fe2059215eac",
+        "Dockerfile.after": "6220b3bbec022e5b0ce8375c76f3dfc97daaca3ce2a21fb91fd5a829a1edee6e"
+      },
+      "repeat_elapsed_seconds": 0.233,
+      "buildkit_event_sha256": [
+        "060f8352998f9d6a7a41347143cb19f4719b815776da95a7049eb5b4653e2741",
+        "8a839dbedb55ed00742771ea3817b2395f856f1989bb8b30bc87a571923f6679"
+      ]
+    },
+    {
+      "attempt": "after-source-edit",
+      "base": "ruby:3.4.8-alpine3.23@sha256:8a8762cf2bbdc1501bd00811d644dbffce2b8801081b7e3295ff4134a42ef0c6",
+      "bundle_install_cached": true,
+      "elapsed_seconds": 0.451,
+      "response": {
+        "status": 200,
+        "state": "fixed",
+        "rack": "3.2.8",
+        "ruby": "3.4.8"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "7622de1f9a017d9ed5eb783cbb24d1064a7c254590265122aa9060b043c6ab81",
+        "app.rb": "29d6d1fb3b7d725bb237964fbfd3269dd932b87abc3db529509978755f208f90",
+        "Dockerfile.after": "6220b3bbec022e5b0ce8375c76f3dfc97daaca3ce2a21fb91fd5a829a1edee6e"
+      },
+      "repeat_elapsed_seconds": 0.48,
+      "buildkit_event_sha256": [
+        "5a63a2451df99ecaa8195130674f3fc1aaefe9f87f459f2cb05067f28cee9190",
+        "5c982599593c59d3e905095bc44dfc3077ffac38d572d6cc610686b7f379a5e2"
+      ]
+    },
+    {
+      "attempt": "after-lock-edit",
+      "base": "ruby:3.4.8-alpine3.23@sha256:8a8762cf2bbdc1501bd00811d644dbffce2b8801081b7e3295ff4134a42ef0c6",
+      "bundle_install_cached": false,
+      "elapsed_seconds": 3.124,
+      "response": {
+        "status": 200,
+        "state": "fixed",
+        "rack": "3.2.9",
+        "ruby": "3.4.8"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "9ebead350495ba4496e8ebb1ec5fd5dbc5bbfb3ff87f3b22a74f03ca1803d6f0",
+        "app.rb": "29d6d1fb3b7d725bb237964fbfd3269dd932b87abc3db529509978755f208f90",
+        "Dockerfile.after": "6220b3bbec022e5b0ce8375c76f3dfc97daaca3ce2a21fb91fd5a829a1edee6e"
+      },
+      "repeat_elapsed_seconds": 3.14,
+      "buildkit_event_sha256": [
+        "7fa584ccb7efa868a8e2d65fd1ac83e283c5ba69f1160fa861bcd4fe35258117",
+        "72a45c4861101d836123410c7fb968ccb4b88c6fb5bd0863632c4e9d2071e992"
+      ]
+    },
+    {
+      "attempt": "after-base-edit",
+      "base": "ruby:3.4.9-alpine3.23@sha256:5262d250d0f79ce3494377cef4218d983588ef61f857d7387308462a3ec57708",
+      "bundle_install_cached": false,
+      "elapsed_seconds": 8.845,
+      "response": {
+        "status": 200,
+        "state": "fixed",
+        "rack": "3.2.9",
+        "ruby": "3.4.9"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "9ebead350495ba4496e8ebb1ec5fd5dbc5bbfb3ff87f3b22a74f03ca1803d6f0",
+        "app.rb": "29d6d1fb3b7d725bb237964fbfd3269dd932b87abc3db529509978755f208f90",
+        "Dockerfile.after": "6220b3bbec022e5b0ce8375c76f3dfc97daaca3ce2a21fb91fd5a829a1edee6e"
+      },
+      "repeat_elapsed_seconds": 9.18,
+      "buildkit_event_sha256": [
+        "3e128ea930c7d199db6cfd7bee6ece68c2c53bc85c41d697e79fca7ed52ad385",
+        "1f317d10612943f133134f483cc11f7f94f87678dc5cba18209039187d726e4d"
+      ]
+    },
+    {
+      "attempt": "after-no-cache",
+      "base": "ruby:3.4.9-alpine3.23@sha256:5262d250d0f79ce3494377cef4218d983588ef61f857d7387308462a3ec57708",
+      "bundle_install_cached": false,
+      "elapsed_seconds": 3.234,
+      "response": {
+        "status": 200,
+        "state": "fixed",
+        "rack": "3.2.9",
+        "ruby": "3.4.9"
+      },
+      "sha256": {
+        ".dockerignore": "fe72265c1ec5abdd0db60aef22d85bc72a6327883f14884d8adbf5baa396f1a4",
+        "Gemfile": "8c31ffb1c784562c98c86327dcdf7db987d90e5edbddeb9df267bf368de55e2d",
+        "Gemfile.lock": "9ebead350495ba4496e8ebb1ec5fd5dbc5bbfb3ff87f3b22a74f03ca1803d6f0",
+        "app.rb": "29d6d1fb3b7d725bb237964fbfd3269dd932b87abc3db529509978755f208f90",
+        "Dockerfile.after": "6220b3bbec022e5b0ce8375c76f3dfc97daaca3ce2a21fb91fd5a829a1edee6e"
+      },
+      "repeat_elapsed_seconds": 3.162,
+      "buildkit_event_sha256": [
+        "bc6aa1c295fc932927546f4138599f6ef37fce18d02458cc7cf6b102a1ceba2a",
+        "7f6722add26728c1f66ac89a5a9a24f82bd3a00e66ce23fcfb7dc928d5c6bac5"
+      ]
+    }
+  ],
+  "kind": "local-buildkit-replay",
+  "observed_at": "2026-12-06T01:05:43+11:00",
+  "source_commit": "3b6aa9757e218dd6b4f3f949e63bb4d0f2dd23f5",
+  "replay_command": "python3 examples/docker-cache/replay.py --report-dir <new-directory>",
+  "replay_script_sha256": "1c4178fe61195d902880abb713bb199a9a128a58eba19e9b5acdbe0ce0793930",
+  "replay_count": 2,
+  "second_replay_clean_checkout": true,
+  "hosted_comparison": null,
+  "per_run_cost": null,
+  "related_depot_ci_trial": "depot-trial-20261204.json"
+}

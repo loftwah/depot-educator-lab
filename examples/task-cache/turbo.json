@@ -1,0 +1,14 @@
+{
+  "globalEnv": ["NODE_TOOLCHAIN"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "@fixture/card#build": {
+      "dependsOn": ["^build"],
+      "env": ["VERDICT"],
+      "outputs": ["dist/**"]
+    }
+  }
+}

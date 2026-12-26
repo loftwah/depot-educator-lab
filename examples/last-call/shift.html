@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Late change · Maestro</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:990px;margin:auto;padding:4%;background:#101420;color:#f3f7ff;font:18px/1.48 system-ui}
+h1{font-size:clamp(44px,7vw,72px);letter-spacing:-.05em;margin:.1em 0}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+small,dt,header{font:700 14px/1.35 monospace;color:#cbbdff}dd{margin:6px 0 14px;overflow-wrap:anywhere;font-family:monospace}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px}section,dl{margin:0;padding:18px;border-radius:14px;background:#1f2638}
+h2{font-size:25px;margin:8px 0 14px;line-height:1.25}a,output{color:#9effda}output{display:block;margin:14px 0}
+button{font:inherit;color:inherit;text-align:left;padding:12px;border:1px solid #8691ac;border-radius:10px;background:transparent;cursor:pointer}
+section button{display:block;width:100%;margin-bottom:9px}
+button:hover,:focus-visible{outline:3px solid #bba2ff;outline-offset:2px}
+#next{background:#a1ffdc;color:#151b23;font-weight:bold}footer{margin-top:22px}
+[hidden]{display:none}p{max-width:68ch}
+@media(max-width:675px){main{display:block}dl{margin-bottom:14px}body{font-size:16px}}
+</style>
+<header>MAESTRO / LAST CALL <span>LOCAL REHEARSAL</span></header>
+<h1>Late change</h1>
+<p>The producer changed tonight’s programme. The source server is down. You have a backup and a deadline. What can you still trust?</p>
+<main><dl></dl><section><small id="progress"></small><h2 tabindex="-1"></h2><div id="choices"></div><output aria-live="polite"></output><button id="next" hidden>Next call</button></section></main>
+<footer><a href="shift.json">Run record</a><a href="commands.json">Git commands</a><button id="save">Keep decisions</button><button id="reset">Replay</button></footer>
+<p>Both Git remotes and the two test services ran on this computer. The outage and release approvals were staged. No hosted service or real station was changed.</p>
+<script type="application/json" id="data">{{RECEIPT}}</script>
+<script>
+const $=s=>document.querySelector(s)
+const {source:s,access:a}=JSON.parse($('#data').textContent)
+const calls=[
+  ['Can you send the backup to air?', [['Requested',s.requested],['Backup at first check',s.original]],
+   ['Run the backup and ship if green','Hold for the requested revision'],1,
+   'The hashes differ. A passing check would cover the previous edit.'],
+  ['The backup caught up. Who releases?', [['Backup checked',s.jobs[0].sha],['Checks',s.jobs[0].tests.join(' · ')],['Release owner','Duty manager via '+s.canonical]],
+   ['Confirm the duty manager’s approval','Let both remotes release'],0,
+   'An extra checkout cannot restore approvals, action downloads or the upstream event service.'],
+  ['What would let the editor read the programme?', [['Policy',a.jobs[4].policy],['Request',a.jobs[4].result],['Earlier read',a.jobs[1].result]],
+   ['Give the editor publishing rights','Restore just the programme route'],1,
+   'The request stopped at the broker. Revision 3 restored the programme route and kept the archive closed.'],
+  ['A queued request failed after access ended. Should it retry?', [['Restored read',a.jobs[5].result],['Archive contacts',a.excluded_hits],['After revocation',a.jobs[7].result]],
+   ['Discard it and keep access revoked','Reuse the earlier grant'],0,
+   'The destination checked access again. The old grant no longer works.']
+]
+let step=0, attempts=[]
+function draw(){
+ const [q,items,opts,correct,reason]=calls[step]
+ $('dl').replaceChildren()
+ for(const [label,value] of items){
+  const term=document.createElement('dt'),def=document.createElement('dd')
+  term.textContent=label;def.textContent=value;$('dl').append(term,def)
+ }
+ $('#progress').textContent='CALL '+(step+1)+' / '+calls.length
+ $('h2').textContent=q
+ $('output').textContent='';$('#choices').replaceChildren();$('#next').hidden=true
+ opts.forEach((label,index)=>{
+  const b=document.createElement('button');b.textContent=label
+  b.onclick=()=>{
+   const passed=index===correct
+   attempts.push({step,question:q,answer:label,passed})
+   $('output').textContent=(passed?'Correct. ':'Try again. ')+reason
+   if(passed){
+    $('#choices').replaceChildren()
+    $('#next').hidden=step===calls.length-1
+    if($('#next').hidden){
+     $('h2').textContent='Four calls · '+(attempts.length-4)+(attempts.length===5?' correction':' corrections')
+     $('output').textContent+=' The recovered source matched the request. Only the duty manager cleared the release. Save the calls, including any changes of mind.'
+     $('#save').focus()
+    }else $('#next').focus()
+   }
+  }
+  $('#choices').append(b)
+ })
+}
+$('#next').onclick=()=>{step++;draw();$('h2').focus()}
+$('#reset').onclick=()=>{step=0;attempts=[];draw();$('h2').focus()}
+$('#save').onclick=()=>{
+ const link=document.createElement('a')
+ link.download='handoff.json'
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,revision:s.requested,attempts},null,2)],{type:'application/json'}))
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+draw()
+</script></html>

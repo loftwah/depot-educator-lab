@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two edits, one install · Maestro</title>
+<style>
+body{font:1.15rem/1.55 system-ui;max-width:38rem;margin:auto;padding:6vw;background:#101327;color:#fafaff}
+a,small{color:#9ff2d2}h1{line-height:1;font-size:clamp(2rem,7vw,4rem)}code{overflow-wrap:anywhere;color:#cfc6ff}
+</style>
+<small>MAESTRO / PAIR REPLAY</small>
+<h1>Two edits, one install</h1>
+<p>One person changes the app. Their partner changes the lockfile. Which edit makes Docker reinstall the gems?</p>
+<h2>Before you start</h2>
+<p>Both people need the checkout and a browser. To run the builds you also need Python 3, Docker with Buildx and permission to fetch public images. Offline? Compare the two Dockerfiles in <code>examples/docker-cache</code> and label your result a prediction.</p>
+<h2>Take a turn</h2>
+<ol>
+<li><a href="index.html">Open the clinic</a>. Choose App edit, predict the result and save on this device. Your partner takes Lockfile edit. Keep your predictions separate.</li>
+<li>From the repository root run <code>make docker-cache</code>. Check that both source edits return the changed status. Find the install line for each edit. If Docker stops, keep the last failed step and switch to the offline comparison.</li>
+<li>Open the section below the cases. Write a note with the step, machine, assistance, expected and actual result. Explain which input Docker saw before installation. Preview a result or ask for help. Download only the card you mean to share. Keep your full session private.</li>
+<li>Swap cards by agreement. Repeat the other task without coaching. If you get stuck, return the first confusing line to the facilitator. Change one instruction and repeat that step in a clean browser.</li>
+</ol>
+<h2>For the facilitator</h2>
+<p>Ask each partner which file would reverse their prediction. Check the output before comparing times. Keep cold, warm and changed runs separate. Record hardware, architecture, queue, elapsed time, costs and failed attempts. Leave missing timings unknown.</p>
+<p>Return the correction to the original thread and credit the contributor as agreed. The lab maintainer checks the replay, removes identifying details and confirms authorship, permission and licence before any public use. Keep rejected work and reasons private. A card is a report, not proof of execution.</p>
+<a href="index.html">Back to the clinic</a>
+</html>

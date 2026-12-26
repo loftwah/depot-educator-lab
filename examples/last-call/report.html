@@ -1,0 +1,19 @@
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last call · Maestro</title>
+<style>
+*{box-sizing:border-box}body{max-width:1090px;margin:auto;background:#121520;color:#edf1ff;padding:4%;font:17px/1.5 system-ui}h1{font-size:clamp(38px,7vw,68px);line-height:1;letter-spacing:-.05em;margin:12px 0}small,strong{font:700 14px/1.5 monospace;color:#bfafff}a,b,output{color:#a2ffd5}p{margin:10px 0;max-width:65ch}button,article,details{padding:16px;background:#1c2030;color:inherit;border:1px solid #525a76;border-radius:9px}button,summary{font:inherit;cursor:pointer}button:hover,:focus-visible,button[aria-pressed="true"]{outline:3px solid #a2ffd5}nav,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:12px;margin:20px 0}article h3{margin-top:0}.bar{height:10px;background:#333851}.bar span{display:block;height:100%;background:#ad9cf9}output{display:block;min-height:54px}code{overflow-wrap:anywhere}details{margin:14px 0}
+</style><main><small>MAESTRO / LOCAL RUNS · SYNTHETIC LOAD</small>
+<h1>Six green lights.</h1>
+<p>Seven jobs checked a radio edit. Six passed. <a href="#failure">Find the seventh</a> and open its report. Should the producer take the file?</p>
+<details><summary>Which number is wrong?</summary><p>The audio holds five 16-bit samples. The file declares eight bytes. A reader that trusts it could miss the last sample. Hold the file. Compare the report after restoring all ten bytes.</p></details>
+<h2>How many jobs would you book?</h2>
+<p>Pick the fewest jobs that finished all eight checks within <b>{{TARGET}} ms</b> here. Each job runs one group of tests, called a shard.</p>
+<nav>{{BUTTONS}}</nav><output aria-live="polite">Choose a run.</output>
+<details><summary>Read the timings</summary><p>Wall time includes discovery. Summed time adds up the time each worker was occupied, including file setup, process startup and report collection. Bars end when the report arrives. One local sample per run with deliberate test delays. No hosted bill or speed forecast.</p><p>Cold means no timing history. Rename one check and this planner falls back to equal counts. The next run learns its new name. Compare the two renamed cases below.</p></details>
+<section>{{BLOCKS}}</section>
+</main><script>
+const buttons=document.querySelectorAll('button')
+for(const b of buttons)b.onclick=()=>{for(const other of buttons)other.setAttribute('aria-pressed',String(other===b));document.querySelector('output').textContent=b.dataset.reply}
+const broken=document.querySelectorAll('article')[9];broken.id='failure'
+if(location.hash==='#failure')broken.scrollIntoView()
+</script></html>

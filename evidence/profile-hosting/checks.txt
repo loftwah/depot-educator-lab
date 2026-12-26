@@ -1,0 +1,11 @@
+regression 74635e8065d2 matched build bytes, preview result: destination
+recovery 0a65dfbcd152 matched build bytes, preview result: ready
+transfer 33bc56f5c50e matched build bytes, preview result: destination
+green source + previous preview: HOLD revision
+fresh rebuild after transfer: same reviewed assets and destinations
+aws model only. Held: platform, owners, revision, environment, backend, serial, locked, apply, pull, ready, ingress, diff
+Fresh preview plan: eligible for review only No apply or provider calls.
+gcp model only. Held: platform, owners, revision, environment, backend, serial, locked, apply, pull, ready, ingress, diff
+Fresh preview plan: eligible for review only No apply or provider calls.
+azure model only. Held: platform, owners, revision, environment, backend, serial, locked, apply, pull, ready, ingress, diff
+Fresh preview plan: eligible for review only No apply or provider calls.

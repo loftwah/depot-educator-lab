@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "source": {
+    "build.mjs": "8c23d68ada3a92372b3a82eba91ec99094e909d0b231357f49e0c256281e53b2",
+    "van.mjs": "e4d773dd6b8c3fd8c03a19801e9dfd970035f25ca6a803b1bb5a7da8275ca455"
+  },
+  "node": "v22.23.4",
+  "os": "darwin",
+  "cpu": "arm64",
+  "command": "node build.mjs NEW_DIRECTORY",
+  "ms": {
+    "setup": 30.391042,
+    "render": 1.803874999999998,
+    "encode": 1.7400420000000025,
+    "uploadLoopback": 11.590125,
+    "validate": 0.9783749999999998,
+    "processToCheck": 46.503459
+  },
+  "width": 64,
+  "height": 40,
+  "frames": 8,
+  "fps": 8,
+  "bytes": 1366,
+  "png": "cee751d0d0c601d8ef9f28479813e06202577f4b6d44b041779a4f39952dd580",
+  "rgba": "18dc9166c6f70ddf8c21590cea7a35fcf9dc03f4ed5f2be32d34412cd234ca46",
+  "hashes": [
+    "cac4c8fc1ccc3f1a45bd0bfb13402dd009ab08bd93c8e5549793913df745389d",
+    "064b8b98c9f62a371cc1707f510f5a4d496d2a6bba2bdd2152949aae5b377454",
+    "62c72e85be6fe2e0994c1087c3973b7c0dcda08ffadc76efc72a1e035817c304",
+    "1e8ec9f403586cf2764ee4a3bbad62df5a7819b02a1eb43ed5960567e9bb773b",
+    "513948277c793ebbc44ebd09ef915d9de045226eab469190046c362d10f96bab",
+    "6a787b02fba056f721f561ac287e5062669fa4872053ea99e1734d9bb667b163",
+    "edf5017bd3b5710b9c295783875a92648b261ff06c173ff45f4cee0e11da9708",
+    "9e56b7280cb82b9612c6bb1d0228f69863ed8415ba03b80beabf9e3699001b58"
+  ]
+}

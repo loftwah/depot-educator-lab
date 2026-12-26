@@ -1,0 +1,7 @@
+{
+  "name": "@fixture/label",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"build": "node build.mjs"},
+  "exports": "./dist/label.json"
+}

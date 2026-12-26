@@ -4,6 +4,21 @@
 
 The fixture tests a small truth: total elapsed time includes queue time. Synthetic inputs represent 8 seconds waiting and 12 executing; expected elapsed time is 20. The one-line regression returns 12. Actual logs show that assertion failing; the example inputs are not measurements of Depot.
 
+## Try the repair in your browser
+
+Open **Patch lab → Fix the check** in the offline Academy. Start with the supplied return line and run it. Which timestamp is missing from the calculation?
+
+![The browser editor subtracts started_at and reports 12 instead of 20 for the queued job.](../evidence/missing-eight-seconds-visual/editor-red.png)
+
+<details>
+<summary>Compare your repair with the passing run</summary>
+
+![The corrected editor subtracts queued_at and all four browser arithmetic cases pass.](../evidence/missing-eight-seconds-visual/editor-green.png)
+
+Check the later queue origin as well. When the job queues at 4 and finishes at 20, elapsed time is 16. The desktop and mobile captures come from the offline browser exercise. The command-line section below runs the separate Python suite. [Capture receipt](../evidence/missing-eight-seconds-visual/receipt.json)
+
+</details>
+
 ## What the human proof adds
 
 Dean records one continuous take showing the source revision, the failing assertion after an uncommitted edit, and the same check passing after he restores the line. The take gives viewers a failure they can recognise and a command they can try. The logs already establish the job results.
@@ -12,32 +27,47 @@ A second person then starts from the take and the pinned instructions and attemp
 
 ## Non-agent quickstart
 
-**Predict the failure.** A job queues at second 0, starts at 8 and finishes at 20. Which two numbers would you subtract to tell someone how long they waited for the result?
+A job queues at second 0, starts at 8 and finishes at 20. Before you run the test, predict which two numbers you’d subtract to tell someone how long they waited for the result.
 
-Open a terminal in an empty directory. You need Git and Python 3.11 or later. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. This local replay uses the public repository and the Python standard library.
+Start in an empty directory or a clean checkout. You’ll need Python 3.11+ and Git. If your shell shows an older Python, use a supported executable such as `python3.13` in the commands below. No third-party packages are required.
 
 ```sh
-python3 --version
-git --version
-git clone https://github.com/loftwah/depot-educator-lab.git
-cd depot-educator-lab
-git checkout --detach 1635f5395bfb0568f592907f7c388183aac91d44
-python3 scripts/proof.py run --output .lab-runs/first-replay
-python3 scripts/proof.py verify .lab-runs/first-replay/receipt.json
+(
+  set -eu
+  python_bin="${PYTHON:-python3}"
+  "$python_bin" --version
+  if ! "$python_bin" -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then
+    printf '%s\n' 'Python 3.11+ is required. Set PYTHON to a supported executable.' >&2
+    exit 1
+  fi
+  git --version
+
+  if [ ! -f scripts/proof.py ] || [ ! -f examples/working-tree-proof/test_app.py ]; then
+    git clone https://github.com/loftwah/depot-educator-lab.git
+    cd depot-educator-lab
+    git checkout --detach ff99d6c719ce07f908517912506b1429e00b721f
+  fi
+
+  mkdir -p .lab-runs
+  replay_dir="$(mktemp -d .lab-runs/replay.XXXXXXXX)/proof"
+  "$python_bin" scripts/proof.py run --output "$replay_dir"
+  "$python_bin" scripts/proof.py verify "$replay_dir/receipt.json"
+  printf 'Verified receipt: %s/%s/receipt.json\n' "$PWD" "$replay_dir"
+)
 ```
 
-The baseline should exit `0`, the regression `1` and the fix `0`. Open `.lab-runs/first-replay/` and read `regression.patch` beside the failed assertion in `regression.log`. Could you explain the missing eight seconds to someone looking at that change?
+The harness creates a temporary Git repository and commits a synthetic baseline. It runs the same four tests three times. Expect exit codes `0` for the baseline, `1` after a one-line edit and `0` after the repair.
+
+Open the directory containing the printed receipt. Compare `regression.patch` with the failed assertion in `regression.log`. Where did the missing eight seconds go?
 
 <details>
-<summary>Reveal where the eight seconds went</summary>
+<summary>Reveal the calculation</summary>
 
-The edit subtracts the time execution started. That gives 12 seconds of execution and drops the eight seconds in the queue. Subtract the time the job entered the queue and you get the full 20. The assertion stays the same across all three runs.
+The edit subtracts the start time. That gives 20 − 8 = 12 seconds of execution. The person waiting for the result also spent eight seconds in the queue. Subtract the queue entry time to get 20 − 0 = 20 seconds.
 
 </details>
 
-The harness creates an isolated local Git repository, commits its synthetic baseline, runs the test, edits one line without committing, runs the same test and restores the line before running it again. The first replay saves all three logs, patches, source snapshots and `receipt.json` in `.lab-runs/first-replay/`. Run `python3 scripts/proof.py run` for another replay. It prints a fresh receipt path and keeps your first run.
-
-Try this on the [Maestro build receipt](../evidence/depot-trial-20261204.json). Find run `bhc3jd82t3` and compare its execution and elapsed times. Which one includes the queue?
+Try the same calculation on the [App Composer build receipt](../evidence/depot-trial-20261204.json). Find run `bhc3jd82t3`. Which interval includes the queue? Check your answer against the recorded execution and elapsed times.
 
 Keep the failed log. The verifier checks hashes, actual exit sequence, named failing assertion, unchanged fixture commit and restored source. It is an unsigned local integrity check, not an authenticity attestation or independent human approval.
 

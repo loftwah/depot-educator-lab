@@ -1,0 +1,42 @@
+[
+  {
+    "name": "webkit",
+    "width": 390,
+    "before": {
+      "heading": 1007,
+      "question": 1881,
+      "documentWidth": 390,
+      "canvas": "rgb(238, 240, 245)"
+    },
+    "after": {
+      "heading": 107,
+      "question": 520,
+      "documentWidth": 390,
+      "canvas": "rgb(244, 244, 245)"
+    },
+    "practiceAttempts": 2,
+    "downloadVerified": true,
+    "transferInputVisible": true,
+    "courseNavigation": true
+  },
+  {
+    "name": "chromium",
+    "width": 1440,
+    "before": {
+      "heading": 590,
+      "question": 1352,
+      "documentWidth": 1440,
+      "canvas": "rgb(238, 240, 245)"
+    },
+    "after": {
+      "heading": 130,
+      "question": 613,
+      "documentWidth": 1440,
+      "canvas": "rgb(244, 244, 245)"
+    },
+    "practiceAttempts": 2,
+    "downloadVerified": true,
+    "transferInputVisible": true,
+    "courseNavigation": true
+  }
+]

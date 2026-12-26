@@ -1,3 +1,6 @@
+<!-- maestro-first-repoint-20261210 -->
+> **Binding owner update (2026/12/10 AEDT UTC+11 / 2026/12/10 UTC):** This is now the independently operated **Maestro DevRel / software entertainment / Maestro Academy source repository**, not an interview/application for Depot. All former role-oriented plans below are historical; **Maestro's** independent technical shows, product demos, original audio/video, community and future learning are the current purpose. Depot is an optional accurately described vendor subject. Read [current programme](docs/MAESTRO_PROGRAMME.md), [original software entertainment direction](docs/SOFTWARE_ENTERTAINMENT.md) and [current roadmap](docs/ROADMAP.md) first. A link to an old Depot path is not proof it remains live. Keep the public Academy's initial learning inventory empty; use existing Maestro articles/Share for independent video/media. Preserve technical proof, original feedback, user changes, rights and operational permissions; do not interpret old Depot employer approvals/targets as a new Maestro publishing gate.
+
 # Loftwah Project Standards v0.2
 
 This is Dean Lofts's **independent interview and creative source lab, intended to be public and shareable**. It is not Depot policy, an official programme, or evidence that Dean has been hired. The machine-readable companion is [standards.json](standards.json). The supplied starter's substantive rules are retained and made specific to this lab.
@@ -68,3 +71,7 @@ Before music generation: discover the actual supported Suno tools, account plan,
 ## Completion evidence
 
 Report the useful result, exact revision, checks and actual observations, remaining unknowns and the next small work item. Receipt fields include owner, source revision, working-tree identity, environment, artifact/deployed identity, evidence, local/UTC observation, timing, costs/unknowns and recovery target. Keep source verification, local replay, independent human replay, remote execution and publication as distinct states. Do not describe a policy in this file as enforcement supplied by the code.
+
+For the local dispatch exercise, run `node --test tests/linkarooie-academy.test.cjs` and replay both dispatch cases with `examples/linkarooie-academy/replay.cjs`. Compare the displayed evidence with the downloaded receipt. Include scripts loaded from HTML in any unused-file audit.
+
+For an original exercise, start with the [Maestro field study](docs/ACADEMY_TASTE_RESEARCH.md), [local canvas](taste/dispatch-desk/index.html) and [two-call replay](examples/linkarooie-academy/desk/README.md). Keep the public Academy empty.
