@@ -51,8 +51,8 @@
     try { localStorage.setItem(store, JSON.stringify(progress)); } catch { /* keep this session usable */ }
   }
 
-  function saveText(name, value) {
-    const href = URL.createObjectURL(new Blob([value], { type: 'application/json' }));
+  function saveText(name, value, type = 'application/json') {
+    const href = URL.createObjectURL(new Blob([value], { type }));
     const link = document.createElement('a');
     link.href = href;
     link.download = name;
@@ -110,14 +110,14 @@
     const record = progress[unit.id] || {};
     const report = biCase.value;
     const previous = report ? record.reports?.[report] : transfer ? record.transfer : record.practice;
-    const evidence = report ? biInput(report) : transfer ? unit.transferInput : unit.input;
+    const sheet = exerciseSheet(unit, transfer, academyChecks, report ? biInput(report) : '');
     get('stakes').textContent = transfer && unit.transferStakes ? unit.transferStakes : unit.stakes;
     get('task').textContent = unit.task;
     get('bi-report').hidden = unit.id !== 'bi' || transfer;
-    get('input').textContent = evidence;
+    get('input').textContent = sheet.input;
     copyRevision += 1;
     const prompt = get('prompt');
-    prompt.value = unit.id === 'bi' ? `${unit.prompt}\n\n${evidence}` : unit.prompt;
+    prompt.value = sheet.prompt;
     prompt.setSelectionRange(0, 0);
     get('copy-status').textContent = '';
     if (directExercise) {
@@ -141,9 +141,9 @@
     }));
     get('openers').hidden = unit.id !== 'dispatch';
     get('provider-ledger').hidden = unit.id !== 'provider';
-    get('ledger').replaceChildren(...academyChecks.providerRows.filter(row => transfer ? +row[0] > 3 : +row[0] <= 3).map(row => {
+    get('ledger').replaceChildren(...sheet.rows.map(row => {
       const tr = document.createElement('tr');
-      row.map((value, index) => index === 6 ? (value / 100).toFixed(2) : value).forEach(value => {
+      row.forEach(value => {
         const td = document.createElement('td');
         td.textContent = value;
         tr.append(td);
@@ -236,6 +236,10 @@
       prompt.select();
       status.textContent = 'Prompt selected. Use Command+C or Ctrl+C to copy.';
     }
+  });
+  get('download-prompt').addEventListener('click', () => {
+    const name = biCase.value || (transfer ? 'fresh' : 'practice');
+    saveText(`linkarooie-${unit.id}-${name}.txt`, get('prompt').value, 'text/plain;charset=utf-8');
   });
   get('export').addEventListener('click', () => saveText('linkarooie-handoff.json', JSON.stringify({
     academy: 'linkarooie-v1', mode: 'browser practice', source: data.source,

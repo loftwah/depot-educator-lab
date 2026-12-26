@@ -6,7 +6,7 @@ const units = [
     task: 'Choose the condition that should increment the daily count.',
     input: 'Kafka → Linkarooie worker → Postgres\nfern / links     A · A · B\nmoss / links     A',
     transferStakes: 'Count the new visit for Fern and keep Moss’s visit in the report.',
-    transferInput: 'Fern gets C, a new event of the same type on the same profile. Moss still has A.',
+    transferInput: 'Kafka → Linkarooie worker → Postgres\nfern / links     A · A · B · C\nmoss / links     A\nC is a new visit of the same type on the same profile.',
     options: [['all', 'Count every delivery'], ['type', 'Count one per tenant and event type'],
       ['global', 'Count one per event ID across all tenants'], ['logical', 'Count when a tenant/event ID first inserts']],
     hint: 'Compare the stored IDs with the daily aggregate. What value does the INSERT return when the key already exists?',
@@ -16,7 +16,7 @@ const units = [
     next: 'Send the browser receipt to your reviewer. Keep the worker transcript and source revision separate.',
     practitioner: 'Run the worker integration test and compare the stored event IDs with the daily total.',
     reviewer: 'Hold this PR until the daily count, distinct-event check and tenant boundary pass on this exact patch.',
-    prompt: 'Review the pinned Linkarooie analytics worker and its deliveries.jsonl. Ask me to predict Fern and Moss counts. Point me to the insert result, give one hint, then ask for test output from the same command before and after my edit. Use the disposable Kafka and Postgres test only.',
+    prompt: 'Ask me to predict the two daily counts. Give one hint about the insert result, then wait. I will compare the stored IDs and counts with the same check before and after my edit.',
   },
   {
     id: 'provider', title: 'Keep or trial the runner', role: 'Engineering manager and CI owner',
@@ -33,7 +33,7 @@ const units = [
     next: 'Hand FinOps the matched inputs, acceptance scope, timing and cost decision.',
     practitioner: 'Use the same revision, check, architecture, cache strata and output when comparing lanes.',
     reviewer: 'Keep GitHub Actions or a local check unless a matched trial justifies changing a named execution layer.',
-    prompt: 'Use the supplied synthetic cost ledger only. Sum queue plus execution to verified feedback per change and costs across all attempts. Apply the two thresholds. Ask which layer I would change and what result would reverse my decision. Do not start a provider run.',
+    prompt: 'Ask for my prediction first. Compare median time to feedback and USD per verified change for each lane. Add queue and run times across retries. Include every bill, even a cancellation. Ask what would reverse my decision.',
   },
   {
     id: 'dispatch', title: 'Find the failed boundary', role: 'Release on-call',
@@ -50,7 +50,7 @@ const units = [
     next: 'Hand over the last positive record, the first missing record, the exact case ID and the action that would be safe.',
     practitioner: 'Inspect the workflow-run and job records together. A runner group’s healthy status is not evidence that a specific job reached it.',
     reviewer: 'Reject a runner swap until the failed boundary is named. Use a second fixture where dispatch succeeds and capacity fails.',
-    prompt: 'Using only the supplied synthetic records, identify the last positive record and the first missing record for each case. Ask me whether changing the runner could fix the failure. Do not run a provider job or change a real runner group.',
+    prompt: 'Ask which record proves how far this run got. Wait for my answer, then show the first missing step and ask whether a different runner would help.',
   },
   {
     id: 'controls', title: 'Read the change approval', role: 'Release reviewer',
@@ -58,7 +58,7 @@ const units = [
     stakes: 'Approving the wrong image bypasses the release authority for this candidate.',
     task: 'Choose whether to promote or hold the candidate.',
     input: 'Candidate: release-42 / sha256:aaaa…\nRequired build and quality: pass\nDependency exception: current, scoped to aaaa…\nCloud exposure: advisory\nApproval: staging / sha256:bbbb…',
-    transferInput: 'A different approver binds the staging change record to aaaa…. The build, scoped exception and workload identity are current.',
+    transferInput: 'The reviewer now approves the staging change for aaaa…. The build, scoped exception and workload identity are current.',
     options: [['release', 'Promote the candidate'], ['hold', 'Hold for matching authorisation']],
     hint: 'Find the digest on the candidate and the digest on the change record.',
     expect: 'Hold the mismatched packet. Accept a correctly scoped and independently approved packet.',
@@ -67,7 +67,7 @@ const units = [
     next: 'Hand operations the decision, changed evidence and last accepted digest.',
     practitioner: 'Check revision, digest, scan scope, Vault workload identity expiry and the approval window.',
     reviewer: 'A quality or scan result stays a fact. The release decision also requires independent approval for this digest.',
-    prompt: 'Inspect the supplied synthetic packet. Report release or hold and cite the revision, digest, environment and approval identity. Tell me what evidence would change the decision. Keep the review read-only.',
+    prompt: 'Ask me whether the approval covers this candidate. Wait for my decision, then compare the identities, digests, environment and review window. Name the evidence that would change the decision.',
   },
   {
     id: 'bi', title: 'Reconcile the report', role: 'BI analyst',
@@ -101,7 +101,7 @@ const units = [
     next: 'Leave a shift handover with observed digest, service result, owner and next validation.',
     practitioner: 'Trace CodePipeline/ECS and CodeBuild/Helm separately. Check readiness at the service boundary.',
     reviewer: 'Hold until traffic is serving the right candidate or operations has proved the rollback target.',
-    prompt: 'Trace the supplied offline AWS release record from source to runtime. Ask me who built it, who deployed it and who actually answered the probe. Give one hint before showing how to verify the last-good digest.',
+    prompt: 'Ask which workload answered the probe. Wait for my reply, then compare its readiness, route and release with the candidate. Flag any missing evidence before suggesting the next check.',
   },
   {
     id: 'hosting', title: 'Check the preview handoff', role: 'Web release owner',
@@ -118,7 +118,60 @@ const units = [
     next: 'Hand over a signed-out link probe, revision, artefact type and recovery owner.',
     practitioner: 'Use a Worker bundle, Vercel Build Output or OCI image only with its intended runtime.',
     reviewer: 'Keep the current host unless a matched preview and recovery run support moving this workload.',
-    prompt: 'Compare the synthetic profile preview receipt with the checked link, revision, target environment and artefact type. Recommend keep, change or defer with the next manual check. Do not change a live host or apply a plan.',
+    prompt: 'Ask me to compare the visitor link, revision, runtime and plan with the target. Wait for my answer, then identify the first mismatch and one manual check.',
   },
 ];
-if (typeof module !== 'undefined') module.exports = units;
+if (typeof module !== 'undefined') {
+  module.exports = units;
+  module.exports.exerciseSheet = exerciseSheet;
+}
+
+// The case sheet and the tutor use one snapshot. Only the selected ledger
+// entries travel with it. BI supplies its own viewer-scoped report.
+function exerciseSheet(unit, transfer, checks, report) {
+  const rows = unit.id === 'provider' ? checks.providerRows
+    .filter(([change]) => transfer ? +change > 3 : +change <= 3)
+    .map(row => [...row.slice(0, 6), (row[6] / 100).toFixed(2)]) : [];
+  let input = report || (transfer ? unit.transferInput : unit.input);
+  const { candidate, build, sonar, snyk, wiz, identity, change, lastGood } = checks.packet;
+  if (unit.id === 'controls') {
+    input = [
+      'Review date: 2026-12-06',
+      `Candidate: ${candidate.revision} · ${candidate.environment} · ${candidate.platform} · requested by ${candidate.requester}`,
+      candidate.digest,
+      `Build: ${build.suite} · ${build.revision} · passed=${build.passed} · ${build.digest}`,
+      `Quality: ${sonar.revision} · ${sonar.status}`,
+      `Dependency: ${snyk.status} · ${snyk.owner} · expires ${snyk.expires} · ${snyk.digest}`,
+      `Exposure: ${wiz.environment} · ${wiz.status}`,
+      `Identity: ${identity.role} · ${identity.environment} · expires ${identity.expires}`,
+      `Approval: ${change.environment} · ${change.approver} (${change.role}) · approved=${change.approved}`,
+      `Starts ${change.starts} · expires ${change.expires}`,
+      transfer ? change.digest : lastGood.digest,
+      `Last good: ${lastGood.revision} · ${lastGood.digest}`,
+    ].join('\n');
+  } else if (unit.id === 'rollout') {
+    input = [
+      `Accepted: ${build.revision} · ${build.digest}`,
+      `Probe: HTTP 200 via ${transfer ? 'service' : 'pod'} · ready=${transfer}`,
+      `Served: ${build.revision} · ${build.digest}`,
+    ].join('\n');
+  } else if (unit.id === 'hosting') {
+    input = [
+      'Checked: profile-42 · /work · preview · Worker bundle (isolate)',
+      `Signed-out preview: profile-42 · ${transfer ? '/work' : '/old'} · Worker bundle (isolate)`,
+      `Plan: ${transfer ? 'production' : 'preview'} · promoter: current-host`,
+    ].join('\n');
+  }
+  const prompt = [
+    `Linkarooie practice · ${unit.role}`,
+    'Tutor me using only these fictional records. Keep this read-only. Do not request credentials, run jobs, change files, provision resources, deploy or publish.',
+    unit.task,
+    unit.prompt,
+    input,
+  ];
+  if (rows.length) prompt.push(['Change | Cache | Lane | Queue s | Run s | Outcome | USD',
+    ...rows.map(row => row.join(' | '))].join('\n'));
+  if (unit.id === 'ci') prompt.push('Worker source for my manual check: spring-boot-microservices-lab · 3689a22b7286aaf15da35b099df9bcd6f7088122 · services/linkarooie-analytics-worker\n./gradlew test --rerun-tasks --console=plain');
+  prompt.push('I will choose an answer and run the check in the exercise.');
+  return { input, rows, prompt: prompt.join('\n\n') };
+}

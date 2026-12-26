@@ -158,7 +158,10 @@
         <summary>Use an agent at this step</summary>
         <label for="prompt">Read-only tutor prompt</label>
         <textarea id="prompt" readonly rows="5"></textarea>
-        <button id="copy" type="button">Copy prompt</button>
+        <div role="group" aria-label="Tutor prompt">
+          <button id="copy" type="button">Copy prompt</button>
+          <button id="download-prompt" type="button">Download .txt</button>
+        </div>
         <span id="copy-status" role="status"></span>
       </details>
       <details id="proof">
