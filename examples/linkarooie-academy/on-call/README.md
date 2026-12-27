@@ -26,7 +26,11 @@ First check the candidate and observed IDs yourself. A green result on another r
 
 [OpenCode’s code action](https://opencode.ai/docs/build/api) uses saved state and can omit a send. The test targets 2.6.1 and runs locally. Use `node action.cjs` to inspect the JSON. For an isolated host with an approved local MCP connection named `lesson`, the command is `node /absolute/path/to/on-call/reader.cjs`. Confirm that the server lists only `read_status`. It accepts one integer called `poll`, from 0 to 10. The action calls `tools.lesson.read_status`. Check the local tests again when the host changes. Stop on a tool, state or delivery mismatch.
 
-The clock models eleven checks. Asking on every poll would request eleven investigations. The watcher attempts two sends, the first is rejected and the second reaches the simulated investigator. The next red stays quiet. The local exercise uses zero model tokens, runner minutes and hosted scheduler calls. Live inference, delivery and hosted costs are unmeasured.
+For manual practice only, `node action.cjs --lesson-clock` prints the same action with a five-minute jump per trigger. Use it only with the fictional reader. Eleven manual runs cover the shift in order, including recovery after two unavailable results. The ordinary export uses the host clock. Keep its polls five minutes apart so the backoff can expire.
+
+OpenCode 2.6.1 checks the tool name before it accepts an action. Keep the reader call direct. Passing the whole tools object to a helper worked in Node but the host rejected it. In a disposable host with a loopback test inbox, the first red check reached the inbox and both repeated failures stayed quiet. The inbox returned a fixed acknowledgement. No model or CI provider ran.
+
+The browser clock models eleven checks. Asking on every poll would request eleven investigations. The watcher attempts two sends, the first is rejected and the second reaches the simulated investigator. The next red stays quiet. The local exercise uses zero model tokens, runner minutes and hosted scheduler calls. Live inference, delivery and hosted costs are unmeasured.
 
 A hosted trial needs a separate eligible lab PR, a configured Depot runner, a read-only GitHub connection and authority for unattended actions and model usage. Match the PR head to the required job and keep the workflow, job link, attempt and assertion alongside the repair. Stop the watch before resetting it. The local reader cannot observe a real PR and the exercise never installs a schedule.
 

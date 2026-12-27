@@ -36,3 +36,31 @@ test('unavailable transport retains evidence and backs off before reading',async
  await run({runs:2,state,now:1000},tools);
  assert.equal(reads,1);
 });
+
+test('OpenCode sees one direct reader call and the manual lesson clock reaches recovery',async()=>{
+ const {execFileSync}=require('node:child_process');
+ const print=(...args)=>JSON.parse(execFileSync(process.execPath,[require.resolve('./action.cjs'),...args]));
+ const normal=print(),manual=print('--lesson-clock');
+ assert.equal(normal.code,require('./action.cjs'));
+ for(const {type,code} of [normal,manual]){
+   assert.equal(type,'code');
+   assert.deepEqual(code.match(/\btools\b/g),['tools']);
+   assert.match(code,/tools\.lesson\.read_status\(/);
+ }
+ const replay=new (async()=>{}).constructor('input','tools',manual.code);
+ const polls=[],sends=[];
+ let state=null;
+ for(let runs=0;runs<11;runs++){
+   const out=await replay({runs,now:1000+runs,state},{lesson:{read_status:async args=>{
+     polls.push(args.poll);
+     return require('./reader.cjs').read(args);
+   }}});
+   state=out.state;
+   if(out.send)sends.push(runs);
+   if(runs===9)assert.equal(state.observation,'recovered');
+   assert.equal(Boolean(out.done),runs===10);
+ }
+ assert.deepEqual(polls,Array.from({length:11},(_,i)=>i));
+ assert.deepEqual(sends,[2]);
+ assert.equal(state.observation,'healthy');
+});
