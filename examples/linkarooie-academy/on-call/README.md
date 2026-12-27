@@ -39,3 +39,13 @@ A hosted trial needs a separate eligible lab PR, a configured Depot runner, a re
 1. Ask which customer the developer checked. If the group stalls, write Fern A and Moss A side by side.
 2. Run 102 counted Fern twice and Moss zero times. The second workspace lost its first A. The failure at minute 10 did not reach the investigator. At minute 15 it did. Run 101 is older. A rate limit or refusal tells you nothing about a repair.
 3. Run 103 counts by workspace and event ID. Verify the base result of 2 and 1. Ask for a prediction before showing Fern C. The new result is 3 and 1. The next quiet poll adds no further investigation. Review other required jobs before shipping.
+
+## Try to disprove the diagnosis
+
+Suppose Moss sends A first. Which customer loses a click now? Make a prediction before running the last check in `node --test action.test.cjs`.
+
+The [recorded failure](https://github.com/loftwah/depot-educator-lab/blob/779d2496d6784d1858686b2a8a8b994263aba272/examples/linkarooie-academy/on-call/builds.js#L18-L23) came from the same assertion as the [recorded repair](https://github.com/loftwah/depot-educator-lab/blob/779d2496d6784d1858686b2a8a8b994263aba272/examples/linkarooie-academy/on-call/builds.js#L33-L38). Those links open local test results preserved in Git. The classroom run numbers do not identify hosted jobs.
+
+With one shared list of event IDs, the first workspace to send A keeps it. Moving Moss first takes one click away from Fern. After the repair both orders give Fern two clicks and Moss one. Counting every delivery would give Fern three because it retried A.
+
+Repeat the recording and the scheduler check when the assertion, fixture, tool response or OpenCode version changes. Compare the actual request with the prompt in the ledger. Record how many checks needed an investigation and how many reached the receiver. Keep separate counts for model calls, local reads and hosted runner time.

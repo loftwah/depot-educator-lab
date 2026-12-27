@@ -16,6 +16,7 @@ test('one delivered case after a rejected send, no new case after restart',async
      if(runs===2) continue; // Host rejected this send and did not commit the state.
      accepted++;
      assert.match(output.send.prompt,/Moss: 0/);
+     assert.ok(output.send.prompt.includes('builds.js#L18-L23'));
    }
    state=JSON.parse(JSON.stringify(output.state));
    if(runs===5)assert.equal(state.observation,'stale');
@@ -63,4 +64,15 @@ test('OpenCode sees one direct reader call and the manual lesson clock reaches r
  assert.deepEqual(polls,Array.from({length:11},(_,i)=>i));
  assert.deepEqual(sends,[2]);
  assert.equal(state.observation,'healthy');
+});
+
+test('reversing the first workspace moves the missing click only on the broken build',()=>{
+ const {analytics,deliveries}=require('../../../academy/linkarooie/checks.js');
+ const base=deliveries.slice(0,4);
+ const mossFirst=[base[3], ...base.slice(0,3)];
+ assert.deepEqual(analytics('global',base),{fern:2,moss:0});
+ assert.deepEqual(analytics('global',mossFirst),{fern:1,moss:1});
+ for(const order of [base,mossFirst]){
+   assert.deepEqual(analytics('logical',order),{fern:2,moss:1});
+ }
 });
