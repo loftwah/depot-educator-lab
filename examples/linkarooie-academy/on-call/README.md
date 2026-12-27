@@ -1,0 +1,37 @@
+# Who lost a click?
+
+**Release engineer.** A green check on yesterday’s build can leave a customer out of today’s figures. Compare the two revisions before you make the call.
+
+**Incident lead.** One customer lost a click. Decide when to bring someone in, then show the team which check lets them move on.
+
+## Take the shift
+
+Open [index.html](index.html) from a downloaded checkout in a browser. No account, server or network is needed. Use **Check first build** and advance the clock by five minutes per click. Pause to discuss a result. Resume, inspect the last handoff and save the ledger before resetting. Reset clears your progress. Leave the final question for the next person.
+
+This follows the [Linkarooie exercise](../replay.cjs). Try these commands from the repository root with Git and Node 22.23.4 on macOS.
+
+```sh
+cd examples/linkarooie-academy/on-call
+node record.cjs --check
+node check.cjs
+node check.cjs --json > /tmp/linkarooie-shift.json
+node --test action.test.cjs
+```
+
+The recorder makes three commits in a temporary repository. Each changes the strategy supplied to the same assertion. The commit IDs and exit codes in [builds.js](builds.js) are reproducible. Run numbers, status events, rejected delivery and time are simulated. The CLI records one metadata read per poll and a separate inspection when the case needs it. The local MCP fixture bundles both in one call.
+
+## Ask once
+
+First check the candidate and observed IDs yourself. A green result on another revision cannot reverse the decision. Open **Inspect the last handoff** and read the exact counts. To ask an investigator, copy the text into an authorised session. No prompt is sent from this page.
+
+[OpenCode’s code action](https://opencode.ai/docs/build/api) uses saved state and can omit a send. The test targets 2.6.1 and runs locally. Use `node action.cjs` to inspect the JSON. For an isolated host with an approved local MCP connection named `lesson`, the command is `node /absolute/path/to/on-call/reader.cjs`. Confirm that the server lists only `read_status`. It accepts one integer called `poll`, from 0 to 10. The action calls `tools.lesson.read_status`. Check the local tests again when the host changes. Stop on a tool, state or delivery mismatch.
+
+The clock models eleven checks. Asking on every poll would request eleven investigations. The watcher attempts two sends, the first is rejected and the second reaches the simulated investigator. The next red stays quiet. The local exercise uses zero model tokens, runner minutes and hosted scheduler calls. Live inference, delivery and hosted costs are unmeasured.
+
+A hosted trial needs a separate eligible lab PR, a configured Depot runner, a read-only GitHub connection and authority for unattended actions and model usage. Match the PR head to the required job and keep the workflow, job link, attempt and assertion alongside the repair. Stop the watch before resetting it. The local reader cannot observe a real PR and the exercise never installs a schedule.
+
+## Facilitator key
+
+1. Ask which customer the developer checked. If the group stalls, write Fern A and Moss A side by side.
+2. Run 102 counted Fern twice and Moss zero times. The second workspace lost its first A. The failure at minute 10 did not reach the investigator. At minute 15 it did. Run 101 is older. A rate limit or refusal tells you nothing about a repair.
+3. Run 103 counts by workspace and event ID. Verify the base result of 2 and 1. Ask for a prediction before showing Fern C. The new result is 3 and 1. The next quiet poll adds no further investigation. Review other required jobs before shipping.
