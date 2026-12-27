@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { DatabaseSync } = require('node:sqlite');
-const { biCases, biSnapshot, biEvidence } = require('../../academy/linkarooie/checks.js');
+const { biCases, biSnapshot, biEvidence, biResult } = require('../../academy/linkarooie/checks.js');
 
 const countQuery = 'SELECT tenant, COUNT(DISTINCT event_id) AS count FROM deliveries GROUP BY tenant ORDER BY tenant';
 const viewerQuery = `SELECT report.tenant, report.count FROM report
@@ -41,4 +41,37 @@ function verifyBi() {
   }
 }
 
-module.exports = { verifyBi };
+// A learner can correctly hold a report. Keep the two decisions independent.
+function reviewBi(record) {
+  const units = require('../../academy/linkarooie/units.js');
+  const choices = units.find(unit => unit.id === 'bi').options.map(([key]) => key);
+  const reportNames = ['stale', 'swapped', 'repaired'];
+  const { reports = {} } = record;
+  assert.ok(reports && typeof reports === 'object' && !Array.isArray(reports));
+  assert.ok(Object.keys(reports).every(name => reportNames.includes(name)));
+  if (record.transfer !== undefined) assert.ok(record.practice?.pass);
+  const expected = verifyBi().cases;
+  const cases = {};
+  const missing = [];
+  for (const [stage, name] of [['practice', 'wrong-count'], ...reportNames.map(n => [n, n]), ['transfer', 'transfer-leak']]) {
+    const report = reportNames.includes(stage);
+    const row = report ? reports[stage] : record[stage];
+    if (row === undefined) {
+      missing.push(stage);
+      continue;
+    }
+    assert.ok(choices.includes(row.choice) || (report && row.choice === 'refresh'));
+    assert.ok(Number.isSafeInteger(row.attempts) && row.attempts > 0);
+    const check = biResult(name, row.choice);
+    assert.equal(row.pass, check.pass);
+    assert.equal(row.output, check.out);
+    assert.deepEqual(row.evidence, expected[name]);
+    cases[stage] = { ...expected[name], correct: check.pass, choice: row.choice };
+  }
+  assert.ok(Object.keys(cases).length);
+  const complete = !missing.length && Object.values(cases).every(row => row.correct);
+  const handoff = { mode: 'SQLite workshop replay', complete, missing, cases };
+  return { code: complete ? 0 : 1, lines: [JSON.stringify(handoff, null, 2)] };
+}
+
+module.exports = { verifyBi, reviewBi };
