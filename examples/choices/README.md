@@ -29,7 +29,7 @@ The [Maestro plan](https://github.com/loftwah/depot-educator-lab/issues/29) link
 | Question | Work with a recorded result | Still open at review |
 | --- | --- | --- |
 | Which problem should we try? | [40 proposals](https://github.com/loftwah/depot-educator-lab/issues/41) and [feedback](https://github.com/loftwah/depot-educator-lab/issues/35) | [Decisions integration](https://github.com/loftwah/depot-educator-lab/issues/30) and [comparative review](https://github.com/loftwah/depot-educator-lab/issues/31) |
-| Can someone reproduce the fault? | [Journey](https://github.com/loftwah/depot-educator-lab/issues/32), [replay](https://github.com/loftwah/depot-educator-lab/issues/33) and [guidance](https://github.com/loftwah/depot-educator-lab/issues/40) | [Studio](https://github.com/loftwah/depot-educator-lab/issues/34) and [service integration](https://github.com/loftwah/depot-educator-lab/issues/36) |
+| Can someone reproduce the fault? | [Journey](https://github.com/loftwah/depot-educator-lab/issues/32), [replay](https://github.com/loftwah/depot-educator-lab/issues/33), [guidance](https://github.com/loftwah/depot-educator-lab/issues/40) and [local Decisions and MCP replay](REHEARSAL.md) | [Studio](https://github.com/loftwah/depot-educator-lab/issues/34) |
 | Can another person use the result? | [Team exercise](https://github.com/loftwah/depot-educator-lab/issues/37) and [clinic](https://github.com/loftwah/depot-educator-lab/issues/38) | [Creative production](https://github.com/loftwah/depot-educator-lab/issues/39) |
 
 Keep the handoff under DL-39 until a guest actually tries it. The local replay runs no Clef evaluation and adds nothing to the public Academy.
