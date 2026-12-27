@@ -38,3 +38,33 @@ The operator owns the local machine, dependencies and backup. Each run copies th
 Three runs on one Mac took 207, 103 and 109 ms to prepare the question and replay the counts. Adding the form, API, conflict checks, two clients and recovery took another 5,543, 2,743 and 10,132 ms respectively. The successful client session including startup and revocation took 415, 396 and 493 ms within those totals. Backup and readback took 1, 3 and 2 ms. Each run needed one invocation, no manual repair and no provider job. Setup, local operating cost and human review time were unmeasured. These runs tell us nothing about learner success.
 
 Use the short replay for teaching the count. The longer path catches a lost review and costs a browser install plus upkeep whenever the six schema migrations, admin form, pnpm layout or SDK change. Keep independent experiments on Composer's Workers path if hosted testing becomes necessary. Verify identity, tenancy, storage and recovery there first. Rails and PostgreSQL would need another application owner. A company adoption needs its own stack decision, accounts and explicit code and design licences before deployment. This exercise grants no reuse rights. Depot remains an optional execution provider.
+
+## Keep the failure on screen
+
+Use the same setup to [revise the lesson](https://github.com/loftwah/depot-educator-lab/issues/30).
+A fictional reviewer wants the failed count to remain visible when the repair appears.
+
+```sh
+node examples/choices/rehearse.mjs ../app-composer "$review/revision.json" --revise
+node examples/choices/rehearse.mjs --check "$review/revision.json"
+```
+
+Open the private JSON file. Follow the same decision ID through five entries
+in `history`. The first note names the missing click. The proposal preserves
+the note, records what to change and leaves a question for the next learner.
+The second response chooses the playable exercise. The last two entries show
+what the class could see and when access ended.
+
+The runner repeats the selected lesson. A browser opens the class preview,
+presses Enter on **Show the repair** and checks that Moss’s zero stays beside
+the corrected count. Only the question and two count lines reach the class.
+After withdrawal, a fresh visit gets HTTP 410. Retrying the old share request
+returns its receipt without bringing the preview back. Withdrawal cannot
+erase a copy someone already saved.
+
+The example keeps request receipts in the same temporary SQLite transaction
+as each response. Composer still owns the answers. A changed request with a
+used key fails. Read the latest response before submitting a correction with
+a fresh key. The local runner serialises requests and checks the restored
+history. Neither a hosted publication nor a real owner decision takes place.
+Keep the private receipt out of the classroom.

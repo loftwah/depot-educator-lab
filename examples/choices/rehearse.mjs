@@ -1,4 +1,5 @@
 // Local integration exercise. Only generated records go into the temporary database.
+import { revise, reviewCopy, verifyRevision, withFirstReceipt } from './revision.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { hash, randomUUID } from 'node:crypto';
@@ -147,12 +148,7 @@ async function serve(file, grant) {
         'Invalid session',
       );
       assert.equal(input.id, permit.id);
-      const detail = await invoke(
-        plugin,
-        { workspace: permit.workspace, role: 'reader' },
-        tool.route,
-        input,
-      );
+      const detail = await invoke(plugin, { workspace: permit.workspace, role: 'reader' }, tool.route, input);
       return { content: [{ type: 'text', text: JSON.stringify(detail) }] };
     },
   );
@@ -197,9 +193,7 @@ async function respond(dir, as, id, note) {
         });
       if (['/ui.js', '/ui.css'].includes(url.pathname))
         return route.fulfill({ path: join(dir, url.pathname) });
-      const method = url.pathname.match(
-        /^\/_emdash\/api\/plugins\/composer-decisions\/(record|read)$/,
-      )?.[1];
+      const method = url.pathname.match(/^\/_emdash\/api\/plugins\/composer-decisions\/(record|read)$/)?.[1];
       if (!method || request.method() !== 'POST' || request.headers()['x-emdash-request'] !== '1')
         return route.fulfill({ status: 403, json: { success: false } });
       const input = request.postDataJSON();
@@ -251,9 +245,9 @@ async function inspect(file, dir, id, workspace, work) {
   }
 }
 
-async function exercise(file, dir, id, as, first) {
+async function exercise(file, dir, id, as, first, form) {
   const note = 'Keep the failed count for Moss visible before showing the repair.';
-  const saved = await respond(dir, as, id, note);
+  const saved = await respond(dir, form, id, note);
   assert.equal(saved.revision, 1);
   assert.deepEqual(saved.selected, []);
   const request = { id, briefRevision: first.briefRevision, revision: 0, note, selected: saved.selected };
@@ -265,18 +259,15 @@ async function exercise(file, dir, id, as, first) {
     assert.deepEqual(current, saved);
     assert.equal(current.note === body.note, body === request);
   }
-  await assert.rejects(
-    as('reviewer', 'record', { ...request, revision: 1, briefRevision: '0'.repeat(64) }),
-    { code: 'STALE_BRIEF' },
-  );
+  await assert.rejects(as('reviewer', 'record', { ...request, revision: 1, briefRevision: '0'.repeat(64) }), {
+    code: 'STALE_BRIEF',
+  });
   await assert.rejects(as('reader', 'read', { id }, 'second'), { code: 'NOT_FOUND' });
   await assert.rejects(as('reviewer', 'record', request, 'second'), { code: 'NOT_FOUND' });
   for (const role of ['reader', 'proposer', 'publisher'])
     assert.throws(() => as(role, 'record', request), /outside the exercise grant/);
   assert.throws(() => as('reviewer', 'publish', request), /outside the exercise grant/);
-  await inspect(file, dir, id, 'second', async (fetch) =>
-    assert.equal((await fetch({ id })).isError, true),
-  );
+  await inspect(file, dir, id, 'second', async (fetch) => assert.equal((await fetch({ id })).isError, true));
   const start = performance.now();
   await inspect(file, dir, id, 'first', async (fetch) => {
     assert.equal((await fetch({ id, workspace: 'second' })).isError, true);
@@ -290,6 +281,52 @@ async function exercise(file, dir, id, as, first) {
   return { saved, remoteMs: Math.round(performance.now() - start) };
 }
 
+// The preview is always fetched from the current projection. No private receipt
+// or answer enters the page. Reopen after withdrawal to check the same route.
+async function preview(readProjection) {
+  const { chromium } = await import(pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href);
+  const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.route('**/*', async (route) => {
+      if (route.request().url() !== origin + '/class-a') return route.abort();
+      const view = readProjection();
+      const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      const body = view
+        ? '<h1>' +
+          escape(view.task) +
+          '</h1><p>' +
+          escape(view.counts[0]) +
+          '</p><details><summary>Show the repair</summary><p>' +
+          escape(view.counts[1]) +
+          '</p></details>'
+        : '<p>Exercise withdrawn</p>';
+      return route.fulfill({
+        status: view ? 200 : 410,
+        headers: { 'cache-control': 'no-store' },
+        contentType: 'text/html; charset=utf-8',
+        body:
+          '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Fern and Moss</title><style>body{font:18px/1.55 system-ui;margin:2rem auto;padding:0 1rem;max-width:36rem}h1{font-size:1.6rem;line-height:1.15}summary{cursor:pointer;color:#1749a9}p{padding:1rem;background:#edf3ff}</style><main>' +
+          body +
+          '</main></html>',
+      });
+    });
+    const res = await page.goto(origin + '/class-a');
+    assert.equal(res.status(), readProjection() ? 200 : 410);
+    const main = page.locator('main');
+    if (!readProjection()) return assert.equal(await main.innerText(), 'Exercise withdrawn');
+    assert.match(await main.innerText(), /Moss: 0/);
+    assert.doesNotMatch(await main.innerText(), /PASS/);
+    await page.locator('summary').press('Enter');
+    const text = await main.innerText();
+    assert.match(text, /Moss: 0[^]*Moss: 1/);
+    assert.doesNotMatch(text, /Fern: 3|Keep the failed|transfer answer/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  } finally {
+    await browser.close();
+  }
+}
+
 async function run(dir) {
   const start = performance.now();
   const { revision, files, brief, evidence } = lesson();
@@ -299,8 +336,7 @@ async function run(dir) {
   const { plugin, db } = await decisions(file, false);
 
   const id = idFor(brief);
-  const as = (role, route, input, workspace = 'first') =>
-    invoke(plugin, { role, workspace }, route, input);
+  const as = (role, route, input, workspace = 'first') => invoke(plugin, { role, workspace }, route, input);
   const add = () => as('proposer', 'add', brief);
   assert.equal((await add()).decision.id, id);
   assert.equal((await add()).decision.id, id);
@@ -312,14 +348,42 @@ async function run(dir) {
   assert.equal(first.decision.context, brief.context);
   assert.equal(first.response, null);
   console.log('Loaded lesson', revision, 'as', id);
-  const { saved, remoteMs } = await exercise(file, dir, id, as, first);
+  const { saved, remoteMs } = await exercise(
+    file,
+    dir,
+    id,
+    as,
+    first,
+    process.argv[4] === '--revise' ? withFirstReceipt(db, id, as) : as,
+  );
+  const history =
+    process.argv[4] === '--revise'
+      ? await revise({
+          db,
+          as,
+          id,
+          first,
+          saved,
+          revision,
+          evidence,
+          replay: () => lesson().evidence,
+          observe: preview,
+        })
+      : null;
+  const latest = history ? history[2].response : saved;
+  if (history)
+    await inspect(file, dir, id, 'first', async (fetch) => {
+      const remote = JSON.parse((await fetch({ id })).content[0].text);
+      assert.deepEqual(remote.response, latest);
+    });
   const begin = performance.now();
   const restored = join(dir, 'restored.sqlite');
   await backup(db, restored);
   db.close();
   const recovery = await decisions(restored, true);
   const snapshot = await invoke(recovery.plugin, { role: 'reader', workspace: 'first' }, 'read', { id });
-  assert.deepEqual(snapshot.response, saved);
+  assert.deepEqual(snapshot.response, latest);
+  if (history) assert.deepEqual(reviewCopy(recovery.db, id), history);
   assert.equal(snapshot.briefRevision, first.briefRevision);
   recovery.db.close();
   const recoveryMs = Math.round(performance.now() - begin);
@@ -334,6 +398,7 @@ async function run(dir) {
     decision: first.decision,
     briefRevision: first.briefRevision,
     response: saved,
+    ...(history ? { history } : {}),
   };
   receipt.checksum = digest(JSON.stringify(receipt));
   if (process.argv[3])
@@ -342,7 +407,7 @@ async function run(dir) {
     JSON.stringify({
       revision,
       decision: id,
-      response: saved.revision,
+      response: latest.revision,
       baselineMs,
       integrationMs,
       remoteMs,
@@ -369,9 +434,8 @@ if (process.argv[2] === '--check') {
     JSON.stringify(snapshot.evidence) !== JSON.stringify(evidence)
   )
     throw new Error('The receipt does not match this exercise. Check the Lab revision.');
-  console.log(
-    'Matched exercise and replay. This check cannot authenticate a reviewer or approve a release.',
-  );
+  if (snapshot.history) verifyRevision(snapshot.history, snapshot.response, evidence, snapshot.id, revision);
+  console.log('Matched exercise and replay. This check cannot authenticate a reviewer or approve a release.');
 } else if (process.argv[3] === '--reader') await serve(process.argv[4], process.argv[5]);
 else {
   const work = mkdtempSync(join(tmpdir(), 'lesson-review-'));
