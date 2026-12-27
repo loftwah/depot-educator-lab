@@ -68,3 +68,21 @@ used key fails. Read the latest response before submitting a correction with
 a fresh key. The local runner serialises requests and checks the restored
 history. Neither a hosted publication nor a real owner decision takes place.
 Keep the private receipt out of the classroom.
+
+## What happens when Fern gets visit C?
+
+Run the follow-up in the same checkout with the environment above.
+
+```sh
+node examples/choices/rehearse.mjs ../app-composer "$review/visit-c.json" --revise --transfer
+node examples/choices/rehearse.mjs --check "$review/visit-c.json"
+```
+
+Ask the learner to count Fern’s visits after adding C. The broken rule
+counts three for Fern and still gives Moss zero. Now reveal the repair.
+Moss gets one because each customer can have an event called A. A repeat
+delivery of Fern’s A still counts once.
+
+The sixth history entry links both results to response 2. Replaying the
+task leaves one entry. The withdrawn class preview stays closed. The
+instructor can check the result without sharing the private review.
