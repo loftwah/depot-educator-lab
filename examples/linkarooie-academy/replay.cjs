@@ -4,8 +4,8 @@ const [, , id = 'ci', argument, mode] = process.argv;
 const previewTransfer = argument === '--transfer' && !mode;
 const choice = previewTransfer ? undefined : argument;
 const unit = units.find(item => item.id === id);
-if (id === 'ci' && argument === '--review' && process.argv.length === 4) {
-  require('./review.cjs').readReceipt(process.stdin).then(({ lines, code }) => {
+if (['ci', 'bi'].includes(id) && argument === '--review' && process.argv.length === 4) {
+  require('./review.cjs').readReceipt(process.stdin, id).then(({ lines, code }) => {
     console.log(lines.join('\n'));
     process.exitCode = code;
   }).catch(() => {
@@ -17,7 +17,7 @@ if (id === 'ci' && argument === '--review' && process.argv.length === 4) {
   console.log(JSON.stringify(verifyBi(), null, 2));
 } else if (!unit || (choice && !unit.options.some(([key]) => key === choice)) ||
     (mode && mode !== 'transfer')) {
-  console.error('Review: node examples/linkarooie-academy/replay.cjs ci --review < receipt.json\nUsage: node examples/linkarooie-academy/replay.cjs <ci|provider|dispatch|controls|bi|rollout|hosting> [--transfer | choice [transfer]]');
+  console.error('Review: node examples/linkarooie-academy/replay.cjs <ci|bi> --review < receipt.json\nUsage: node examples/linkarooie-academy/replay.cjs <ci|provider|dispatch|controls|bi|rollout|hosting> [--transfer | choice [transfer]]');
   process.exitCode = 2;
 } else if (!choice) {
   console.log(previewTransfer ? unit.transferInput : unit.input, '\n' + unit.task);

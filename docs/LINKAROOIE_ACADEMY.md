@@ -71,6 +71,32 @@ GROUP BY tenant_id;
 
 Record Fern 2 and Moss 1, model version, completed refresh ID and rows visible per viewer. When rolling back a model, restore the last accepted model and report together, refresh, and repeat both the count and role checks. A live walkthrough needs a disposable licensed Fabric test workspace, the deployment owner, distinct viewers assigned to the appropriate roles and a refresh receipt. [Microsoft deployment pipelines and permissions](https://learn.microsoft.com/en-us/power-bi/create-reports/deployment-pipelines-process) · [Row-level security](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security)
 
+### Replay the saved BI decision
+
+The analyst passes the last check by **holding** the report. The total is right, but Fern can see a Moss row. The report owner needs both facts before deciding what to do.
+
+Use Python 3.11 or later and Node 22.13 or later from the repository root. The exercise uses local files and in-memory SQLite. It needs no account. Keep receipts outside the checkout.
+
+1. Run `python3 scripts/export_linkarooie.py linkarooie-academy.html`. Open the file and choose **Reconcile the report**. Predict Fern and Moss separately. Count A once for each tenant. Use the SQL above or run `node examples/linkarooie-academy/replay.cjs bi --verify` to inspect the local tables and queries.
+2. Try publishing **Refresh revision** unchanged. Inspect the version and retry. Check **Tenant visibility** and **Repaired report**. Return to **Practice**, reconcile it and choose **Try a fresh case**. Decide which viewer could see the new batch. Choose **Download my receipt**.
+3. Run the following command with your download path. Send the resulting reconciliation to your practice partner, keeping your other workshop answers local.
+
+```sh
+node examples/linkarooie-academy/replay.cjs bi --review < linkarooie-handoff.json > review.json
+```
+
+Exit 0 means you made the correct call in every case. Exit 1 lists missing exercises and marks wrong calls with `correct: false`. Exit 2 means the receipt could not be replayed. Export again from the current exercise. The replay checks the answers and evidence against the pinned synthetic cases. It cannot establish who made the decisions.
+
+**Analyst.** Compare `expected` to `report.rows`, then look at `visible` for each viewer. Under `swapped`, the total of three hides two wrong counts. In `transfer`, the new C raises Fern to three. The report counts agree, yet the Fern viewer sees Moss too.
+
+**Platform engineer.** Hold the refresh at release-41. Restore the accepted release-42 model and report together. Run the refresh again and check both viewers against the same input. In this drill, `repaired` is the reference for the original batch. For the changed batch compare `transfer-leak` with `transfer` in the SQLite verifier. A fresh model alone cannot repair access.
+
+**Report owner.** Name the affected customer and state what evidence would reverse your decision. Record the actual refresh ID and Viewer results separately in an authorised workspace. A local replay cannot produce those records.
+
+> Using the supplied review.json only, show the first mismatch in each case. Compare the model version and the rows visible to each viewer. Give the report owner a two-sentence decision for the changed batch. Name the person who should act and the evidence needed to reverse the decision. Do not publish or change any settings.
+
+To start over, clear the browser exercise under **From PR to release** after saving your attempts. Keep the original download for comparison.
+
 ### Platform handoff
 
 | Runtime | Build output and owner | Verify and recover |
