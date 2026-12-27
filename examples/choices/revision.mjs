@@ -53,8 +53,8 @@ export function reviewCopy(db, id) {
 }
 
 export function verifyRevision(events, original, evidence, id, revision) {
-  assert.equal(events.length, 5);
-  const [initial, proposal, answer, share, withdraw] = events;
+  assert.ok(events.length === 5 || events.length === 6);
+  const [initial, proposal, answer, share, withdraw, task] = events;
   assert.deepEqual(initial, { kind: 'note', id, response: original });
   assert.equal(original.revision, 1);
   assert.equal(original.note, note);
@@ -78,7 +78,25 @@ export function verifyRevision(events, original, evidence, id, revision) {
     revision: 2,
     preview: { task: proposal.task, counts: evidence.slice(0, 2) },
   });
+  if (events.length === 6) {
+    assert.equal(evidence.length, 4);
+    assert.deepEqual(task, transferTask(answer, evidence));
+  } else assert.equal(evidence.length, 3);
   assert.deepEqual(withdraw, { kind: 'withdraw', id, revision: 2, prior: digest(share) });
+}
+
+// Link the result to the saved reply. It gives the instructor a second
+// exercise without opening a withdrawn preview or changing the answer.
+function transferTask(answer, evidence) {
+  return {
+    kind: 'exercise',
+    id: answer.id,
+    responseRevision: answer.response.revision,
+    respondingTo: digest(answer),
+    task: 'Fern gets a new visit C. Why does Moss still lose a click?',
+    before: evidence[3],
+    after: evidence[2],
+  };
 }
 
 function revisedProposal(saved, source) {
@@ -159,6 +177,14 @@ export async function revise({ db, as, id, first, saved, revision, evidence, rep
   await once(db, id, 'presenter', 'remove', withdrawal, () => withdrawal);
   assert.deepEqual(await share(grant), shown);
   await observe(() => readClass(db, id, 'class-a'));
+  if (evidence.length === 4) {
+    const task = transferTask(result, replay());
+    const deliver = () => once(db, id, 'proposer', 'transfer', task, () => task);
+    assert.deepEqual(await deliver(), task);
+    assert.deepEqual(await deliver(), task);
+    assert.equal(readClass(db, id, 'class-a'), null);
+    assert.deepEqual((await as('reader', 'read', { id })).response, result.response);
+  }
   const events = reviewCopy(db, id);
   verifyRevision(events, saved, evidence, id, revision);
   return events;

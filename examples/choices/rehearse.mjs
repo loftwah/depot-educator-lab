@@ -24,7 +24,7 @@ const digest = (bytes) => hash('sha256', bytes);
 const origin = 'https://exercise.test';
 const idFor = (brief) => 'brief-' + brief.requestId;
 
-function lesson() {
+function lesson(transfer = process.argv[5] === '--transfer') {
   const current = JSON.parse(
     execFileSync(process.env.PYTHON || 'python3.11', ['-B', join(root, 'examples/choices/briefs.py')], {
       encoding: 'utf8',
@@ -37,14 +37,15 @@ function lesson() {
     'academy/linkarooie/units.js',
     'examples/linkarooie-academy/replay.cjs',
   ].map((path) => ({ path, sha256: digest(read(path)) }));
-  const evidence = [['global'], ['logical'], ['logical', 'transfer']].map((args) => {
+  function check(args) {
     const run = spawnSync(process.execPath, ['examples/linkarooie-academy/replay.cjs', 'ci', ...args], {
       cwd: root,
       encoding: 'utf8',
     });
     assert.equal(run.status, args[0] === 'global' ? 1 : 0);
     return run.stdout.trim();
-  });
+  }
+  const evidence = [['global'], ['logical'], ['logical', 'transfer']].map(check);
   const revision = digest(JSON.stringify({ files, choice, evidence }));
   // A new lesson or brief gets a new question. A retry keeps the same identity.
   const uuid =
@@ -62,6 +63,8 @@ function lesson() {
     requestId: uuid,
     context: [choice.context, ...evidence, 'Lesson revision ' + revision + '.'].join('\n'),
   };
+  // A follow-up is evidence on the existing question, never a new brief.
+  if (transfer) evidence.push(check(['global', 'transfer']));
   return { revision, files, brief, evidence };
 }
 
@@ -421,7 +424,7 @@ if (process.argv[2] === '--check') {
   const { checksum, ...snapshot } = JSON.parse(readFileSync(process.argv[3], 'utf8'));
   if (checksum !== digest(JSON.stringify(snapshot)))
     throw new Error('The exported record changed. Recover the original receipt.');
-  const { revision, files, evidence, brief } = lesson();
+  const { revision, files, evidence, brief } = lesson(snapshot.history?.length === 6);
   if (
     snapshot.fictional !== true ||
     snapshot.exercise !== 'DL-16' ||
@@ -438,6 +441,8 @@ if (process.argv[2] === '--check') {
   console.log('Matched exercise and replay. This check cannot authenticate a reviewer or approve a release.');
 } else if (process.argv[3] === '--reader') await serve(process.argv[4], process.argv[5]);
 else {
+  if (process.argv[5] === '--transfer' && process.argv[4] !== '--revise')
+    throw Error('The second exercise needs the revised review.');
   const work = mkdtempSync(join(tmpdir(), 'lesson-review-'));
   try {
     await run(work);
