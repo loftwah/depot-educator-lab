@@ -32,6 +32,9 @@ function decide(previous, job, excerpt, now) {
     'lab/linkarooie · counter · tenant-counts · base assertion',
     'Revision ' + job.sha, 'Run ' + job.run + ' attempt ' + job.attempt,
     'Last good ' + (state.lastGood || 'unknown'), excerpt,
+    ...(job.run === 102 && job.attempt === 1 && job.sha === '528decf424623d0dd4ba0139064fcd6b0f0bc74f'
+      ? ['Recorded assertion https://github.com/loftwah/depot-educator-lab/blob/779d2496d6784d1858686b2a8a8b994263aba272/examples/linkarooie-academy/on-call/builds.js#L18-L23']
+      : []),
     'Explain who lost a click. Suggest a small repair and a check that could prove you wrong. Leave the release decision to the engineer.'
   ].join('\n');
   return {state, result:'investigate', send:{prompt}};
