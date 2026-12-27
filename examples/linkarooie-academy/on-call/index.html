@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who lost a click? · Linkarooie</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;background:#101722;color:#f4f6ff;font:17px/1.45 system-ui;padding:clamp(14px,4vw,46px);overflow-wrap:anywhere}
+header,nav,.rail{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;border-bottom:1px solid #53617a;padding-bottom:12px}
+small,header{font:bold 14px/1.6 monospace;letter-spacing:.06em;color:#98defc}h1{font-size:clamp(36px,6vw,62px);line-height:1;margin:26px 0 12px;letter-spacing:-.055em}h2{font-size:23px;margin:0}
+p{margin:12px 0}main{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:20px 0}section{background:#1c283b;border-radius:16px;padding:20px;min-width:0}
+code,pre{font:15px/1.5 monospace;color:#b9d6fb;white-space:pre-wrap;overflow-wrap:anywhere}
+button,a{background:#324360;color:white;font:inherit;font-weight:650;padding:11px 14px;border-radius:9px;border:0;cursor:pointer}
+#next{background:#acffba;color:#152036}button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #ffe284;outline-offset:4px}
+.rail span{flex:1;height:9px;background:#354766;border-radius:5px}.rail{gap:5px;margin:24px 0 18px}
+strong{color:#ffbd91}details{margin:20px 0}summary{cursor:pointer;padding:8px 0}#explain{min-height:3em}
+@media(max-width:700px){main{grid-template-columns:1fr}section{padding:15px}body{font-size:16px}}
+</style>
+<header>LINKAROOIE / RELEASE SHIFT <span>LOCAL REPLAY · NO ACCOUNT</span></header>
+<h1>Who lost a click?</h1>
+<p>Fern sends A, A, B. Moss sends A. A retry counts once per workspace. Predict each total before checking the build.</p>
+<div class="rail" id="rail" aria-hidden="true"></div>
+<nav><button id="next">Check first build</button><button id="pause">Pause</button><button id="reset">Reset</button><button id="save" disabled>Save ledger</button></nav>
+<main>
+<section aria-live="polite"><small id="clock">COUNTER / TENANT-COUNTS</small>
+<h2 id="result">Would you ship?</h2><p id="explain">The developer checked Fern alone. What could that miss?</p>
+<code id="evidence"></code></section>
+<section><small>INVESTIGATION DESK</small><h2 id="counts">0 handoffs</h2>
+<p id="usage">Each step advances the five-minute clock. No model runs here.</p>
+<details id="case"><summary>Inspect the last handoff</summary><pre id="prompt">No delivered case yet.</pre></details>
+<details><summary>Hint</summary><p>Compare the revision being released with the one the job actually tested. Then check whose event key the counter saved.</p></details>
+</section></main>
+<details><summary>Hand the shift back</summary>
+<p>Which revision failed? What did the second workspace lose? What result would change your decision? Predict the counts after Fern sends C.</p>
+<button id="reveal" disabled>Check the extra event</button><p id="answer"></p></details>
+<details><summary>Read the poll history</summary><pre id="history"></pre></details>
+<script src="builds.js"></script><script src="watch.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let clock, paused;
+const notes={
+ healthy:'Both workspaces passed on the current revision. No call needed.',
+ pending:'The required check has not finished. Wait for this revision.',
+ rejected:'Delivery failed. The next poll can retry the case.',
+ investigate:'Moss lost a click. One case reached the investigator.',
+ repeat:'The same failure is still open. No second call.',
+ stale:'That green belongs to an older revision. Keep the hold.',
+ unknown:'The source could not be checked. Keep the last evidence and retry.',
+ recovered:'The repair passed. Predict the effect of one more event for Fern.'
+};
+function reset(){
+ clock=workshop(builds);paused=false;
+ el('rail').replaceChildren(...Array.from({length:clock.length},()=>document.createElement('span')));
+}
+reset();
+el('reset').onclick=()=>location.reload();
+el('pause').onclick=()=>{
+ paused=!paused;
+ if(paused)clock.pause();else clock.resume();
+ el('pause').textContent=paused?'Resume':'Pause';
+ el('next').disabled=paused||clock.ledger.length===clock.length;
+};
+el('next').onclick=()=>{
+ const row=clock.step(); if(!row)return;
+ const j=row.job,n=clock.ledger.length,done=n===clock.length;
+ const sends=clock.ledger.filter(r=>r.handoffs).length;
+ el('clock').textContent='+'+row.minute+' MIN / RUN '+j.run+' / ATTEMPT '+j.attempt;
+ el('result').textContent=row.result.toUpperCase()+' · '+row.decision;
+ el('explain').textContent=notes[row.result];
+ const receipt=builds.find(b=>b.sha===j.sha).checks[0];
+ el('evidence').textContent='Candidate '+j.head.slice(0,10)+'\nObserved  '+j.sha.slice(0,10)+'\n'+(row.logReads||j.status==='pass'?receipt.line:'Source returned '+j.status);
+ el('rail').children[n-1].style.background=row.decision==='hold'?'#ffb183':'#acffba';
+ el('counts').textContent=sends+(sends===1?' handoff':' handoffs');
+ el('usage').textContent='Simulated requests so far — '+sends+' with the watch, '+n+' if every poll asks. No model ran.';
+ if(row.prompt)el('prompt').textContent=row.prompt;
+ el('history').textContent+=row.minute+' min · '+row.result+' · '+j.sha.slice(0,8)+'\n';
+ el('save').disabled=false;
+ el('next').textContent=done?'Shift complete':'Advance 5 min';
+ el('next').disabled=el('pause').disabled=done;
+ el('reveal').disabled=!done;
+};
+el('reveal').onclick=()=>{el('answer').textContent=builds[2].checks[1].line+' · Keep both the workspace and the event ID in the key.'};
+el('save').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(clock.ledger,null,2)],{type:'application/json'}));
+ a.download='release-shift.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script></html>

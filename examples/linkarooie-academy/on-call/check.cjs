@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict');
+const builds=require('./builds.js');
+const {decide,workshop}=require('./watch.js');
+const clock=workshop(builds);
+clock.pause(); assert.equal(clock.step(),undefined); clock.resume();
+while(clock.step()) {}
+const rows=clock.ledger;
+assert.deepEqual(rows.map(r=>r.result),['healthy','pending','rejected','investigate','repeat','stale','unknown','unknown','pending','recovered','healthy']);
+assert.equal(rows.filter(r=>r.handoffs).length,1);
+assert.equal(rows[4].logReads,0);
+assert.equal(rows[5].decision,'hold');
+assert.equal(rows[7].lastGood,builds[0].sha);
+const red=rows[3].job, line=builds[1].checks[0].line;
+const lost=decide({},red,line+' extra',0);
+assert.equal(lost.result,'unknown');
+assert.equal(decide(lost.state,red,line,1).result,'backoff');
+assert.equal(decide({}, {...red,name:'other'},line,0).result,'unknown');
+assert.equal(decide({},red,line,0).result,'investigate');
+assert.equal(builds[2].checks[1].exit,0);
+if(process.argv.includes('--json')) console.log(JSON.stringify(rows,null,2));
+else console.table(rows.map(({minute,result,reads,handoffs,simulatedRequests,alwaysPromptRequests,decision})=>({minute,result,reads,handoffs,simulatedRequests,alwaysPromptRequests,decision})));
