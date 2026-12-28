@@ -18,7 +18,7 @@ jobs:
           node --version
       - name: Check both workspaces
         working-directory: examples/linkarooie-academy
-        run: node replay.cjs ci "$(cat on-call/strategy)"
+        run: node on-call/hosted.cjs
       - name: Count a new event after the retry
         working-directory: examples/linkarooie-academy
-        run: node replay.cjs ci "$(cat on-call/strategy)" transfer
+        run: node on-call/hosted.cjs transfer

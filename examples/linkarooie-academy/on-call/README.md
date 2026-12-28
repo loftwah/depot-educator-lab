@@ -49,3 +49,19 @@ The [recorded failure](https://github.com/loftwah/depot-educator-lab/blob/779d24
 With one shared list of event IDs, the first workspace to send A keeps it. Moving Moss first takes one click away from Fern. After the repair both orders give Fern two clicks and Moss one. Counting every delivery would give Fern three because it retried A.
 
 Repeat the recording and the scheduler check when the assertion, fixture, tool response or OpenCode version changes. Compare the actual request with the prompt in the ledger. Record how many checks needed an investigation and how many reached the receiver. Keep separate counts for model calls, local reads and hosted runner time.
+
+## Check the delivery order
+
+Run these from the repository root with Node 22 or newer.
+
+```sh
+node examples/linkarooie-academy/on-call/hosted.cjs
+node examples/linkarooie-academy/on-call/hosted.cjs transfer
+node --test examples/linkarooie-academy/on-call/hosted.test.cjs
+```
+
+The [first GitHub run](https://github.com/loftwah/depot-educator-lab/actions/runs/52219128767) counted the retry once for Fern and kept Moss’s click. The [next run](https://github.com/loftwah/depot-educator-lab/actions/runs/52219186933) used the event ID alone. Fern’s numbers still looked right. Moss lost the click because Fern happened to arrive first.
+
+Reverse the order and Fern can lose a click instead. The test tries all 12 distinct orders of the first four deliveries, then all 60 orders with Fern’s new event. Check the workspace and event ID together. A missing or empty strategy must fail even when the interactive command would normally print help.
+
+These runs used a standard GitHub-hosted Ubuntu runner. They checked the public exercise on the isolated `lab/tenant-check` branch. The [workflow](../../../.github/workflows/tenant-counts.yml) takes no token permissions, has no schedule and skips other branches. It does not run Depot, send a prompt or release a product.
