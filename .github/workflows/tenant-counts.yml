@@ -1,0 +1,24 @@
+name: Linkarooie tenant check
+on:
+  push:
+    branches: ['lab/tenant-check']
+permissions: {}
+jobs:
+  tenant-counts:
+    if: github.repository == 'loftwah/depot-educator-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Read the public exercise at the pushed revision
+        run: |
+          git init --quiet
+          git fetch --no-tags --depth=1 https://github.com/loftwah/depot-educator-lab.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --version
+      - name: Check both workspaces
+        working-directory: examples/linkarooie-academy
+        run: node replay.cjs ci "$(cat on-call/strategy)"
+      - name: Count a new event after the retry
+        working-directory: examples/linkarooie-academy
+        run: node replay.cjs ci "$(cat on-call/strategy)" transfer
